@@ -304,7 +304,8 @@ function initializeLovelaceVariables() {
   try {
     lovelaceUI = {}
     lovelaceUI.haMainElement = document.querySelector("body > home-assistant")?.shadowRoot?.querySelector("home-assistant-main")?.shadowRoot;
-    lovelaceUI.panelElement = lovelaceUI.haMainElement?.querySelector("ha-drawer > partial-panel-resolver > ha-panel-lovelace")?.shadowRoot;
+    lovelaceUI.partialPanelResolverElement = lovelaceUI.haMainElement?.querySelector("ha-drawer > partial-panel-resolver");
+    lovelaceUI.panelElement = lovelaceUI.partialPanelResolverElement?.querySelector("ha-panel-lovelace")?.shadowRoot;
     lovelaceUI.huiRootElement = lovelaceUI.panelElement?.querySelector("hui-root");
     lovelaceUI.headerElement = lovelaceUI.huiRootElement?.shadowRoot?.querySelector("div > div.header");
     lovelaceUI.sidebarElement = lovelaceUI.haMainElement?.querySelector("ha-sidebar");
@@ -338,6 +339,18 @@ function initializeBackgroundElements() {
     lovelaceUI.bgRootElement.insertAdjacentHTML('beforeend', `<div id="bg-overlay" ${rootPluginConfig.overlay.style ? `style="${rootPluginConfig.overlay.style}"` : ''}></div>`);
   }
 }
+
+function togglePanelBackground(state) {
+  if (!lovelaceUI.partialPanelResolverElement) {
+    lovelaceUI.partialPanelResolverElement = lovelaceUI.haMainElement?.querySelector("ha-drawer > partial-panel-resolver");
+  }
+  if (state) {
+    lovelaceUI.partialPanelResolverElement?.style.setProperty('--ha-panel-background', 'transparent', 'important');
+  } else {
+    lovelaceUI.partialPanelResolverElement?.style.removeProperty('--ha-panel-background');
+  }
+}
+
 function toggleLovelaceStyle(state) {
   lovelaceUI.rootStyleElement = lovelaceUI.huiRootElement.shadowRoot.querySelector("#bg-animation-styles-root");
   if (!lovelaceUI.rootStyleElement) {
@@ -355,6 +368,7 @@ function toggleLovelaceStyle(state) {
     const el = lovelaceUI[key];
     el?.classList?.[state ? 'add' : 'remove']('bg-animation-style');
   });
+  togglePanelBackground(state);
 }
 
 async function processBackgroundFrame(packageConfig, packageManifest) {
@@ -583,6 +597,11 @@ async function initializeStagePlaylists() {
 
     if (currentPlaylist.length === 0) {
       isDebug ? console.error("initializeStagePlaylists: No valid tracks found after filtering, unable to continue.") : null;
+      toggleLovelaceStyle(false);
+      lovelaceUI?.bgRootElement?.remove();
+      if (window.__global_minterval) {
+        clearTimeout(window.__global_minterval);
+      }
       return;
     }
 
@@ -596,6 +615,11 @@ async function initializeStagePlaylists() {
 
   } else {
     isDebug ? console.error("initializeStagePlaylists: initializeStagePlaylists: No backgrounds found in the user config.") : null;
+    toggleLovelaceStyle(false);
+    lovelaceUI?.bgRootElement?.remove();
+    if (window.__global_minterval) {
+      clearTimeout(window.__global_minterval);
+    }
   }
 }
 
