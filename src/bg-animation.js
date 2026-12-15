@@ -148,7 +148,9 @@ async function processPackageManifest(packageConfig, packageManifest) {
             case 'parameters':
             case 'parameter':
             case 'param':
-              return (packageConfig.parameters && packageConfig.parameters[key]) ? packageConfig.parameters[key] : packageManifest.parameters.find(item => item.name == key)?.default || match;
+              // != null so false and 0 set by the user are kept rather than replaced by the default
+              if (packageConfig.parameters?.[key] != null) return packageConfig.parameters[key];
+              return packageManifest.parameters?.find(item => item.name == key)?.default ?? match;
             case 'metadata':
             case 'meta':
               return packageManifest.metadata?.[key] || match;
