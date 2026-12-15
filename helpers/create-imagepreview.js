@@ -90,9 +90,12 @@ function startServer(rootDir) {
 async function takeScreenshot(browser, baseUrl, filePath) {
   const packageName = path.basename(path.dirname(filePath));
   // lower resolution for faster processing
+  // Clear outputs from earlier runs so a failed render is never cached as a success.
+  for (const f of ['screenshot.png', 'preview.gif']) fs.rmSync(path.join(path.dirname(filePath), f), { force: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.setDefaultTimeout(PAGE_TIMEOUT);
   try {
-    await page.goto(`${baseUrl}/${packageName}/preview.html`, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(`${baseUrl}/${packageName}/preview.html`, { waitUntil: 'load' });
     await page.waitForTimeout(6000);
     await page.screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
 
@@ -112,18 +115,94 @@ async function takeScreenshot(browser, baseUrl, filePath) {
   }
 }
 
+// Previews are cached between runs (actions/cache in the Pages workflow) and reused when the
+// package folder's hash in gallery.manifest is unchanged. Bump PREVIEW_VERSION to force a full redo.
+const PREVIEW_VERSION = 1;
+const PREVIEW_CACHE_DIR = process.env.PREVIEW_CACHE_DIR || '../.preview-cache';
+// Each worker gets its own browser (and so its own software GPU process); WebGL pages sharing
+// one browser render one at a time and time out. Default: one worker per CPU.
+const PREVIEW_CONCURRENCY = Number(process.env.PREVIEW_CONCURRENCY || Math.max(2, require('os').cpus().length));
+const PAGE_TIMEOUT = 90000;
+
+function readManifestHashes() {
+  try {
+    const manifest = JSON.parse(fs.readFileSync('../gallery/gallery.manifest', 'utf8'));
+    return Object.fromEntries(manifest.packages.map((p) => [p.id, p.hash]));
+  } catch {
+    return {};
+  }
+}
+
+function outputsFor(packageName) {
+  return latestPackages.includes(packageName) ? ['screenshot.png', 'preview.gif'] : ['screenshot.png'];
+}
+
+function cacheKey(hash) {
+  return hash ? `v${PREVIEW_VERSION}:${hash}` : null;
+}
+
+// Copy cached outputs into the metadata folder; true when everything needed was there.
+function restoreFromCache(packageName, key) {
+  if (!key || process.env.FORCE_PREVIEWS) return false;
+  const dir = path.join(PREVIEW_CACHE_DIR, packageName);
+  try {
+    if (fs.readFileSync(path.join(dir, 'key'), 'utf8') !== key) return false;
+    const files = outputsFor(packageName);
+    if (!files.every((f) => fs.existsSync(path.join(dir, f)))) return false;
+    for (const f of files) fs.copyFileSync(path.join(dir, f), path.join(metadataFolder, packageName, f));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function saveToCache(packageName, key) {
+  if (!key) return;
+  const dir = path.join(PREVIEW_CACHE_DIR, packageName);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  for (const f of outputsFor(packageName)) {
+    const src = path.join(metadataFolder, packageName, f);
+    if (!fs.existsSync(src)) return; // incomplete render, don't cache
+    fs.copyFileSync(src, path.join(dir, f));
+  }
+  fs.writeFileSync(path.join(dir, 'key'), key);
+}
+
 async function processPaths(paths) {
+  const hashes = readManifestHashes();
+  const todo = [];
+  let reused = 0;
+  for (const p of paths) {
+    const name = path.basename(path.dirname(p));
+    if (restoreFromCache(name, cacheKey(hashes[name]))) reused++;
+    else todo.push(p);
+  }
+  console.log(`Previews: ${reused} reused from cache, ${todo.length} to render`);
+  if (todo.length === 0) return;
+
   const server = await startServer(metadataFolder);
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
-  // One browser for every package instead of launching one per package.
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  console.log(`Rendering with ${PREVIEW_CONCURRENCY} workers`);
   try {
-    for (let i = 0; i < paths.length; i += 15) {
-      const batch = paths.slice(i, i + 15);
-      await Promise.all(batch.map((p) => takeScreenshot(browser, baseUrl, p)));
-    }
+    // Worker pool: a slow package no longer holds up a whole batch. One browser per worker,
+    // reused for all of that worker's packages.
+    let next = 0;
+    const worker = async () => {
+      const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+      try {
+        while (next < todo.length) {
+          const p = todo[next++];
+          const name = path.basename(path.dirname(p));
+          await takeScreenshot(browser, baseUrl, p);
+          saveToCache(name, cacheKey(hashes[name]));
+        }
+      } finally {
+        await browser.close();
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(PREVIEW_CONCURRENCY, todo.length) }, worker));
   } finally {
-    await browser.close();
     server.close();
   }
 }
