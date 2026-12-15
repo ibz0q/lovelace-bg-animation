@@ -1,0 +1,706 @@
+version: v1
+metadata:
+  name: Sleep Waves
+  description: Slow drifting green wireframe waves from TheIntroDB website background, used with permission
+  author: TheIntroDB (Pasithea0)
+  source: https://theintrodb.org/
+  tags:
+    - ambient
+    - slow
+    - waves
+    - webgl
+    - shader
+parameters:
+  - name: color1
+    default: "#00542d"
+    description: Gradient color stop 1 (darkest)
+    type: string
+    helper: color
+  - name: color2
+    default: "#038939"
+    description: Gradient color stop 2
+    type: string
+    helper: color
+  - name: color3
+    default: "#00cf68"
+    description: Gradient color stop 3
+    type: string
+    helper: color
+  - name: color4
+    default: "#2fef70"
+    description: Gradient color stop 4 (brightest)
+    type: string
+    helper: color
+  - name: backgroundColor
+    default: "#000000"
+    description: Page background behind the waves
+    type: string
+    helper: color
+  - name: speed
+    default: 1
+    description: Animation speed multiplier
+    type: number
+  - name: blur
+    default: 4px
+    description: CSS blur applied to the waves (site uses 4px)
+    type: string
+helpers:
+  insert_baseurl: true
+template: |
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="three.min.js"></script>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background-color: {{parameter: backgroundColor}}; }
+      #container { position: fixed; inset: 0; filter: blur({{parameter: blur}}); }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="container"></div>
+    <script type="x-shader/x-vertex" id="vertexShader">
+      uniform float uTime;
+      uniform float uNoiseScaleX;
+      uniform float uNoiseScaleY;
+      uniform float uNoiseSpeed;
+      uniform float uNoiseStrength;
+      uniform float uNoiseShiftX;
+      uniform float uNoiseShiftY;
+      uniform float uNoiseShiftSpeed;
+
+      vec4 permute(vec4 x) {
+          return mod(((x*34.0)+1.0)*x, 289.0);
+      }
+      vec4 taylorInvSqrt(vec4 r) {
+          return 1.79284291400159 - 0.85373472095314 * r;
+      }
+      vec3 fade(vec3 t) {
+          return t*t*t*(t*(t*6.0-15.0)+10.0);
+      }
+      /**
+       * cnoise: 3D Classic Perlin Noise
+       * Returns a value in the range [-1,1].
+       */
+      float cnoise(vec3 P) {
+          vec3 Pi0 = floor(P); // Integer part
+          vec3 Pi1 = Pi0 + vec3(1.0); // Integer part + 1
+          Pi0 = mod(Pi0, 289.0);
+          Pi1 = mod(Pi1, 289.0);
+          vec3 Pf0 = fract(P); // Fractional part
+          vec3 Pf1 = Pf0 - vec3(1.0); // Fractional part - 1.0
+
+          vec4 ix = vec4(Pi0.x, Pi1.x, Pi0.x, Pi1.x);
+          vec4 iy = vec4(Pi0.yy, Pi1.yy);
+          vec4 iz0 = Pi0.zzzz;
+          vec4 iz1 = Pi1.zzzz;
+
+          vec4 ixy = permute(permute(ix) + iy);
+          vec4 ixy0 = permute(ixy + iz0);
+          vec4 ixy1 = permute(ixy + iz1);
+
+          vec4 gx0 = ixy0 / 7.0;
+          vec4 gy0 = fract(floor(gx0) / 7.0) - 0.5;
+          gx0 = fract(gx0);
+          vec4 gz0 = vec4(0.5) - abs(gx0) - abs(gy0);
+          vec4 sz0 = step(gz0, vec4(0.0));
+          gx0 -= sz0 * (step(0.0, gx0) - 0.5);
+          gy0 -= sz0 * (step(0.0, gy0) - 0.5);
+
+          vec4 gx1 = ixy1 / 7.0;
+          vec4 gy1 = fract(floor(gx1) / 7.0) - 0.5;
+          gx1 = fract(gx1);
+          vec4 gz1 = vec4(0.5) - abs(gx1) - abs(gy1);
+          vec4 sz1 = step(gz1, vec4(0.0));
+          gx1 -= sz1 * (step(0.0, gx1) - 0.5);
+          gy1 -= sz1 * (step(0.0, gy1) - 0.5);
+
+          vec3 g000 = vec3(gx0.x,gy0.x,gz0.x);
+          vec3 g100 = vec3(gx0.y,gy0.y,gz0.y);
+          vec3 g010 = vec3(gx0.z,gy0.z,gz0.z);
+          vec3 g110 = vec3(gx0.w,gy0.w,gz0.w);
+          vec3 g001 = vec3(gx1.x,gy1.x,gz1.x);
+          vec3 g101 = vec3(gx1.y,gy1.y,gz1.y);
+          vec3 g011 = vec3(gx1.z,gy1.z,gz1.z);
+          vec3 g111 = vec3(gx1.w,gy1.w,gz1.w);
+
+          vec4 norm0 = taylorInvSqrt(vec4(dot(g000, g000), dot(g010, g010),
+                                          dot(g100, g100), dot(g110, g110)));
+          g000 *= norm0.x;
+          g010 *= norm0.y;
+          g100 *= norm0.z;
+          g110 *= norm0.w;
+
+          vec4 norm1 = taylorInvSqrt(vec4(dot(g001, g001), dot(g011, g011),
+                                          dot(g101, g101), dot(g111, g111)));
+          g001 *= norm1.x;
+          g011 *= norm1.y;
+          g101 *= norm1.z;
+          g111 *= norm1.w;
+
+          float n000 = dot(g000, Pf0);
+          float n100 = dot(g100, vec3(Pf1.x, Pf0.yz));
+          float n010 = dot(g010, vec3(Pf0.x, Pf1.y, Pf0.z));
+          float n110 = dot(g110, vec3(Pf1.xy, Pf0.z));
+          float n001 = dot(g001, vec3(Pf0.xy, Pf1.z));
+          float n101 = dot(g101, vec3(Pf1.x, Pf0.y, Pf1.z));
+          float n011 = dot(g011, vec3(Pf0.x, Pf1.yz));
+          float n111 = dot(g111, Pf1);
+
+          vec3 fade_xyz = fade(Pf0);
+          vec4 n_z = mix(vec4(n000, n100, n010, n110),
+                         vec4(n001, n101, n011, n111), fade_xyz.z);
+          vec2 n_yz = mix(n_z.xy, n_z.zw, fade_xyz.y);
+          float n_xyz = mix(n_yz.x, n_yz.y, fade_xyz.x);
+
+          // 2.2 is a recommended factor for classic Perlin
+          return 2.2 * n_xyz;
+      }
+
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying float vNoise;
+
+      void main() {
+          // Pass the UVs to the fragment shader
+          vUv = uv;
+
+          // Calculate shift offsets based on time and direction
+          float shiftX = uTime * uNoiseShiftX * uNoiseShiftSpeed;
+          float shiftY = uTime * uNoiseShiftY * uNoiseShiftSpeed;
+
+          // Create animated noise used to displace the vertices with directional shift
+          vec3 noisePosition = vec3(
+              position.x * uNoiseScaleX + shiftX,
+              position.y * uNoiseScaleY + shiftY,
+              uTime * uNoiseSpeed
+          );
+          float noiseValue = cnoise(noisePosition) * uNoiseStrength;
+          vNoise = noiseValue; // We can also use this in the fragment shader if desired
+
+          // Displace vertex position along its normal
+          vec3 transformed = position + normal * noiseValue;
+
+          // Approximate a new normal based on local perturbation:
+          // Sample two slightly offset positions for building tangents
+          vec3 pos1 = position + vec3(0.01, 0.0, 0.0);
+          vec3 pos2 = position + vec3(0.0, 0.01, 0.0);
+
+          // Apply the same directional shift to the offset samples
+          float noise1 = cnoise(vec3(
+              pos1.x * uNoiseScaleX + shiftX,
+              pos1.y * uNoiseScaleY + shiftY,
+              uTime * uNoiseSpeed
+          )) * uNoiseStrength;
+
+          float noise2 = cnoise(vec3(
+              pos2.x * uNoiseScaleX + shiftX,
+              pos2.y * uNoiseScaleY + shiftY,
+              uTime * uNoiseSpeed
+          )) * uNoiseStrength;
+
+          vec3 disp1 = pos1 + normal * noise1;
+          vec3 disp2 = pos2 + normal * noise2;
+
+          // Build tangent/bitangent to reconstruct a normal
+          vec3 tangent = normalize(disp1 - transformed);
+          vec3 bitangent = normalize(disp2 - transformed);
+          vec3 newNormal = normalize(cross(tangent, bitangent));
+
+          vNormal = newNormal;
+
+          // Standard projection
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(transformed, 1.0);
+      }
+    </script>
+    <script type="x-shader/x-fragment" id="fragmentShader">
+      uniform float uTime;
+      uniform float uColorNoiseScale;
+      uniform float uColorNoiseSpeed;
+      uniform int uGradientMode;
+
+      // Grain effect parameters
+      uniform bool uEnableGrain;
+      uniform float uGrainIntensity;
+      uniform float uGrainScale;
+      uniform float uGrainDensity;
+      uniform float uGrainSpeed;
+      uniform float uGrainThreshold;
+
+      // Gradient shift parameters
+      uniform float uGradientShiftX;
+      uniform float uGradientShiftY;
+      uniform float uGradientShiftSpeed;
+
+      // Color stop data
+      uniform sampler2D uColorStops;
+      uniform int uColorStopCount;
+
+      uniform vec3 uLightDir;
+      uniform float uDiffuseIntensity;
+      uniform float uAmbientIntensity;
+      uniform float uRimLightIntensity;
+
+      vec4 permute(vec4 x) {
+          return mod(((x*34.0)+1.0)*x, 289.0);
+      }
+      vec4 taylorInvSqrt(vec4 r) {
+          return 1.79284291400159 - 0.85373472095314 * r;
+      }
+      vec3 fade(vec3 t) {
+          return t*t*t*(t*(t*6.0-15.0)+10.0);
+      }
+      /**
+       * cnoise: 3D Classic Perlin Noise
+       * Returns a value in the range [-1,1].
+       */
+      float cnoise(vec3 P) {
+          vec3 Pi0 = floor(P); // Integer part
+          vec3 Pi1 = Pi0 + vec3(1.0); // Integer part + 1
+          Pi0 = mod(Pi0, 289.0);
+          Pi1 = mod(Pi1, 289.0);
+          vec3 Pf0 = fract(P); // Fractional part
+          vec3 Pf1 = Pf0 - vec3(1.0); // Fractional part - 1.0
+
+          vec4 ix = vec4(Pi0.x, Pi1.x, Pi0.x, Pi1.x);
+          vec4 iy = vec4(Pi0.yy, Pi1.yy);
+          vec4 iz0 = Pi0.zzzz;
+          vec4 iz1 = Pi1.zzzz;
+
+          vec4 ixy = permute(permute(ix) + iy);
+          vec4 ixy0 = permute(ixy + iz0);
+          vec4 ixy1 = permute(ixy + iz1);
+
+          vec4 gx0 = ixy0 / 7.0;
+          vec4 gy0 = fract(floor(gx0) / 7.0) - 0.5;
+          gx0 = fract(gx0);
+          vec4 gz0 = vec4(0.5) - abs(gx0) - abs(gy0);
+          vec4 sz0 = step(gz0, vec4(0.0));
+          gx0 -= sz0 * (step(0.0, gx0) - 0.5);
+          gy0 -= sz0 * (step(0.0, gy0) - 0.5);
+
+          vec4 gx1 = ixy1 / 7.0;
+          vec4 gy1 = fract(floor(gx1) / 7.0) - 0.5;
+          gx1 = fract(gx1);
+          vec4 gz1 = vec4(0.5) - abs(gx1) - abs(gy1);
+          vec4 sz1 = step(gz1, vec4(0.0));
+          gx1 -= sz1 * (step(0.0, gx1) - 0.5);
+          gy1 -= sz1 * (step(0.0, gy1) - 0.5);
+
+          vec3 g000 = vec3(gx0.x,gy0.x,gz0.x);
+          vec3 g100 = vec3(gx0.y,gy0.y,gz0.y);
+          vec3 g010 = vec3(gx0.z,gy0.z,gz0.z);
+          vec3 g110 = vec3(gx0.w,gy0.w,gz0.w);
+          vec3 g001 = vec3(gx1.x,gy1.x,gz1.x);
+          vec3 g101 = vec3(gx1.y,gy1.y,gz1.y);
+          vec3 g011 = vec3(gx1.z,gy1.z,gz1.z);
+          vec3 g111 = vec3(gx1.w,gy1.w,gz1.w);
+
+          vec4 norm0 = taylorInvSqrt(vec4(dot(g000, g000), dot(g010, g010),
+                                          dot(g100, g100), dot(g110, g110)));
+          g000 *= norm0.x;
+          g010 *= norm0.y;
+          g100 *= norm0.z;
+          g110 *= norm0.w;
+
+          vec4 norm1 = taylorInvSqrt(vec4(dot(g001, g001), dot(g011, g011),
+                                          dot(g101, g101), dot(g111, g111)));
+          g001 *= norm1.x;
+          g011 *= norm1.y;
+          g101 *= norm1.z;
+          g111 *= norm1.w;
+
+          float n000 = dot(g000, Pf0);
+          float n100 = dot(g100, vec3(Pf1.x, Pf0.yz));
+          float n010 = dot(g010, vec3(Pf0.x, Pf1.y, Pf0.z));
+          float n110 = dot(g110, vec3(Pf1.xy, Pf0.z));
+          float n001 = dot(g001, vec3(Pf0.xy, Pf1.z));
+          float n101 = dot(g101, vec3(Pf1.x, Pf0.y, Pf1.z));
+          float n011 = dot(g011, vec3(Pf0.x, Pf1.yz));
+          float n111 = dot(g111, Pf1);
+
+          vec3 fade_xyz = fade(Pf0);
+          vec4 n_z = mix(vec4(n000, n100, n010, n110),
+                         vec4(n001, n101, n011, n111), fade_xyz.z);
+          vec2 n_yz = mix(n_z.xy, n_z.zw, fade_xyz.y);
+          float n_xyz = mix(n_yz.x, n_yz.y, fade_xyz.x);
+
+          // 2.2 is a recommended factor for classic Perlin
+          return 2.2 * n_xyz;
+      }
+
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying float vNoise;
+
+      // Maximum number of color stops we can process
+      #define MAX_COLOR_STOPS 10
+
+      // Linear interpolation between two colors
+      vec3 linearGradient(vec3 colorA, vec3 colorB, float t) {
+          return mix(colorA, colorB, t);
+      }
+
+      // Step function between colors (hard transitions)
+      vec3 stepGradient(vec3 colors[4], float t) {
+          if (t < 0.25) return colors[0];
+          if (t < 0.5) return colors[1];
+          if (t < 0.75) return colors[2];
+          return colors[3];
+      }
+
+      // Smoother step function (softer transitions)
+      vec3 smoothStepGradient(vec3 colors[4], float t) {
+          if (t < 0.33) {
+              return mix(colors[0], colors[1], smoothstep(0.0, 1.0, t / 0.33));
+          } else if (t < 0.66) {
+              return mix(colors[1], colors[2], smoothstep(0.0, 1.0, (t - 0.33) / 0.33));
+          } else {
+              return mix(colors[2], colors[3], smoothstep(0.0, 1.0, (t - 0.66) / 0.34));
+          }
+      }
+
+      // Cubic B-spline basis function for t in [0..1] and 4 control points P0..P3.
+      vec3 bSpline(vec3 P0, vec3 P1, vec3 P2, vec3 P3, float t) {
+          // For a uniform cubic B-spline, the basis can be written as:
+          // w0 = (-t^3 + 3t^2 - 3t + 1) / 6
+          // w1 = (3t^3 - 6t^2 + 4) / 6
+          // w2 = (-3t^3 + 3t^2 + 3t + 1) / 6
+          // w3 = t^3 / 6
+          float t2 = t * t;
+          float t3 = t2 * t;
+
+          float w0 = (1.0 / 6.0) * (-t3 + 3.0 * t2 - 3.0 * t + 1.0);
+          float w1 = (1.0 / 6.0) * (3.0 * t3 - 6.0 * t2 + 4.0);
+          float w2 = (1.0 / 6.0) * (-3.0 * t3 + 3.0 * t2 + 3.0 * t + 1.0);
+          float w3 = (1.0 / 6.0) * (t3);
+
+          return P0 * w0 + P1 * w1 + P2 * w2 + P3 * w3;
+      }
+
+      // Get color and position from the color stops texture
+      vec4 getColorStop(int index) {
+          // Handle edge case where there are no stops at all - avoid division by zero
+          if (uColorStopCount <= 0) {
+              // Return a bright error color with position 0
+              return vec4(1.0, 0.0, 1.0, 0.0);
+          }
+
+          // Clamp index to valid range
+          int clampedIndex = index;
+          if (clampedIndex >= uColorStopCount) {
+              clampedIndex = uColorStopCount - 1;
+          }
+
+          // Normalize the index to 0..1 range based on actual texture width
+          // Handle special case where we have exactly 1 stop to avoid division by zero
+          float normIndex = (uColorStopCount == 1) ? 0.0 : float(clampedIndex) / float(uColorStopCount - 1);
+          return texture2D(uColorStops, vec2(normIndex, 0.0));
+      }
+
+      // Find the two color stops surrounding position t and interpolate between them
+      vec3 multiStopGradient(float t) {
+          // If we don't have stops, use a fallback color
+          if (uColorStopCount <= 0) {
+              return vec3(1.0, 0.0, 1.0); // Error color (magenta)
+          }
+
+          // Edge cases - before first stop or after last stop
+          vec4 firstStop = getColorStop(0);
+          vec4 lastStop = getColorStop(uColorStopCount - 1);
+
+          if (t <= firstStop.a) {
+              return firstStop.rgb;
+          }
+
+          if (t >= lastStop.a) {
+              return lastStop.rgb;
+          }
+
+          // Default color in case we don't find a pair (shouldn't happen)
+          vec3 resultColor = vec3(1.0, 0.0, 1.0); // Bright magenta as error indicator
+
+          // Find the two stops we're between
+          for (int i = 0; i < MAX_COLOR_STOPS - 1; i++) {
+              if (i >= uColorStopCount - 1) break;
+
+              vec4 stop1 = getColorStop(i);
+              vec4 stop2 = getColorStop(i + 1);
+
+              float pos1 = stop1.a;
+              float pos2 = stop2.a;
+
+              if (t >= pos1 && t <= pos2) {
+                  // Normalize t between these stops
+                  float localT = (t - pos1) / (pos2 - pos1);
+
+                  // Apply gradient mode between these two stops
+                  if (uGradientMode == 0) {
+                      // For B-spline, we need 4 control points
+                      // Get prev and next stops if available, otherwise duplicate
+                      vec3 prevColor = i > 0 ? getColorStop(i - 1).rgb : stop1.rgb;
+                      vec3 nextColor = i < uColorStopCount - 2 ? getColorStop(i + 2).rgb : stop2.rgb;
+
+                      // Return B-spline interpolation
+                      resultColor = bSpline(prevColor, stop1.rgb, stop2.rgb, nextColor, localT);
+                  }
+                  else if (uGradientMode == 1) {
+                      // Linear interpolation
+                      resultColor = linearGradient(stop1.rgb, stop2.rgb, localT);
+                  }
+                  else if (uGradientMode == 2) {
+                      // Step function - return first color
+                      resultColor = stop1.rgb;
+                  }
+                  else if (uGradientMode == 3) {
+                      // Smooth step
+                      resultColor = mix(stop1.rgb, stop2.rgb, smoothstep(0.0, 1.0, localT));
+                  }
+                  else {
+                      // Default to linear
+                      resultColor = linearGradient(stop1.rgb, stop2.rgb, localT);
+                  }
+              }
+          }
+
+          return resultColor;
+      }
+
+      // Find minimum distance to any color stop
+      float findMinDistanceToColorStop(float t) {
+          float minDist = 1.0;
+
+          for (int i = 0; i < MAX_COLOR_STOPS; i++) {
+              if (i >= uColorStopCount) break;
+
+              vec4 stop = getColorStop(i);
+              float dist = abs(t - stop.a);
+              minDist = min(minDist, dist);
+          }
+
+          return minDist;
+      }
+
+      // Random function for grain effect
+      float random(vec2 st) {
+          return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
+      }
+
+      // Generate grain pattern
+      float generateGrain(vec2 uv, float time, vec2 gradientOffset, float t) {
+          // Create a much finer grain effect
+          float pixelSize = 500.0 * uGrainScale; // Higher scale = finer grain
+
+          // Apply the gradient offset at half speed for the grain effect
+          // This makes the grain move at half the speed of the gradient
+          vec2 offsetUv = uv + gradientOffset * uGrainSpeed * 0.5;
+
+          vec2 pixelatedUv = floor(offsetUv * pixelSize) / pixelSize;
+
+          // Add some random offset to each pixel
+          vec2 grainUv = pixelatedUv + random(pixelatedUv) * 0.002;
+
+          // Generate random noise
+          float noise = random(grainUv);
+
+          // Apply density - higher density means more grains
+          // We use a threshold based on the density parameter
+          float densityThreshold = 1.0 - uGrainDensity;
+
+          // Make the noise more pronounced near color transitions
+          // Calculate how close we are to a transition point (0.25, 0.5, 0.75)
+          float transitionFactor = 0.0;
+
+          // Check distance to transition points (assuming 4 colors with transitions at 0.25, 0.5, 0.75)
+          float d1 = abs(t - 0.25);
+          float d2 = abs(t - 0.5);
+          float d3 = abs(t - 0.75);
+
+          // Find the closest transition point
+          float minDist = min(min(d1, d2), d3);
+
+          // Create a transition factor that's higher near transitions
+          // 0.1 controls how wide the transition area is
+          transitionFactor = 1.0 - smoothstep(0.0, 0.1, minDist);
+
+          // Adjust noise based on transition factor and density
+          // Higher density = more grains (lower threshold)
+          float threshold = densityThreshold - transitionFactor * 0.3;
+          noise = step(threshold, noise);
+
+          return noise;
+      }
+
+      void main() {
+          // Basic lighting
+          vec3 light = normalize(uLightDir);
+          float diffuse = max(0.0, dot(vNormal, light)) * uDiffuseIntensity + uAmbientIntensity;
+
+          // Create a gradient shift offset
+          vec2 gradientOffset = vec2(
+              uTime * uGradientShiftX * uGradientShiftSpeed * 10.0,
+              uTime * uGradientShiftY * uGradientShiftSpeed * 10.0
+          );
+
+          // Sample noise with the gradient shift applied DIRECTLY to the noise coordinate
+          float noiseVal = cnoise(vec3(
+              vUv.x * uColorNoiseScale + gradientOffset.x,
+              vUv.y * uColorNoiseScale + gradientOffset.y,
+              uTime * uColorNoiseSpeed
+          ));
+
+          // Map to [0,1] range
+          float t = (noiseVal + 1.0) * 0.5;
+
+          // Get color from our multi-stop gradient function
+          vec3 chosenColor = multiStopGradient(t);
+
+          // Apply diffuse lighting
+          vec3 finalColor = chosenColor * diffuse;
+
+          // Subtle rim light from Z+ direction
+          float rim = 1.0 - max(0.0, dot(vNormal, vec3(0.0, 0.0, 1.0)));
+          rim = pow(rim, 2.0) * uRimLightIntensity;
+          finalColor += vec3(1.0, 0.9, 0.8) * rim;
+
+          // Apply grain effect if enabled
+          if (uEnableGrain) {
+              // Get the t value (position in gradient) for this pixel
+              float t = (noiseVal + 1.0) * 0.5;
+
+              // Use the same gradient offset for the grain effect
+              float grain = generateGrain(vUv, uTime, gradientOffset, t);
+
+              // Instead of just darkening/lightening, we'll create a color variation
+              // by sampling nearby colors in the gradient
+
+              // Sample colors slightly before and after current position
+              float tOffset = uGrainThreshold * grain; // Offset based on grain and threshold parameter
+
+              // Get colors before and after current position
+              vec3 colorBefore = multiStopGradient(max(0.0, t - tOffset));
+              vec3 colorAfter = multiStopGradient(min(1.0, t + tOffset));
+
+              // Calculate transition factor (how close we are to a color stop transition)
+              float minDist = findMinDistanceToColorStop(t);
+              float transitionFactor = 1.0 - smoothstep(0.0, 0.1, minDist);
+
+              // Mix between the colors based on grain value
+              vec3 grainColor;
+              if (grain > 0.5) {
+                  // Use color from slightly ahead in the gradient
+                  grainColor = colorAfter;
+              } else {
+                  // Use color from slightly behind in the gradient
+                  grainColor = colorBefore;
+              }
+
+              // Apply more grain effect near transitions
+              float grainStrength = uGrainIntensity * (transitionFactor * 0.7 + 0.3);
+
+              // Mix the original color with the grain-affected color
+              finalColor = mix(finalColor, grainColor, grainStrength);
+          }
+
+          gl_FragColor = vec4(finalColor, 1.0);
+      }
+    </script>
+    <script>
+    (function () {
+      var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      var isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+
+      var container = document.getElementById("container");
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(22, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(2.0577, -0.4975, 1.3576);
+      camera.lookAt(0.4493, -0.0748, -0.5325);
+
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setClearColor(0, 0);
+      container.appendChild(renderer.domElement);
+
+      var stops = [
+        { position: 0, color: new THREE.Color("{{parameter: color1}}") },
+        { position: 0.5841121495327103, color: new THREE.Color("{{parameter: color2}}") },
+        { position: 0.7616822429906542, color: new THREE.Color("{{parameter: color3}}") },
+        { position: 1, color: new THREE.Color("{{parameter: color4}}") }
+      ].sort(function (a, b) { return a.position - b.position; });
+      var count = stops.length, data = new Uint8Array(count * 4);
+      for (var i = 0; i < stops.length; i++) {
+        var o = i * 4, s = stops[i];
+        data[o] = Math.floor(s.color.r * 255);
+        data[o + 1] = Math.floor(s.color.g * 255);
+        data[o + 2] = Math.floor(s.color.b * 255);
+        data[o + 3] = Math.floor(s.position * 255);
+      }
+      var colorStops = new THREE.DataTexture(data, count, 1, THREE.RGBAFormat);
+      colorStops.needsUpdate = true;
+
+      var uniforms = {
+        uTime: { value: 0 },
+        uNoiseScaleX: { value: 2.58 },
+        uNoiseScaleY: { value: 2.3200000000000003 },
+        uNoiseSpeed: { value: 0 },
+        uNoiseStrength: { value: 0.14 },
+        uNoiseShiftX: { value: -0.03 },
+        uNoiseShiftY: { value: 0.23 },
+        uNoiseShiftSpeed: { value: 0.24 },
+        uColorNoiseScale: { value: 4.9 },
+        uColorNoiseSpeed: { value: 0 },
+        uGradientMode: { value: 1 },
+        uEnableGrain: { value: !isMobile },
+        uGrainIntensity: { value: 0 },
+        uGrainScale: { value: 3 },
+        uGrainDensity: { value: 0.5 },
+        uGrainSpeed: { value: 0.2 },
+        uGrainThreshold: { value: 0.1 },
+        uGradientShiftX: { value: 0.03 },
+        uGradientShiftY: { value: 0.11 },
+        uGradientShiftSpeed: { value: 0.06 },
+        uColorStops: { value: colorStops },
+        uColorStopCount: { value: 4 },
+        uLightDir: { value: new THREE.Vector3(0.44597648774829973, 0.6689647316224496, 0.5946353169977331) },
+        uDiffuseIntensity: { value: 0.8 },
+        uAmbientIntensity: { value: 0.7 },
+        uRimLightIntensity: { value: 0.7 }
+      };
+
+      var material = new THREE.ShaderMaterial({
+        vertexShader: document.getElementById("vertexShader").textContent,
+        fragmentShader: document.getElementById("fragmentShader").textContent,
+        uniforms: uniforms,
+        wireframe: true
+      });
+      var segments = isLowEnd ? 32 : 64;
+      var mesh = new THREE.Mesh(new THREE.PlaneGeometry(4, 4, segments, segments), material);
+      mesh.rotation.x = -0.8975979010256552;
+      mesh.rotation.y = 0.1308996938995747;
+      mesh.rotation.z = 0;
+      scene.add(mesh);
+
+      var clock = new THREE.Clock();
+      var speed = (isMobile ? 0.5 : 1) * {{parameter: speed}};
+      var frameSkip = isLowEnd ? 2 : 1, frame = 0;
+      (function tick() {
+        requestAnimationFrame(tick);
+        frame++;
+        if (frame % frameSkip !== 0) return;
+        var delta = Math.min(clock.getDelta(), 1 / 30);
+        uniforms.uTime.value += 0.009 * delta * 60 * speed;
+        renderer.render(scene, camera);
+      })();
+
+      window.addEventListener("resize", function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+      });
+    })();
+    </script>
+  </body>
+  </html>
