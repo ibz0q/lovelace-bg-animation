@@ -284,7 +284,11 @@ function initializeRuntimeVariables() {
         }, {})
         : false,
     },
-    "sort": ["random", "reverse", "id_asc", "id_desc"].includes(rootPluginConfig?.sort) ? rootPluginConfig.sort : "random"
+    "sort": ["random", "reverse", "id_asc", "id_desc"].includes(rootPluginConfig?.sort) ? rootPluginConfig.sort : "random",
+    "interaction": {
+      "mouse": resolveMouseEvents(rootPluginConfig.interaction?.mouse),
+      "gesture": resolveGestureConfig(rootPluginConfig.interaction?.gesture),
+    },
   }
 
   lovelaceUI.pluginAssetPath = (() => {
@@ -381,6 +385,9 @@ async function processBackgroundFrame(packageConfig, packageManifest) {
     iframeElement.scrolling = "no";
     iframeElement.className = applicationIdentifiers.appNameShort;
     iframeElement.srcdoc = packageManifest.template__processed;
+    iframeElement.dataset.mouse = (packageConfig.interaction?.mouse !== undefined
+      ? resolveMouseEvents(packageConfig.interaction.mouse)
+      : rootPluginConfig.interaction.mouse).join(' ');
     iframeElement.style.cssText = packageConfig.style;
     Object.assign(iframeElement.style, { zIndex: zIndex++, opacity: '0', position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', transition: rootPluginConfig.transition.enable ? `opacity ${rootPluginConfig.transition.duration}ms ease-in-out` : '' });
     containerElement.replaceChildren(iframeElement);
@@ -457,6 +464,280 @@ async function processBackgroundFrame(packageConfig, packageManifest) {
     }, packageConfig.redraw);
   }
 
+}
+
+const mouseEventGroups = {
+  hover: ['pointermove', 'mousemove'],
+  scroll: ['wheel'],
+  click: ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click'],
+  touch: ['touchstart', 'touchmove', 'touchend', 'touchcancel'],
+};
+const mouseMoveEvents = ['pointermove', 'mousemove', 'touchmove'];
+let interactionRelayInstalled = false;
+
+function resolveMouseEvents(value) {
+  if (value === true) return ['hover', 'scroll', 'touch'];
+  if (!value) return [];
+  return [].concat(value).map(group => String(group).toLowerCase().trim()).filter(group => mouseEventGroups[group]);
+}
+
+function getMouseEventGroup(type) {
+  return Object.keys(mouseEventGroups).find(group => mouseEventGroups[group].includes(type));
+}
+
+function getActiveBackgroundIframe() {
+  const container = Array.from(lovelaceUI.frameContainers || []).find(frame => frame.getAttribute('data-frame-active') === 'true');
+  return container?.querySelector('iframe') || null;
+}
+
+function relayEventToBackground(event, iframe) {
+  const win = iframe?.contentWindow, doc = iframe?.contentDocument;
+  if (!win || !doc) return;
+
+  const rect = iframe.getBoundingClientRect();
+  const isTouch = event.type.startsWith('touch');
+  const point = isTouch ? (event.changedTouches?.[0] || event.touches?.[0]) : event;
+  if (!point) return;
+  const x = point.clientX - rect.left, y = point.clientY - rect.top;
+  const target = doc.elementFromPoint(x, y) || doc.body || doc.documentElement;
+  if (!target) return;
+
+  const mouseInit = {
+    bubbles: true, cancelable: true, composed: true, view: win,
+    clientX: x, clientY: y, screenX: point.screenX, screenY: point.screenY,
+    button: event.button ?? 0, buttons: event.buttons ?? (event.type === 'touchend' ? 0 : 1),
+    movementX: event.movementX ?? 0, movementY: event.movementY ?? 0,
+    ctrlKey: event.ctrlKey, shiftKey: event.shiftKey, altKey: event.altKey, metaKey: event.metaKey,
+  };
+
+  if (event.type.startsWith('pointer') && win.PointerEvent) {
+    target.dispatchEvent(new win.PointerEvent(event.type, { ...mouseInit, pointerId: event.pointerId, pointerType: event.pointerType, isPrimary: event.isPrimary, width: event.width, height: event.height, pressure: event.pressure }));
+  } else if (event.type === 'wheel') {
+    target.dispatchEvent(new win.WheelEvent('wheel', { ...mouseInit, deltaX: event.deltaX, deltaY: event.deltaY, deltaZ: event.deltaZ, deltaMode: event.deltaMode }));
+  } else if (isTouch) {
+    if (win.TouchEvent && win.Touch) {
+      const toTouches = (list) => Array.from(list || []).map(touch => new win.Touch({
+        identifier: touch.identifier, target, clientX: touch.clientX - rect.left, clientY: touch.clientY - rect.top,
+        screenX: touch.screenX, screenY: touch.screenY, radiusX: touch.radiusX, radiusY: touch.radiusY, force: touch.force,
+      }));
+      target.dispatchEvent(new win.TouchEvent(event.type, {
+        bubbles: true, cancelable: true, composed: true, view: win,
+        touches: toTouches(event.touches), targetTouches: toTouches(event.touches), changedTouches: toTouches(event.changedTouches),
+      }));
+    }
+    if (event.type === 'touchstart' || event.type === 'touchmove') {
+      target.dispatchEvent(new win.MouseEvent('mousemove', mouseInit));
+    }
+  } else {
+    target.dispatchEvent(new win.MouseEvent(event.type, mouseInit));
+  }
+}
+
+function installInteractionRelay() {
+  if (interactionRelayInstalled) return;
+  interactionRelayInstalled = true;
+  isDebug ? console.log("installInteractionRelay: Called") : null;
+
+  let pendingMoves = new Map();
+  const flushMoves = () => {
+    const iframe = getActiveBackgroundIframe();
+    iframe && pendingMoves.forEach(event => relayEventToBackground(event, iframe));
+    pendingMoves.clear();
+  };
+
+  const onInput = (event) => {
+    const iframe = getActiveBackgroundIframe();
+    if (!event.isTrusted || document.hidden || !iframe?.dataset.mouse?.split(' ').includes(getMouseEventGroup(event.type))) return;
+    try {
+      if (mouseMoveEvents.includes(event.type)) {
+        pendingMoves.size == 0 && requestAnimationFrame(flushMoves);
+        pendingMoves.set(event.type, event);
+      } else {
+        relayEventToBackground(event, iframe);
+      }
+    } catch (error) {
+      isDebug ? console.log("installInteractionRelay: Failed to relay " + event.type, error) : null;
+    }
+  };
+
+  Object.values(mouseEventGroups).flat().forEach(type => window.addEventListener(type, onInput, { capture: true, passive: true }));
+}
+
+// Webcam motion tracking, no model: frames are shrunk to 64x48 greyscale, compared, then discarded.
+const gestureDefaults = { mirror: true, sensitivity: 0.5, dwell: 800, cursor: true };
+const gestureFrame = { width: 64, height: 48 };
+const gestureFps = 15;
+const gestureIdleStop = 10000;
+let gestureState = null;
+
+function resolveGestureConfig(value) {
+  if (!value) return false;
+  return { ...gestureDefaults, ...(typeof value === 'object' ? value : {}) };
+}
+
+function relayGestureEvent(type, extra = {}) {
+  const iframe = getActiveBackgroundIframe();
+  const group = type === 'dblclick' ? 'click' : getMouseEventGroup(type);
+  if (!iframe?.dataset.mouse?.split(' ').includes(group)) return;
+  const { x, y, grabbing } = gestureState;
+  relayEventToBackground({
+    type, clientX: x, clientY: y, screenX: x, screenY: y,
+    pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0, buttons: grabbing ? 1 : 0, ...extra,
+  }, iframe);
+}
+
+function createGestureCursor() {
+  const cursor = document.createElement('div');
+  cursor.className = 'bg-animation-gesture-cursor';
+  cursor.style.cssText = 'position: fixed; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; pointer-events: none; z-index: 2147483647; opacity: 0; transition: opacity 300ms, transform 80ms linear; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 8px rgba(0, 0, 0, 0.5);';
+  document.body.appendChild(cursor);
+  return cursor;
+}
+
+function updateGestureCursor(now, settings) {
+  const { cursor, x, y, active, grabbing, stillSince, lastMotion } = gestureState;
+  if (!cursor) return;
+  const progress = active ? Math.min(1, (now - stillSince) / settings.dwell) : 0;
+  cursor.style.transform = `translate(${x}px, ${y}px) scale(${grabbing ? 0.7 : 1})`;
+  cursor.style.background = `conic-gradient(rgba(255, 255, 255, 0.6) ${progress * 360}deg, rgba(255, 255, 255, 0.1) 0deg)`;
+  cursor.style.opacity = now - lastMotion < 3000 ? '1' : '0';
+}
+
+function trackGestureFrame() {
+  const settings = rootPluginConfig?.interaction?.gesture;
+  const now = performance.now();
+  if (!gestureState || !settings) return;
+  if (!getActiveBackgroundIframe()) {
+    if (now - gestureState.lastBackground > gestureIdleStop) stopGestureTracking();
+    return;
+  }
+  gestureState.lastBackground = now;
+
+  const { width, height } = gestureFrame;
+  gestureState.context.drawImage(gestureState.video, 0, 0, width, height);
+  const pixels = gestureState.context.getImageData(0, 0, width, height).data;
+  const frame = new Uint8Array(width * height);
+  for (let i = 0; i < frame.length; i++) {
+    frame[i] = (pixels[i * 4] * 77 + pixels[i * 4 + 1] * 150 + pixels[i * 4 + 2] * 29) >> 8;
+  }
+  const previous = gestureState.previous;
+  gestureState.previous = frame;
+  if (!previous) return;
+
+  const threshold = 60 - Math.min(1, Math.max(0, settings.sensitivity)) * 40;
+  let count = 0, sumX = 0, sumY = 0;
+  for (let i = 0; i < frame.length; i++) {
+    if (Math.abs(frame[i] - previous[i]) > threshold) {
+      count++;
+      sumX += i % width;
+      sumY += (i / width) | 0;
+    }
+  }
+
+  const moving = count > frame.length * 0.01 && count < frame.length * 0.5;
+  if (moving) {
+    let cx = sumX / count / (width - 1), cy = sumY / count / (height - 1);
+    if (settings.mirror) cx = 1 - cx;
+    gestureState.x += (cx * window.innerWidth - gestureState.x) * 0.4;
+    gestureState.y += (cy * window.innerHeight - gestureState.y) * 0.4;
+    gestureState.edge = cx < 0.08 || cx > 0.92 || cy < 0.08 || cy > 0.92;
+    gestureState.active = true;
+    gestureState.acted = false;
+    gestureState.stillSince = now;
+    gestureState.lastMotion = now;
+    relayGestureEvent('pointermove');
+    relayGestureEvent('mousemove');
+    detectGestureSwipe(cx, cy, now);
+  } else if (gestureState.active) {
+    handleGestureStill(now, settings);
+  }
+  updateGestureCursor(now, settings);
+}
+
+function detectGestureSwipe(cx, cy, now) {
+  const history = gestureState.history;
+  history.push({ cx, cy, now });
+  while (history.length && now - history[0].now > 300) history.shift();
+  const dx = cx - history[0].cx, dy = cy - history[0].cy;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 0.35 || (Math.abs(dx) < 2 * Math.abs(dy) && Math.abs(dy) < 2 * Math.abs(dx))) return;
+  const horizontal = Math.abs(dx) > Math.abs(dy);
+  relayGestureEvent('wheel', { deltaX: horizontal ? Math.sign(dx) * 300 : 0, deltaY: horizontal ? 0 : Math.sign(dy) * 300, deltaZ: 0, deltaMode: 0 });
+  history.length = 0;
+  gestureState.active = false;
+}
+
+function handleGestureStill(now, settings) {
+  const still = now - gestureState.stillSince;
+  if (gestureState.grabbing) {
+    if (still >= settings.dwell) {
+      relayGestureEvent('pointerup');
+      relayGestureEvent('mouseup');
+      gestureState.grabbing = false;
+      gestureState.active = false;
+    }
+    return;
+  }
+  if (gestureState.edge) {
+    gestureState.active = false;
+    return;
+  }
+  if (!gestureState.acted && still >= settings.dwell) {
+    gestureState.acted = true;
+    ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(type => relayGestureEvent(type));
+    if (now - gestureState.lastClick < settings.dwell * 2.5) relayGestureEvent('dblclick');
+    gestureState.lastClick = now;
+  } else if (still >= settings.dwell * 2.5) {
+    relayGestureEvent('pointerdown');
+    relayGestureEvent('mousedown');
+    gestureState.grabbing = true;
+    gestureState.active = false;
+  }
+}
+
+async function startGestureTracking() {
+  if (gestureState || document.hidden) return;
+  if (!navigator.mediaDevices?.getUserMedia) {
+    console.warn("startGestureTracking: Camera access needs HTTPS");
+    return;
+  }
+  gestureState = { starting: true };
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 160, height: 120, frameRate: gestureFps, facingMode: 'user' }, audio: false });
+    const video = Object.assign(document.createElement('video'), { muted: true, playsInline: true, srcObject: stream });
+    await video.play();
+    const canvas = Object.assign(document.createElement('canvas'), gestureFrame);
+    const now = performance.now();
+    gestureState = {
+      stream, video, context: canvas.getContext('2d', { willReadFrequently: true }),
+      cursor: rootPluginConfig.interaction.gesture.cursor ? createGestureCursor() : null,
+      previous: null, history: [], x: window.innerWidth / 2, y: window.innerHeight / 2,
+      active: false, acted: false, grabbing: false, edge: false,
+      stillSince: now, lastMotion: 0, lastClick: 0, lastBackground: now,
+    };
+    gestureState.timer = setInterval(trackGestureFrame, 1000 / gestureFps);
+    isDebug ? console.log("startGestureTracking: Camera on") : null;
+  } catch (error) {
+    gestureState = null;
+    console.warn("startGestureTracking: Camera unavailable", error);
+  }
+}
+
+function stopGestureTracking() {
+  if (!gestureState || gestureState.starting) return;
+  clearInterval(gestureState.timer);
+  gestureState.stream.getTracks().forEach(track => track.stop());
+  gestureState.cursor?.remove();
+  gestureState = null;
+  isDebug ? console.log("stopGestureTracking: Camera off") : null;
+}
+
+function syncGestureTracking() {
+  if (!syncGestureTracking.listening) {
+    syncGestureTracking.listening = true;
+    document.addEventListener('visibilitychange', syncGestureTracking);
+  }
+  if (rootPluginConfig?.interaction?.gesture && !document.hidden) startGestureTracking();
+  else stopGestureTracking();
 }
 
 function getCurrentViewPath() {
@@ -740,6 +1021,8 @@ async function initialize() {
 
   if (initializeLovelaceVars == true && lovelaceUI.lovelaceObject.config["bg-animation"]) {
     initializeRuntimeVariables();
+    installInteractionRelay();
+    syncGestureTracking();
     await setPlaylistIndexes();
     await getGalleryRootManifest();
     await initializeStagePlaylists();

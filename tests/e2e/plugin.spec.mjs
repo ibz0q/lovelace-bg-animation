@@ -110,3 +110,28 @@ test('control card is registered and switches the background', async ({ page }) 
   await expect(page.locator('#bg-animation-container iframe.lovelace-bg-animation')).toHaveCount(1, { timeout: 10_000 });
   await expect(page.locator(activeIframe)).toHaveCSS('opacity', '1');
 });
+
+test('relays hover and scroll input into the background', async ({ page }) => {
+  await openDashboard(page);
+  const iframe = page.locator(activeIframe);
+  await expect(iframe).toHaveCSS('opacity', '1');
+
+  const frame = await iframe.elementHandle().then((h) => h.contentFrame());
+  await frame.evaluate(() => {
+    window.__relayed = {};
+    for (const type of ['mousemove', 'pointermove', 'wheel', 'click']) {
+      addEventListener(type, () => { window.__relayed[type] = (window.__relayed[type] || 0) + 1; }, { passive: true });
+    }
+  });
+
+  // Real input lands on the dashboard above the background; the plugin replays it inside.
+  await page.mouse.move(200, 200);
+  await page.mouse.move(600, 400, { steps: 8 });
+  await page.mouse.wheel(0, 200);
+  await page.mouse.click(640, 400);
+
+  await expect.poll(() => frame.evaluate(() => window.__relayed.mousemove || 0)).toBeGreaterThan(0);
+  const relayed = await frame.evaluate(() => window.__relayed);
+  expect(relayed.wheel, 'wheel should be relayed').toBeGreaterThan(0);
+  expect(relayed.click, 'click is not in the configured list').toBeUndefined();
+});
