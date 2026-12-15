@@ -16,6 +16,8 @@
   },
   "dependencies": {
     "cheerio": "^1.2.0",
+    "gifenc": "^1.0.3",
+    "pngjs": "^7.0.0",
     "prettier": "^3.10.3",
     "simple-git": "^4.3.0",
     "string-similarity": "^4.0.4"

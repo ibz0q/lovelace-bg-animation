@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const YAML = require('yaml');
 const { version } = require('../package.json');
+const { getLatestPackages } = require('./latest-packages');
 
 process.chdir(__dirname);
 
@@ -246,6 +247,32 @@ readmeContent = readmeContent.replace(regex, `$1\n\n${authorsHtml}\n\n$3`);
 regex = /(### 🙏 Contributors)([\s\S]*?)(## Usage)/;
 
 readmeContent = readmeContent.replace(regex, `$1\n\n${contributorsHtml}\n\n$3`);
+
+// "Latest backgrounds" grid: newest packages as animated thumbnails (preview.gif, made by
+// create-imagepreview.js in the Pages workflow), 4 per row, each linking to its live preview.
+const pagesRoot = 'https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata';
+const latestCells = getLatestPackages(galleryDir).map((id) => {
+  const name = YAML.parse(fs.readFileSync(path.join(galleryDir, id, 'package.yaml'), 'utf8'))?.metadata?.name?.trim() || id;
+  return `<td align="center" width="25%"><a href="${pagesRoot}/${id}/preview.html"><img src="${pagesRoot}/${id}/preview.gif" width="200" alt="${name}"></a><br><sub><a href="${pagesRoot}/${id}/preview.html">${name}</a></sub></td>`;
+});
+const latestRows = [];
+for (let i = 0; i < latestCells.length; i += 4) latestRows.push(`<tr>\n${latestCells.slice(i, i + 4).join('\n')}\n</tr>`);
+const latestGrid = `<!-- latest-backgrounds:start -->
+### Latest backgrounds
+
+<table>
+${latestRows.join('\n')}
+</table>
+
+[See all ${count - 1} backgrounds with previews](docs/EXTENDED.md)
+<!-- latest-backgrounds:end -->`;
+
+if (/<!-- latest-backgrounds:start -->[\s\S]*?<!-- latest-backgrounds:end -->/.test(readmeContent)) {
+  readmeContent = readmeContent.replace(/<!-- latest-backgrounds:start -->[\s\S]*?<!-- latest-backgrounds:end -->/, latestGrid);
+} else {
+  // First run: replace the old demo GIF block under the release line.
+  readmeContent = readmeContent.replace(/<p align="center">\s*\[<img src="https:\/\/i\.imgur\.com\/[^"]+">\]\([^)]+\)\s*<\/p>/, latestGrid);
+}
 
 // Replace the version number with the one from package.json
 readmeContent = readmeContent.replace(/Current Release:\s*v[\d\.]+/g, `Current Release: v${version}`);

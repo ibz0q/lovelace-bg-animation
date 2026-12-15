@@ -3,7 +3,51 @@ const fs = require('fs');
 const path = require('path');
 process.chdir(__dirname);
 
+const { PNG } = require('pngjs');
+const { GIFEncoder, quantize, applyPalette } = require('gifenc');
+const { getLatestPackages } = require('./latest-packages');
+
 const metadataFolder = '../gallery/metadata'; // Replace with your actual metadata folder path
+
+// Low frame rate animated thumbnails for the README "Latest backgrounds" grid.
+const latestPackages = getLatestPackages('../gallery/packages');
+const GIF_FPS = 4;          // 3-5 fps keeps files small
+const GIF_FRAMES = 12;      // 3 second loop
+const GIF_DOWNSCALE = 4;    // 1280x720 viewport -> 320x180
+
+// Box-filter downscale of RGBA pixels by an integer factor.
+function downscale(png, factor) {
+  const w = Math.floor(png.width / factor), h = Math.floor(png.height / factor);
+  const out = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const sum = [0, 0, 0, 0];
+      for (let dy = 0; dy < factor; dy++) {
+        for (let dx = 0; dx < factor; dx++) {
+          const i = ((y * factor + dy) * png.width + (x * factor + dx)) * 4;
+          for (let c = 0; c < 4; c++) sum[c] += png.data[i + c];
+        }
+      }
+      const o = (y * w + x) * 4;
+      for (let c = 0; c < 4; c++) out[o + c] = sum[c] / (factor * factor);
+    }
+  }
+  return { width: w, height: h, data: out };
+}
+
+async function captureAnimatedPreview(page, outPath) {
+  const gif = GIFEncoder();
+  const delay = Math.round(1000 / GIF_FPS);
+  for (let i = 0; i < GIF_FRAMES; i++) {
+    const started = Date.now();
+    const frame = downscale(PNG.sync.read(await page.screenshot()), GIF_DOWNSCALE);
+    const palette = quantize(frame.data, 256);
+    gif.writeFrame(applyPalette(frame.data, palette), frame.width, frame.height, { palette, delay, repeat: 0 });
+    await page.waitForTimeout(Math.max(0, delay - (Date.now() - started)));
+  }
+  gif.finish();
+  fs.writeFileSync(outPath, gif.bytes());
+}
 
 async function collectPaths(dir) {
   const files = fs.readdirSync(dir);
@@ -53,6 +97,15 @@ async function takeScreenshot(filePath) {
 
   await page.screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
 
+  if (latestPackages.includes(packageName)) {
+    try {
+      await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
+      console.log("Animated preview done:", packageName);
+    } catch (error) {
+      console.log(`Animated preview failed for ${packageName}: ${error.message}`);
+    }
+  }
+
   await browser.close();
   console.log("Done: ", packageName)
 }
@@ -65,6 +118,10 @@ async function processPaths(paths) {
   }
 }
 
-collectPaths(metadataFolder)
-  .then(processPaths)
-  .catch(console.error);
+if (require.main === module) {
+  collectPaths(metadataFolder)
+    .then(processPaths)
+    .catch(console.error);
+}
+
+module.exports = { captureAnimatedPreview };

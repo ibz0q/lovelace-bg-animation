@@ -6,10 +6,44 @@ Preview them [here](https://ibz0q.github.io/lovelace-bg-animation/)
 
 **Current Release: v1.1.9**
 
-<p align="center">
+<!-- latest-backgrounds:start -->
+### Latest backgrounds
 
-[<img src="https://i.imgur.com/PLlO4cA.gif">](https://i.imgur.com/f3hLlRu.mp4)
-</p>
+<table>
+<tr>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.99.digital-earth-dna/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.99.digital-earth-dna/preview.gif" width="200" alt="Earth. Digital DNA"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.99.digital-earth-dna/preview.html">Earth. Digital DNA</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.98.sleep-waves/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.98.sleep-waves/preview.gif" width="200" alt="Sleep Waves"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.98.sleep-waves/preview.html">Sleep Waves</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.digital-fabric/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.digital-fabric/preview.gif" width="200" alt="Digital Fabric"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.digital-fabric/preview.html">Digital Fabric</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.94.flow-gradient-focused/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.94.flow-gradient-focused/preview.gif" width="200" alt="Flow Gradient (Focused)"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.94.flow-gradient-focused/preview.html">Flow Gradient (Focused)</a></sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.93.flow-gradient/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.93.flow-gradient/preview.gif" width="200" alt="Flow Gradient"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.93.flow-gradient/preview.html">Flow Gradient</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.92.aurora-v2/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.92.aurora-v2/preview.gif" width="200" alt="Icelandic Aurora v2"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.92.aurora-v2/preview.html">Icelandic Aurora v2</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.91.sliced-blobs/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.91.sliced-blobs/preview.gif" width="200" alt="Dimensional Slicing"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.91.sliced-blobs/preview.html">Dimensional Slicing</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.90.aurora/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.90.aurora/preview.gif" width="200" alt="Icelandic Aurora"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.90.aurora/preview.html">Icelandic Aurora</a></sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.89.shamrocks/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.89.shamrocks/preview.gif" width="200" alt="Shamrock"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.89.shamrocks/preview.html">Shamrock</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.88.fish-tank/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.88.fish-tank/preview.gif" width="200" alt="Fish Tank"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.88.fish-tank/preview.html">Fish Tank</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.87.point-sprites/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.87.point-sprites/preview.gif" width="200" alt="Point Sprites"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.87.point-sprites/preview.html">Point Sprites</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.86.silky-carpet/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.86.silky-carpet/preview.gif" width="200" alt="Silky Carpet"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.86.silky-carpet/preview.html">Silky Carpet</a></sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.85.truchet-10-print-imitation/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.85.truchet-10-print-imitation/preview.gif" width="200" alt="Truchet 10 Print (imitation)"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.85.truchet-10-print-imitation/preview.html">Truchet 10 Print (imitation)</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.84.troisjs-starfield/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.84.troisjs-starfield/preview.gif" width="200" alt="Color Starfield"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.84.troisjs-starfield/preview.html">Color Starfield</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.83.strange-tubes/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.83.strange-tubes/preview.gif" width="200" alt="Strange Tubes #2"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.83.strange-tubes/preview.html">Strange Tubes #2</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.82.storm/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.82.storm/preview.gif" width="200" alt="Storm"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.82.storm/preview.html">Storm</a></sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.81.remember-windows/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.81.remember-windows/preview.gif" width="200" alt="Remember Windows?"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.81.remember-windows/preview.html">Remember Windows?</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.80.particle-waves/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.80.particle-waves/preview.gif" width="200" alt="Particle Waves WebGL Shader"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.80.particle-waves/preview.html">Particle Waves WebGL Shader</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.79.canvas-ribbons/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.79.canvas-ribbons/preview.gif" width="200" alt="Canvas Ribbons"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.79.canvas-ribbons/preview.html">Canvas Ribbons</a></sub></td>
+<td align="center" width="25%"><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.79.more-columns/preview.html"><img src="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.79.more-columns/preview.gif" width="200" alt="More columns"></a><br><sub><a href="https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.79.more-columns/preview.html">More columns</a></sub></td>
+</tr>
+</table>
+
+[See all 88 backgrounds with previews](docs/EXTENDED.md)
+<!-- latest-backgrounds:end -->
 
  
 ## 🎀 Tributes (Artists featured)
