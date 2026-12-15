@@ -4,16 +4,60 @@
 
 This file is generated through an Github Action, if any of the image previews do not load. There is an issue with the action.  
 
-## All backgrounds (88 total) - Newest first
+## All backgrounds (89 total) - Newest first
 
 
 
-###  > animation.97.sleep-waves (Sleep Waves - Slow drifting green wireframe waves from TheIntroDB website background, used with permission)
+###  > animation.99.digital-earth-dna (Earth. Digital DNA - Glowing particle DNA helix with bloom, from the DNA Capital website home scene.)
 
-`- id: animation.97.sleep-waves`
+`- id: animation.99.digital-earth-dna`
 
 
 Supported params:
+- `backgroundColor` - Page background (defaults: `#1f1f26`)
+- `fogColor` - Colour the helix fades into with depth (defaults: `#000000`)
+- `particleColor1` - Helix particle colour 1 (defaults: `#612574`)
+- `particleColor2` - Helix particle colour 2 (defaults: `#293583`)
+- `particleColor3` - Helix particle colour 3 (defaults: `#1954EC`)
+- `glowColor1` - Background glow colour 1 (defaults: `#75154E`)
+- `glowColor2` - Background glow colour 2 (defaults: `#2616EA`)
+- `bloomStrength` - Glow intensity (0 turns bloom off, lighter on low-power devices) (defaults: `0.6`)
+- `rotationSpeed` - How fast the helix turns (defaults: `3.53`)
+
+
+![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.99.digital-earth-dna/screenshot.png)
+[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.99.digital-earth-dna/preview.html) - *Author: DNA Capital* - Offline support? **Yes**
+
+###  > animation.98.sleep-waves (Sleep Waves - A Unicorn Studio ripple scene)
+
+`- id: animation.98.sleep-waves`
+
+
+Supported params:
+- `scale` - Render scale (0.5 roughly halves GPU cost) (defaults: `1`)
+- `fadeBottom` - Where the fade-out at the bottom starts (100% disables the fade) (defaults: `80%`)
+- `opacity` - Overall opacity, lower to keep cards readable (defaults: `1`)
+- `backgroundColor` - Page background behind the scene (defaults: `#000000`)
+- `dpi` - Render resolution multiplier (site uses 1.5, lower for weaker devices) (defaults: `1.5`)
+- `fps` - Frame rate cap (defaults: `60`)
+
+
+![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.98.sleep-waves/screenshot.png)
+[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.98.sleep-waves/preview.html) - *Author: Pasithea0* - Offline support? **Yes**
+
+###  > animation.97.digital-fabric (Digital Fabric - Slow drifting green wireframe waves)
+
+`- id: animation.97.digital-fabric`
+
+
+Supported params:
+- `waveStrength` - Wave height (defaults: `0.14`)
+- `waveScaleX` - Horizontal wave size (lower = broad swells, higher = choppy) (defaults: `2.58`)
+- `waveScaleY` - Vertical wave size (lower = broad swells, higher = choppy) (defaults: `2.3200000000000003`)
+- `drift` - How fast the waves travel (defaults: `0.24`)
+- `colorScale` - How patchy the colour bands are (defaults: `4.9`)
+- `wireframe` - Draw as a wire mesh (false for a solid surface) (defaults: `true`)
+- `lineDensity` - Mesh resolution (halved on low-end devices; lower is lighter) (defaults: `64`)
 - `color1` - Gradient color stop 1 (darkest) (defaults: `#00542d`)
 - `color2` - Gradient color stop 2 (defaults: `#038939`)
 - `color3` - Gradient color stop 3 (defaults: `#00cf68`)
@@ -23,29 +67,8 @@ Supported params:
 - `blur` - CSS blur applied to the waves (site uses 4px) (defaults: `4px`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.sleep-waves/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.sleep-waves/preview.html) - *Author: TheIntroDB (Pasithea0)* - Offline support? **Yes**
-
-###  > animation.96.digital-dna (Digital DNA - A slowly turning double helix of glowing particles with a drifting colour gradient)
-
-`- id: animation.96.digital-dna`
-
-
-Supported params:
-- `backgroundColor` - Background colour (defaults: `#05060f`)
-- `color1` - First gradient colour (defaults: `#612574`)
-- `color2` - Second gradient colour (defaults: `#293583`)
-- `color3` - Third gradient colour (defaults: `#1954ec`)
-- `particleCount` - Number of particles (5000-40000) (defaults: `18000`)
-- `particleSize` - Particle size (1-8) (defaults: `3`)
-- `rotationSpeed` - Rotation speed of the helix (0-1) (defaults: `0.15`)
-- `colorSpeed` - Speed of the colour drift (0-1) (defaults: `0.2`)
-- `alpha` - Particle opacity (0.1-1) (defaults: `0.55`)
-- `tilt` - Tilt of the helix in degrees (defaults: `25`)
-
-
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.96.digital-dna/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.96.digital-dna/preview.html) - *Author: Ibz* - Offline support? **Yes**
+![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.digital-fabric/screenshot.png)
+[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.digital-fabric/preview.html) - *Author: Pasithea0* - Offline support? **Yes**
 
 ###  > animation.94.flow-gradient-focused (Flow Gradient (Focused) - Animated gradient orb concentrated in the top-right corner with Perlin flow field distortion, subtle Voronoi warping, Gaussian blur and film grain. Faithful recreation of apollostudio.design canvas effect.
 )
@@ -152,7 +175,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.87.point-sprites\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.87.point-sprites/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.3.1/gl-matrix-min.js"></script>
@@ -199,7 +222,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.83.strange-tubes\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.83.strange-tubes/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/100/three.min.js"></script>
@@ -225,7 +248,7 @@ Found these dependencies in (..\gallery\packages\animation.83.strange-tubes\pack
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.82.storm\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.82.storm/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/88/three.min.js"></script>
@@ -251,7 +274,7 @@ Found these dependencies in (..\gallery\packages\animation.82.storm\package.yaml
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.81.remember-windows\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.81.remember-windows/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdn.jsdelivr.net/gh/CreateJS/EaselJS@ff1048658c9e5f19dacc020e4f3fc6c43a7b2a10/extras/PerlinNoise/PerlinNoiseMachine.js"></script>
@@ -343,7 +366,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.73.alien-blackout-intro-scene-react-webgl\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.73.alien-blackout-intro-scene-react-webgl/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/16.8.6/umd/react.production.min.js"></script>
@@ -402,7 +425,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.69.bit-ocean\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.69.bit-ocean/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r79/three.min.js"></script>
@@ -428,7 +451,7 @@ Found these dependencies in (..\gallery\packages\animation.69.bit-ocean\package.
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.68.rgb-wave\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.68.rgb-wave/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r124/three.min.js"></script>
@@ -720,7 +743,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.26.gpu-particles\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.26.gpu-particles/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/87/three.min.js"></script>
@@ -755,7 +778,7 @@ Found these dependencies in (..\gallery\packages\animation.26.gpu-particles\pack
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.24.trapped-gradient\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.24.trapped-gradient/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/188512/MousePositionMonitor.js"></script>
@@ -789,7 +812,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.23.ribbons-four\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.23.ribbons-four/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/p5.min.js"></script>
@@ -815,7 +838,7 @@ Found these dependencies in (..\gallery\packages\animation.23.ribbons-four\packa
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.22.cloth-ribbons\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.22.cloth-ribbons/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://github.com/processing/p5.js/releases/download/0.6.0/p5.min.js"></script>
@@ -841,7 +864,7 @@ Found these dependencies in (..\gallery\packages\animation.22.cloth-ribbons\pack
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.21.noise-abstraction\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.21.noise-abstraction/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://rawgit.com/akm2/simplex-noise.js/master/simplex-noise.js"></script>
@@ -867,7 +890,7 @@ Found these dependencies in (..\gallery\packages\animation.21.noise-abstraction\
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.20.manifold\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.20.manifold/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.min.js"></script>
@@ -898,7 +921,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.19.trapped-particles\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.19.trapped-particles/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/188512/MousePositionMonitor.js"></script>
@@ -924,7 +947,7 @@ Found these dependencies in (..\gallery\packages\animation.19.trapped-particles\
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.18.particle-cube\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.18.particle-cube/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/188512/codepen-utilities.min.js"></script>
@@ -958,7 +981,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.17.ribbons\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.17.ribbons/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/p5.min.js"></script>
@@ -984,7 +1007,7 @@ Found these dependencies in (..\gallery\packages\animation.17.ribbons\package.ya
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.16.veil\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.16.veil/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://github.com/processing/p5.js/releases/download/0.6.0/p5.min.js"></script>
@@ -1010,7 +1033,7 @@ Found these dependencies in (..\gallery\packages\animation.16.veil\package.yaml)
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.15.sound\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.15.sound/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.min.js"></script>
@@ -1036,7 +1059,7 @@ Found these dependencies in (..\gallery\packages\animation.15.sound\package.yaml
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.14.ribbons-two\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.14.ribbons-two/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://github.com/processing/p5.js/releases/download/0.6.0/p5.min.js"></script>
@@ -1062,7 +1085,7 @@ Found these dependencies in (..\gallery\packages\animation.14.ribbons-two\packag
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.13.cyber-lights\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.13.cyber-lights/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.7.2/p5.min.js"></script>
@@ -1166,7 +1189,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\animation.4.colored-swipe\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/animation.4.colored-swipe/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.7/p5.min.js"></script>
@@ -1229,7 +1252,7 @@ Supported params:
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
 
-Found these dependencies in (..\gallery\packages\generator.86.silky-carpet\package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
+Found these dependencies in (../gallery/packages/generator.86.silky-carpet/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
 
 ```HTML
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.2/p5.min.js"></script>
