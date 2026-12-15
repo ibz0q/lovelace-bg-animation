@@ -1,9 +1,8 @@
 version: v1
 metadata:
-  name: Sleep Waves
-  description: Slow drifting green wireframe waves from TheIntroDB website background, used with permission
-  author: TheIntroDB (Pasithea0)
-  source: https://theintrodb.org/
+  name: Digital Fabric
+  description: Slow drifting green wireframe waves
+  author: Pasithea0
   tags:
     - ambient
     - slow
@@ -11,6 +10,34 @@ metadata:
     - webgl
     - shader
 parameters:
+  - name: waveStrength
+    default: 0.14
+    description: Wave height
+    type: number
+  - name: waveScaleX
+    default: 2.58
+    description: Horizontal wave size (lower = broad swells, higher = choppy)
+    type: number
+  - name: waveScaleY
+    default: 2.3200000000000003
+    description: Vertical wave size (lower = broad swells, higher = choppy)
+    type: number
+  - name: drift
+    default: 0.24
+    description: How fast the waves travel
+    type: number
+  - name: colorScale
+    default: 4.9
+    description: How patchy the colour bands are
+    type: number
+  - name: wireframe
+    default: true
+    description: Draw as a wire mesh (false for a solid surface)
+    type: boolean
+  - name: lineDensity
+    default: 64
+    description: Mesh resolution (halved on low-end devices; lower is lighter)
+    type: number
   - name: color1
     default: "#00542d"
     description: Gradient color stop 1 (darkest)
@@ -642,14 +669,14 @@ template: |
 
       var uniforms = {
         uTime: { value: 0 },
-        uNoiseScaleX: { value: 2.58 },
-        uNoiseScaleY: { value: 2.3200000000000003 },
+        uNoiseScaleX: { value: {{parameter: waveScaleX}} },
+        uNoiseScaleY: { value: {{parameter: waveScaleY}} },
         uNoiseSpeed: { value: 0 },
-        uNoiseStrength: { value: 0.14 },
+        uNoiseStrength: { value: {{parameter: waveStrength}} },
         uNoiseShiftX: { value: -0.03 },
         uNoiseShiftY: { value: 0.23 },
-        uNoiseShiftSpeed: { value: 0.24 },
-        uColorNoiseScale: { value: 4.9 },
+        uNoiseShiftSpeed: { value: {{parameter: drift}} },
+        uColorNoiseScale: { value: {{parameter: colorScale}} },
         uColorNoiseSpeed: { value: 0 },
         uGradientMode: { value: 1 },
         uEnableGrain: { value: !isMobile },
@@ -673,9 +700,9 @@ template: |
         vertexShader: document.getElementById("vertexShader").textContent,
         fragmentShader: document.getElementById("fragmentShader").textContent,
         uniforms: uniforms,
-        wireframe: true
+        wireframe: {{parameter: wireframe}}
       });
-      var segments = isLowEnd ? 32 : 64;
+      var segments = isLowEnd ? Math.round({{parameter: lineDensity}} / 2) : {{parameter: lineDensity}};
       var mesh = new THREE.Mesh(new THREE.PlaneGeometry(4, 4, segments, segments), material);
       mesh.rotation.x = -0.8975979010256552;
       mesh.rotation.y = 0.1308996938995747;
