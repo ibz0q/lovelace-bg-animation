@@ -14,7 +14,8 @@ on:
 jobs:
   e2e:
     name: Plugin in Home Assistant
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is 26.04, which Playwright 1.59 cannot install browsers on.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       HA_IMAGE: ${{ inputs.ha_image || 'ghcr.io/home-assistant/home-assistant:stable' }}
