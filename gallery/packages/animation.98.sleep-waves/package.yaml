@@ -1,0 +1,72 @@
+version: v1
+metadata:
+  name: Sleep Waves
+  description: A Unicorn Studio ripple scene
+  author: Pasithea0
+  tags:
+    - ambient
+    - slow
+    - waves
+    - webgl
+    - offline
+parameters:
+  - name: scale
+    default: 1
+    description: Render scale (0.5 roughly halves GPU cost)
+    type: number
+  - name: fadeBottom
+    default: 80%
+    description: Where the fade-out at the bottom starts (100% disables the fade)
+    type: string
+  - name: opacity
+    default: 1
+    description: Overall opacity, lower to keep cards readable
+    type: number
+  - name: backgroundColor
+    default: "#000000"
+    description: Page background behind the scene
+    type: string
+    helper: color
+  - name: dpi
+    default: 1.5
+    description: Render resolution multiplier (site uses 1.5, lower for weaker devices)
+    type: number
+  - name: fps
+    default: 60
+    description: Frame rate cap
+    type: number
+helpers:
+  insert_baseurl: true
+template: |
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background-color: {{parameter: backgroundColor}}; }
+      /* Same container and mask as the site's BackgroundRipples component */
+      #scene {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+        -webkit-mask-image: linear-gradient(transparent, black 0%, black {{parameter: fadeBottom}}, transparent);
+        mask-image: linear-gradient(transparent, black 0%, black {{parameter: fadeBottom}}, transparent);
+        pointer-events: none;
+        opacity: {{parameter: opacity}};
+      }
+    </style>
+  </head>
+  <body>
+    <div id="scene" data-alpha-mask="80"></div>
+    <script src="unicornStudio.umd.js"></script>
+    <script>
+      UnicornStudio.addScene({
+        elementId: "scene",
+        filePath: "background_ripples.json",
+        scale: {{parameter: scale}},
+        dpi: {{parameter: dpi}},
+        fps: {{parameter: fps}},
+        lazyLoad: false,
+        production: true
+      }).catch(function (e) { console.error("sleep-waves: failed to load scene", e); });
+    </script>
+  </body>
+  </html>
