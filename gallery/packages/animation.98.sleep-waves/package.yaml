@@ -1,9 +1,8 @@
 version: v1
 metadata:
   name: Sleep Waves
-  description: TheIntroDB homepage background, a Unicorn Studio ripple scene, used with permission
-  author: TheIntroDB (Pasithea0)
-  source: https://theintrodb.org/
+  description: A Unicorn Studio ripple scene
+  author: Pasithea0
   tags:
     - ambient
     - slow

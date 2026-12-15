@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const dir = process.argv[2];
+const b = await chromium.launch({ channel: 'chrome' });
+const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await pg.goto('https://dnacapital.com/', { waitUntil: 'networkidle', timeout: 60000 }).catch(e=>console.log(e.message));
+await pg.waitForTimeout(6000);
+await pg.screenshot({ path: dir + '/site1.png' });
+await pg.mouse.wheel(0, 900); await pg.waitForTimeout(3000);
+await pg.screenshot({ path: dir + '/site2.png' });
+await b.close();

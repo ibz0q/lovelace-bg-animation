@@ -1,9 +1,8 @@
 version: v1
 metadata:
   name: Digital Fabric
-  description: Slow drifting green wireframe waves from TheIntroDB website background, used with permission
-  author: TheIntroDB (Pasithea0)
-  source: https://theintrodb.org/
+  description: Slow drifting green wireframe waves from TheIntroDB website background
+  author: Pasithea0
   tags:
     - ambient
     - slow
