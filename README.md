@@ -170,10 +170,8 @@ bg-animation:
     remoteRootUrl: "https://ibz0q.github.io/lovelace-bg-animation" # Remote gallery URL
   sort: "random" # * Order backgrounds will be displayed: "random" | "reverse" | "id_asc" | "id_desc"
   interaction:
-    mouse: false # * Pass dashboard input through to interactive backgrounds. Off by default.
-    # true = ["hover", "scroll", "touch"], or list what you want: "hover" | "scroll" | "touch" | "click"
-    gesture: false # * Webcam hand control, no download. Needs HTTPS and camera permission. Move hand = hover, hold still = click, hold longer = grab/drag, swipe = scroll
-    # gesture: { mirror: true, sensitivity: 0.5, dwell: 800, cursor: true }
+    mouse: false # * Pass mouse input through to background frame. Off by default. # Options: false | true | array ["hover", "scroll", "touch"], or list what you want: "hover" | "scroll" | "touch" | "click"
+    gesture: false # * Webcam hand control (HA needs be loaded with HTTPS otherwise camera permission will not work) Move hand = hover, hold still = click, hold longer = grab/drag, swipe = scroll. Options: mirror: true, sensitivity: 0.5, dwell: 800, cursor: true
   background:
     global: # Global bgs are applied to all views, unless there is one specified below 
       - id: animation.11.space # Background id
