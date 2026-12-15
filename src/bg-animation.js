@@ -287,8 +287,8 @@ function initializeRuntimeVariables() {
 
   lovelaceUI.pluginAssetPath = (() => {
     if (rootPluginConfig.gallery?.type == "local") {
-      if (lovelaceUI?.lovelaceObject?.config["bg-animation"].localRootPath) {
-        return lovelaceUI?.lovelaceObject?.config["bg-animation"].localRootPath;
+      if (lovelaceUI?.lovelaceObject?.config["bg-animation"]?.gallery?.localRootPath) {
+        return lovelaceUI?.lovelaceObject?.config["bg-animation"]?.gallery?.localRootPath.replace(/\/$/, '');
       } else if (opportunisticallyDetermineLocalInstallPath()) {
         return opportunisticallyDetermineLocalInstallPath();
       } else {
