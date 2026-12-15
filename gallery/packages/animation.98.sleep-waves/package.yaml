@@ -11,6 +11,18 @@ metadata:
     - webgl
     - offline
 parameters:
+  - name: scale
+    default: 1
+    description: Render scale (0.5 roughly halves GPU cost)
+    type: number
+  - name: fadeBottom
+    default: 80%
+    description: Where the fade-out at the bottom starts (100% disables the fade)
+    type: string
+  - name: opacity
+    default: 1
+    description: Overall opacity, lower to keep cards readable
+    type: number
   - name: backgroundColor
     default: "#000000"
     description: Page background behind the scene
@@ -36,9 +48,10 @@ template: |
       /* Same container and mask as the site's BackgroundRipples component */
       #scene {
         position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-        -webkit-mask-image: linear-gradient(transparent, black 0%, black 80%, transparent);
-        mask-image: linear-gradient(transparent, black 0%, black 80%, transparent);
+        -webkit-mask-image: linear-gradient(transparent, black 0%, black {{parameter: fadeBottom}}, transparent);
+        mask-image: linear-gradient(transparent, black 0%, black {{parameter: fadeBottom}}, transparent);
         pointer-events: none;
+        opacity: {{parameter: opacity}};
       }
     </style>
   </head>
@@ -49,7 +62,7 @@ template: |
       UnicornStudio.addScene({
         elementId: "scene",
         filePath: "background_ripples.json",
-        scale: 1,
+        scale: {{parameter: scale}},
         dpi: {{parameter: dpi}},
         fps: {{parameter: fps}},
         lazyLoad: false,

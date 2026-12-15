@@ -10,6 +10,50 @@ metadata:
     - webgl
     - threejs
     - offline
+parameters:
+  - name: backgroundColor
+    default: "#1f1f26"
+    description: Page background
+    type: string
+    helper: color
+  - name: fogColor
+    default: "#000000"
+    description: Colour the helix fades into with depth
+    type: string
+    helper: color
+  - name: particleColor1
+    default: "#612574"
+    description: Helix particle colour 1
+    type: string
+    helper: color
+  - name: particleColor2
+    default: "#293583"
+    description: Helix particle colour 2
+    type: string
+    helper: color
+  - name: particleColor3
+    default: "#1954EC"
+    description: Helix particle colour 3
+    type: string
+    helper: color
+  - name: glowColor1
+    default: "#75154E"
+    description: Background glow colour 1
+    type: string
+    helper: color
+  - name: glowColor2
+    default: "#2616EA"
+    description: Background glow colour 2
+    type: string
+    helper: color
+  - name: bloomStrength
+    default: 0.6
+    description: Glow intensity (0 turns bloom off, lighter on low-power devices)
+    type: number
+  - name: rotationSpeed
+    default: 3.53
+    description: How fast the helix turns
+    type: number
 helpers:
   insert_baseurl: true
 template: |
@@ -20,7 +64,7 @@ template: |
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DNA background animation</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #1f1f26; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: {{parameter: backgroundColor}}; overflow: hidden; }
     canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
   </style>
   <script type="importmap">
@@ -49,16 +93,16 @@ template: |
 
   // ---------- config (from site) ----------
   const z = {
-    background: { base: '#1f1f26', fogHome: '#000000' },
+    background: { base: '{{parameter: backgroundColor}}', fogHome: '{{parameter: fogColor}}' },
     dna: {
-      particle: [6366580, 2700675, 1660140],
+      particle: ['{{parameter: particleColor1}}', '{{parameter: particleColor2}}', '{{parameter: particleColor3}}'],
       flow: [[210, 210, 212], [212, 84, 143], [6, 153, 207]],
     },
-    bloomStrength: 0.6,
+    bloomStrength: {{parameter: bloomStrength}},
   };
   const GRADIENTS_TOP_LARGE = [
-    { color: '#75154E', alpha: 0.08, size: 0.5, scale: 10.22, position: { x: 0.72, y: -0.08 } },
-    { color: '#2616EA', alpha: 0.08, size: 0.5, scale: 8.24, position: { x: -1.07, y: -2.44 } },
+    { color: '{{parameter: glowColor1}}', alpha: 0.08, size: 0.5, scale: 10.22, position: { x: 0.72, y: -0.08 } },
+    { color: '{{parameter: glowColor2}}', alpha: 0.08, size: 0.5, scale: 8.24, position: { x: -1.07, y: -2.44 } },
   ];
 
   // ---------- shaders (verbatim) ----------
@@ -238,7 +282,7 @@ template: |
   const container = new THREE.Group();
   showContainer.add(container);
   scene.add(showContainer);
-  const rotationSpeed = 3.53, scrollSpeed = 1.8, lerpAmount = 0.5;
+  const rotationSpeed = {{parameter: rotationSpeed}}, scrollSpeed = 1.8, lerpAmount = 0.5;
 
   // particles (DnaParticlesComponent)
   const particles = new THREE.Group();
