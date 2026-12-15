@@ -9,11 +9,36 @@ const { getLatestPackages } = require('./latest-packages');
 
 const metadataFolder = '../gallery/metadata'; // Replace with your actual metadata folder path
 
-// Low frame rate animated thumbnails for the README "Latest backgrounds" grid.
+// Animated thumbnails for the README "Latest backgrounds" grid.
 const latestPackages = getLatestPackages('../gallery/packages');
-const GIF_FPS = 4;          // 3-5 fps keeps files small
-const GIF_FRAMES = 12;      // 3 second loop
-const GIF_DOWNSCALE = 4;    // 1280x720 viewport -> 320x180
+const GIF_FPS = Number(process.env.GIF_FPS || 12);
+const GIF_SECONDS = 3;
+const GIF_DOWNSCALE = Number(process.env.GIF_DOWNSCALE || 5); // 1280x720 viewport -> 256x144 (shown at 200px wide)
+const GIF_FRAME_MS = Math.round(1000 / GIF_FPS / 10) * 10; // GIF delays are in 10 ms steps
+
+// Software WebGL on the runners draws only a few frames a second, and a screenshot takes about
+// a second, so recording in real time gives a jerky, sped-up slideshow. Instead the page's clock
+// is taken over: requestAnimationFrame, performance.now and Date.now only advance when told to,
+// and CSS/Web Animations are paused and stepped. Each GIF frame is then exactly GIF_FRAME_MS
+// apart however slow rendering is.
+const VIRTUAL_TIME = `(() => {
+  let now = performance.now();
+  const offset = Date.now() - now;
+  performance.now = () => now;
+  Date.now = () => Math.round(now + offset);
+  let queue = [], nextId = 0;
+  window.requestAnimationFrame = (cb) => { queue.push({ id: ++nextId, cb }); return nextId; };
+  window.cancelAnimationFrame = (id) => { queue = queue.filter((q) => q.id !== id); };
+  window.__advanceVirtualTime = (ms) => {
+    const steps = Math.max(1, Math.round(ms / 16.67));
+    for (let i = 0; i < steps; i++) {
+      now += ms / steps;
+      const due = queue; queue = [];
+      for (const { cb } of due) { try { cb(now); } catch (e) { console.error(e); } }
+    }
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = (a.currentTime || 0) + ms; }
+  };
+})()`;
 
 // Box-filter downscale of RGBA pixels by an integer factor.
 function downscale(png, factor) {
@@ -36,17 +61,27 @@ function downscale(png, factor) {
 }
 
 async function captureAnimatedPreview(page, outPath) {
-  const gif = GIFEncoder();
-  const delay = Math.round(1000 / GIF_FPS);
-  for (let i = 0; i < GIF_FRAMES; i++) {
-    const started = Date.now();
-    const frame = downscale(PNG.sync.read(await page.screenshot()), GIF_DOWNSCALE);
-    const palette = quantize(frame.data, 256);
-    gif.writeFrame(applyPalette(frame.data, palette), frame.width, frame.height, { palette, delay, repeat: 0 });
-    await page.waitForTimeout(Math.max(0, delay - (Date.now() - started)));
+  await page.evaluate(VIRTUAL_TIME);
+  const frames = [];
+  for (let i = 0; i < Math.round(GIF_SECONDS * 1000 / GIF_FRAME_MS); i++) {
+    await page.evaluate((ms) => window.__advanceVirtualTime(ms), GIF_FRAME_MS);
+    frames.push(downscale(PNG.sync.read(await page.screenshot()), GIF_DOWNSCALE));
   }
+
+  // One palette shared by every frame stops colours shimmering between frames.
+  const sampled = frames.filter((_, i) => i % 4 === 0).map((f) => f.data);
+  const sample = new Uint8Array(sampled.reduce((n, d) => n + d.length, 0));
+  sampled.reduce((offset, d) => (sample.set(d, offset), offset + d.length), 0);
+  const palette = quantize(sample, 256);
+
+  const gif = GIFEncoder();
+  frames.forEach(({ width, height, data }, i) => {
+    const options = i === 0 ? { palette, delay: GIF_FRAME_MS, repeat: 0 } : { delay: GIF_FRAME_MS };
+    gif.writeFrame(applyPalette(data, palette), width, height, options);
+  });
   gif.finish();
   fs.writeFileSync(outPath, gif.bytes());
+  return frames.length;
 }
 
 async function collectPaths(dir) {
@@ -90,16 +125,19 @@ function startServer(rootDir) {
 async function takeScreenshot(browser, baseUrl, filePath) {
   const packageName = path.basename(path.dirname(filePath));
   // lower resolution for faster processing
+  // Clear outputs from earlier runs so a failed render is never cached as a success.
+  for (const f of ['screenshot.png', 'preview.gif']) fs.rmSync(path.join(path.dirname(filePath), f), { force: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.setDefaultTimeout(PAGE_TIMEOUT);
   try {
-    await page.goto(`${baseUrl}/${packageName}/preview.html`, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(`${baseUrl}/${packageName}/preview.html`, { waitUntil: 'load' });
     await page.waitForTimeout(6000);
     await page.screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
 
     if (latestPackages.includes(packageName)) {
       try {
-        await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
-        console.log("Animated preview done:", packageName);
+        const frameCount = await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
+        console.log(`Animated preview done: ${packageName} (${frameCount} frames)`);
       } catch (error) {
         console.log(`Animated preview failed for ${packageName}: ${error.message}`);
       }
@@ -112,18 +150,94 @@ async function takeScreenshot(browser, baseUrl, filePath) {
   }
 }
 
+// Previews are cached between runs (actions/cache in the Pages workflow) and reused when the
+// package folder's hash in gallery.manifest is unchanged. Bump PREVIEW_VERSION to force a full redo.
+const PREVIEW_VERSION = 2;
+const PREVIEW_CACHE_DIR = process.env.PREVIEW_CACHE_DIR || '../.preview-cache';
+// Each worker gets its own browser (and so its own software GPU process); WebGL pages sharing
+// one browser render one at a time and time out. Default: one worker per CPU.
+const PREVIEW_CONCURRENCY = Number(process.env.PREVIEW_CONCURRENCY || Math.max(2, require('os').cpus().length));
+const PAGE_TIMEOUT = 90000;
+
+function readManifestHashes() {
+  try {
+    const manifest = JSON.parse(fs.readFileSync('../gallery/gallery.manifest', 'utf8'));
+    return Object.fromEntries(manifest.packages.map((p) => [p.id, p.hash]));
+  } catch {
+    return {};
+  }
+}
+
+function outputsFor(packageName) {
+  return latestPackages.includes(packageName) ? ['screenshot.png', 'preview.gif'] : ['screenshot.png'];
+}
+
+function cacheKey(hash) {
+  return hash ? `v${PREVIEW_VERSION}:${hash}` : null;
+}
+
+// Copy cached outputs into the metadata folder; true when everything needed was there.
+function restoreFromCache(packageName, key) {
+  if (!key || process.env.FORCE_PREVIEWS) return false;
+  const dir = path.join(PREVIEW_CACHE_DIR, packageName);
+  try {
+    if (fs.readFileSync(path.join(dir, 'key'), 'utf8') !== key) return false;
+    const files = outputsFor(packageName);
+    if (!files.every((f) => fs.existsSync(path.join(dir, f)))) return false;
+    for (const f of files) fs.copyFileSync(path.join(dir, f), path.join(metadataFolder, packageName, f));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function saveToCache(packageName, key) {
+  if (!key) return;
+  const dir = path.join(PREVIEW_CACHE_DIR, packageName);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  for (const f of outputsFor(packageName)) {
+    const src = path.join(metadataFolder, packageName, f);
+    if (!fs.existsSync(src)) return; // incomplete render, don't cache
+    fs.copyFileSync(src, path.join(dir, f));
+  }
+  fs.writeFileSync(path.join(dir, 'key'), key);
+}
+
 async function processPaths(paths) {
+  const hashes = readManifestHashes();
+  const todo = [];
+  let reused = 0;
+  for (const p of paths) {
+    const name = path.basename(path.dirname(p));
+    if (restoreFromCache(name, cacheKey(hashes[name]))) reused++;
+    else todo.push(p);
+  }
+  console.log(`Previews: ${reused} reused from cache, ${todo.length} to render`);
+  if (todo.length === 0) return;
+
   const server = await startServer(metadataFolder);
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
-  // One browser for every package instead of launching one per package.
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  console.log(`Rendering with ${PREVIEW_CONCURRENCY} workers`);
   try {
-    for (let i = 0; i < paths.length; i += 15) {
-      const batch = paths.slice(i, i + 15);
-      await Promise.all(batch.map((p) => takeScreenshot(browser, baseUrl, p)));
-    }
+    // Worker pool: a slow package no longer holds up a whole batch. One browser per worker,
+    // reused for all of that worker's packages.
+    let next = 0;
+    const worker = async () => {
+      const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+      try {
+        while (next < todo.length) {
+          const p = todo[next++];
+          const name = path.basename(path.dirname(p));
+          await takeScreenshot(browser, baseUrl, p);
+          saveToCache(name, cacheKey(hashes[name]));
+        }
+      } finally {
+        await browser.close();
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(PREVIEW_CONCURRENCY, todo.length) }, worker));
   } finally {
-    await browser.close();
     server.close();
   }
 }

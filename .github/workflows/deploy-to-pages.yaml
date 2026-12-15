@@ -2,6 +2,11 @@ name: Generate Image Previews and Deploy to Pages
 
 on:
   workflow_dispatch:
+    inputs:
+      force_previews:
+        description: Re-render every preview instead of reusing cached ones
+        type: boolean
+        default: false
   workflow_run:
     workflows: ["Generate Package Metadata"]
     types:
@@ -62,12 +67,29 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: ./helpers
 
+      # Previews of packages whose files haven't changed are reused from the last run.
+      - name: Restore preview cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .preview-cache
+          key: previews-${{ github.run_id }}
+          restore-keys: previews-
+
       # Screenshots are taken from a local server, so no Pages deploy is needed first.
       - name: Generate Image Previews
         run: node ./helpers/create-imagepreview.js
+        env:
+          FORCE_PREVIEWS: ${{ inputs.force_previews && '1' || '' }}
+
+      # Saved before the cleanup below deletes the folder.
+      - name: Save preview cache
+        uses: actions/cache/save@v4
+        with:
+          path: .preview-cache
+          key: previews-${{ github.run_id }}
 
       - name: Remove files not served on Pages
-        run: rm -rf node_modules helpers docs schema dist
+        run: rm -rf node_modules helpers docs schema dist .preview-cache
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
