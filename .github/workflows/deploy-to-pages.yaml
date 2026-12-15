@@ -18,10 +18,13 @@ concurrency:
 
 jobs:
   deploy:
+    # Skip when the metadata run it follows failed.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,78 +32,51 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            helpers/package-lock.json
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
 
       - name: Install Dependencies in helpers
-        run: npm install
+        run: npm ci
         working-directory: ./helpers
-    
+
       - name: Generate Metadata
         run: node ./helpers/create-metadata.js
 
       - name: Copy web preview to root
-        run: |
-          echo "Copying web preview app to root..."
-          cp docs/web-preview/index.html ./index.html
+        run: cp docs/web-preview/index.html ./index.html
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('helpers/package-lock.json') }}
+
+      # Only Chromium is used for screenshots.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: ./helpers
+
+      # Screenshots are taken from a local server, so no Pages deploy is needed first.
+      - name: Generate Image Previews
+        run: node ./helpers/create-imagepreview.js
+
+      - name: Remove files not served on Pages
+        run: rm -rf node_modules helpers docs schema dist
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload initial artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
-          name: "initial-artifact-${{ github.run_id }}"  
-
-      - name: Deploy to GitHub Pages
-        id: deployment-initialize
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: "initial-artifact-${{ github.run_id }}" 
-
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
-        working-directory: ./helpers
-
-      - name: Generate Image Metadata
-        run: node ./helpers/create-imagepreview.js
-
-      - name: Delete node_modules
-        run: |
-          echo "Deleting all node_modules folders..."
-          find . -name "node_modules" -type d -prune -exec rm -rf {} +
-
-      - name: Delete docs
-        run: |
-          echo "Deleting all docs folders..."
-          find . -name "docs" -type d -prune -exec rm -rf {} +
-
-      - name: Delete schema
-        run: |
-          echo "Deleting all schema folders..."
-          find . -name "schema" -type d -prune -exec rm -rf {} +
-
-      - name: Delete helpers
-        run: |
-          echo "Deleting all helpers folders..."
-          find . -name "helpers" -type d -prune -exec rm -rf {} +
-
-      - name: Delete dist
-        run: |
-          echo "Deleting all dist folders..."
-          find . -name "dist" -type d -prune -exec rm -rf {} +
-
-      - name: Upload updated artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-          name: "updated-artifact-${{ github.run_id }}"  
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: "updated-artifact-${{ github.run_id }}" 

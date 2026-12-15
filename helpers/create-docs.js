@@ -11,7 +11,7 @@ const documentationPath = '../docs/EXTENDED.md';
 const authors = {};
 const contributors = {};
 const ignoreDirs = ['0.test'];
-let count = 1;
+let count = 0;
 let availableBgs = "";
 
 function supportsOfflineMode(obj) {
@@ -264,7 +264,7 @@ const latestGrid = `<!-- latest-backgrounds:start -->
 ${latestRows.join('\n')}
 </table>
 
-[See all ${count - 1} backgrounds with previews](docs/EXTENDED.md)
+[See all ${count} backgrounds with previews](docs/EXTENDED.md)
 <!-- latest-backgrounds:end -->`;
 
 if (/<!-- latest-backgrounds:start -->[\s\S]*?<!-- latest-backgrounds:end -->/.test(readmeContent)) {
