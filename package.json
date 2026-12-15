@@ -14,7 +14,9 @@
   "main": "src/bg-animation.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack --mode production"
+    "build": "webpack --mode production",
+    "test:e2e:setup": "node tests/e2e/setup-ha.mjs",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs"
   },
   "author": "",
   "license": "ISC",

@@ -12,4 +12,6 @@ output/
 screenshot.png
 gallery/metadata
 gallery/metadata/
-gallery/metadata/*
+gallery/metadata/*tests/e2e/.auth/
+playwright-report/
+test-results/

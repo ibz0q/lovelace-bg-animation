@@ -1,0 +1,78 @@
+name: E2E (Home Assistant)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ha_image:
+        description: Home Assistant image to test against
+        default: ghcr.io/home-assistant/home-assistant:stable
+
+jobs:
+  e2e:
+    name: Plugin in Home Assistant
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HA_IMAGE: ${{ inputs.ha_image || 'ghcr.io/home-assistant/home-assistant:stable' }}
+      HA_URL: http://localhost:8123
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build plugin
+        run: npm run build
+
+      - name: Start Home Assistant
+        run: |
+          mkdir -p "$RUNNER_TEMP/ha-config/www/lovelace-bg-animation"
+          cp tests/e2e/ha-config/configuration.yaml "$RUNNER_TEMP/ha-config/"
+          docker pull "$HA_IMAGE"
+          docker run -d --name homeassistant \
+            -p 8123:8123 \
+            -e TZ=UTC \
+            -v "$RUNNER_TEMP/ha-config:/config" \
+            -v "$GITHUB_WORKSPACE:/config/www/lovelace-bg-animation:ro" \
+            "$HA_IMAGE"
+          docker inspect --format '{{ index .Config.Labels "org.opencontainers.image.version" }}' "$HA_IMAGE" || true
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Onboard Home Assistant and create test dashboard
+        run: node tests/e2e/setup-ha.mjs
+
+      - name: Run E2E tests
+        run: npx playwright test -c tests/e2e/playwright.config.mjs
+
+      - name: Home Assistant logs
+        if: always()
+        run: docker logs homeassistant 2>&1 | tail -n 300
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Stop Home Assistant
+        if: always()
+        run: docker rm -f homeassistant || true

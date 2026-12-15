@@ -1,0 +1,14 @@
+# Minimal Home Assistant config used by the CI end-to-end test.
+# The repo is mounted at /config/www/lovelace-bg-animation, so the plugin is
+# served from /local/lovelace-bg-animation/dist/bg-animation.min.js exactly as
+# in a manual install.
+default_config:
+
+homeassistant:
+  name: bg-animation CI
+  time_zone: UTC
+  country: GB
+  unit_system: metric
+
+logger:
+  default: warning

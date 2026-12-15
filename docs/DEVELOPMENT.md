@@ -286,3 +286,19 @@ Only available in template substitution:
    - Limit array sizes
    - Cache computed values
    - Optimize object access
+
+## End-to-end test in Home Assistant
+
+`.github/workflows/e2e-home-assistant.yaml` builds the plugin, starts a real Home Assistant container with the repo mounted at `/config/www/lovelace-bg-animation`, onboards it through the API, creates a dashboard with a `bg-animation` config, and runs Playwright checks against it (background iframe renders, transparency applied, control card registered, playlist switching works). Screenshots and traces are uploaded as the `e2e-report` artifact.
+
+To run it locally (Docker and Node 22+ required):
+
+```bash
+npm ci && npm run build
+mkdir -p /tmp/ha-config && cp tests/e2e/ha-config/configuration.yaml /tmp/ha-config/
+docker run -d --name homeassistant -p 8123:8123 -v /tmp/ha-config:/config -v "$PWD:/config/www/lovelace-bg-animation:ro" ghcr.io/home-assistant/home-assistant:stable
+npx playwright install chromium
+npm run test:e2e:setup && npm run test:e2e
+```
+
+The setup script needs a fresh (never onboarded) config directory each run.
