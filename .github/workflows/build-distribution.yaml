@@ -1,14 +1,23 @@
 name: Build Webpack Release
 
-on: 
+on:
   workflow_dispatch:
   workflow_run:
     workflows: ["Generate Package Metadata"]
     types:
       - completed
 
+permissions:
+  contents: write
+
+concurrency:
+  group: push-to-main
+  cancel-in-progress: false
+
 jobs:
   build:
+    # Skip when the metadata run it follows failed.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -19,10 +28,11 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '20'
+        node-version: '22'
+        cache: npm
 
     - name: Install Dependencies
-      run: npm install
+      run: npm ci
 
     - name: Clear Dist Folder
       run: rm -rf ./dist/gallery/packages/

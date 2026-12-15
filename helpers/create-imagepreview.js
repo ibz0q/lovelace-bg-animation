@@ -67,54 +67,64 @@ async function collectPaths(dir) {
   return paths;
 }
 
-async function takeScreenshot(filePath) {
-  console.log("Processing: ", filePath)
+const http = require('http');
+
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary' };
+
+// Serve the generated metadata folder over http so module scripts, fetch() and wasm work
+// (they are blocked on file://) without waiting for a Pages deploy first.
+function startServer(rootDir) {
+  const root = path.resolve(rootDir);
+  const server = http.createServer((req, res) => {
+    const file = path.join(root, decodeURIComponent(req.url.split('?')[0]));
+    if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
+    fs.readFile(file, (err, data) => {
+      if (err) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+      res.end(data);
+    });
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+async function takeScreenshot(browser, baseUrl, filePath) {
   const packageName = path.basename(path.dirname(filePath));
-  const browser = await chromium.launch();
-  // const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-  
-  // lower resultion for faster processing
+  // lower resolution for faster processing
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  
-  console.log("Taking screenshot for", packageName)
-
   try {
-    await page.goto(`https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/${packageName}/preview.html`, { waitUntil: 'networkidle0' });
-  
-    console.log(`Loaded: https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/${packageName}/preview.html`);
+    await page.goto(`${baseUrl}/${packageName}/preview.html`, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForTimeout(6000);
+    await page.screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
 
-  } catch (error) {
-    let absolutePath = path.resolve(filePath);
-
-    console.log(`Failed to navigate to page for ${packageName}: ${error.message}`);
-    console.log(`Attempting to load local file: ${absolutePath}`);
-
-    await page.goto("file://"+absolutePath);
-
-  }
-
-  await page.waitForTimeout(6000);
-
-  await page.screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
-
-  if (latestPackages.includes(packageName)) {
-    try {
-      await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
-      console.log("Animated preview done:", packageName);
-    } catch (error) {
-      console.log(`Animated preview failed for ${packageName}: ${error.message}`);
+    if (latestPackages.includes(packageName)) {
+      try {
+        await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
+        console.log("Animated preview done:", packageName);
+      } catch (error) {
+        console.log(`Animated preview failed for ${packageName}: ${error.message}`);
+      }
     }
+    console.log("Done: ", packageName);
+  } catch (error) {
+    console.log(`Screenshot failed for ${packageName}: ${error.message}`);
+  } finally {
+    await page.close();
   }
-
-  await browser.close();
-  console.log("Done: ", packageName)
 }
 
 async function processPaths(paths) {
-  // Process paths in batches of 10
-  for (let i = 0; i < paths.length; i += 15) {
-    const batch = paths.slice(i, i + 15);
-    await Promise.all(batch.map(takeScreenshot));
+  const server = await startServer(metadataFolder);
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  // One browser for every package instead of launching one per package.
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  try {
+    for (let i = 0; i < paths.length; i += 15) {
+      const batch = paths.slice(i, i + 15);
+      await Promise.all(batch.map((p) => takeScreenshot(browser, baseUrl, p)));
+    }
+  } finally {
+    await browser.close();
+    server.close();
   }
 }
 
@@ -124,4 +134,4 @@ if (require.main === module) {
     .catch(console.error);
 }
 
-module.exports = { captureAnimatedPreview };
+module.exports = { captureAnimatedPreview, processPaths };
