@@ -169,6 +169,9 @@ bg-animation:
     manifestFileName: "gallery.manifest" # Gallery manifest filename
     remoteRootUrl: "https://ibz0q.github.io/lovelace-bg-animation" # Remote gallery URL
   sort: "random" # * Order backgrounds will be displayed: "random" | "reverse" | "id_asc" | "id_desc"
+  interaction:
+    mouse: false # * Pass dashboard input through to interactive backgrounds. Off by default.
+    # true = ["hover", "scroll", "touch"], or list what you want: "hover" | "scroll" | "touch" | "click"
   background:
     global: # Global bgs are applied to all views, unless there is one specified below 
       - id: animation.11.space # Background id
@@ -176,6 +179,8 @@ bg-animation:
         cache: true # * Enable caching for this background
         duration: false # * Override global duration
         redraw: 5000 # * Redraws the iframe - must be above 500 ms otherwise ignored.
+        interaction:
+          mouse: ["hover", "scroll"] # * Overrides the global interaction.mouse for this background (false to turn off)
         conditions: # *
           include_users: [username1, username2] # Only show for these users
           exclude_users: [username3] # Don't show for these users

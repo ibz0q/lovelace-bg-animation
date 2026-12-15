@@ -157,6 +157,7 @@ async function configureDashboard(accessToken) {
           // Long enough that the playlist never advances on its own mid-test.
           duration: 600000,
           sort: 'id_asc',
+          interaction: { mouse: ['hover', 'scroll'] },
           background: {
             global: PACKAGES.map((id) => ({ id })),
           },

@@ -284,7 +284,12 @@ function initializeRuntimeVariables() {
         }, {})
         : false,
     },
-    "sort": ["random", "reverse", "id_asc", "id_desc"].includes(rootPluginConfig?.sort) ? rootPluginConfig.sort : "random"
+    "sort": ["random", "reverse", "id_asc", "id_desc"].includes(rootPluginConfig?.sort) ? rootPluginConfig.sort : "random",
+    // Relay dashboard input into the background. Off unless interaction.mouse is set;
+    // a background's own interaction.mouse overrides this.
+    "interaction": {
+      "mouse": resolveMouseEvents(rootPluginConfig.interaction?.mouse),
+    },
   }
 
   lovelaceUI.pluginAssetPath = (() => {
@@ -381,6 +386,10 @@ async function processBackgroundFrame(packageConfig, packageManifest) {
     iframeElement.scrolling = "no";
     iframeElement.className = applicationIdentifiers.appNameShort;
     iframeElement.srcdoc = packageManifest.template__processed;
+    // Which input this background receives: its own interaction.mouse, else the global one.
+    iframeElement.dataset.mouse = (packageConfig.interaction?.mouse !== undefined
+      ? resolveMouseEvents(packageConfig.interaction.mouse)
+      : rootPluginConfig.interaction.mouse).join(' ');
     iframeElement.style.cssText = packageConfig.style;
     Object.assign(iframeElement.style, { zIndex: zIndex++, opacity: '0', position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', transition: rootPluginConfig.transition.enable ? `opacity ${rootPluginConfig.transition.duration}ms ease-in-out` : '' });
     containerElement.replaceChildren(iframeElement);
@@ -457,6 +466,119 @@ async function processBackgroundFrame(packageConfig, packageManifest) {
     }, packageConfig.redraw);
   }
 
+}
+
+// ---------- Input relay ----------
+// The background sits behind the dashboard, so it never receives input. These listeners watch
+// input on the dashboard (passive, capture phase, never preventDefault) and replay a copy inside
+// the active background iframe, which is same-origin because it is built from srcdoc.
+// interaction.mouse groups: true means hover, scroll and touch; click must be listed explicitly
+// so tapping a card doesn't also trigger effects in the background.
+const MOUSE_EVENT_GROUPS = {
+  hover: ['pointermove', 'mousemove'],
+  scroll: ['wheel'],
+  click: ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click'],
+  touch: ['touchstart', 'touchmove', 'touchend', 'touchcancel'],
+};
+const MOUSE_DEFAULT_GROUPS = ['hover', 'scroll', 'touch'];
+const RELAY_EVENT_TYPES = Object.values(MOUSE_EVENT_GROUPS).flat();
+const RELAY_MOVE_TYPES = ['pointermove', 'mousemove', 'touchmove'];
+const RELAY_GROUP_OF = Object.fromEntries(Object.entries(MOUSE_EVENT_GROUPS).flatMap(([group, types]) => types.map(type => [type, group])));
+let interactionRelayInstalled = false;
+
+// true -> default groups, false/unset -> none, "hover" or ["hover", "click"] -> those groups.
+function resolveMouseEvents(value) {
+  if (value === true) return [...MOUSE_DEFAULT_GROUPS];
+  if (!value) return [];
+  const groups = (Array.isArray(value) ? value : [value]).map(v => String(v).toLowerCase().trim());
+  return groups.filter(group => MOUSE_EVENT_GROUPS[group]);
+}
+
+function getActiveBackgroundIframe() {
+  const container = Array.from(lovelaceUI.frameContainers || []).find(frame => frame.getAttribute('data-frame-active') === 'true');
+  return container?.querySelector('iframe') || null;
+}
+
+function relayEventToBackground(event, iframe) {
+  const win = iframe?.contentWindow, doc = iframe?.contentDocument;
+  if (!win || !doc) return;
+
+  const rect = iframe.getBoundingClientRect();
+  const isTouch = event.type.startsWith('touch');
+  const point = isTouch ? (event.changedTouches?.[0] || event.touches?.[0]) : event;
+  if (!point) return;
+  const x = point.clientX - rect.left, y = point.clientY - rect.top;
+  const target = doc.elementFromPoint(x, y) || doc.body || doc.documentElement;
+  if (!target) return;
+
+  const mouseInit = {
+    bubbles: true, cancelable: true, composed: true, view: win,
+    clientX: x, clientY: y, screenX: point.screenX, screenY: point.screenY,
+    button: event.button ?? 0, buttons: event.buttons ?? (event.type === 'touchend' ? 0 : 1),
+    movementX: event.movementX ?? 0, movementY: event.movementY ?? 0,
+    ctrlKey: event.ctrlKey, shiftKey: event.shiftKey, altKey: event.altKey, metaKey: event.metaKey,
+  };
+
+  // Events are built with the iframe's own constructors so instanceof checks inside the background pass.
+  if (event.type.startsWith('pointer') && win.PointerEvent) {
+    target.dispatchEvent(new win.PointerEvent(event.type, { ...mouseInit, pointerId: event.pointerId, pointerType: event.pointerType, isPrimary: event.isPrimary, width: event.width, height: event.height, pressure: event.pressure }));
+  } else if (event.type === 'wheel') {
+    target.dispatchEvent(new win.WheelEvent('wheel', { ...mouseInit, deltaX: event.deltaX, deltaY: event.deltaY, deltaZ: event.deltaZ, deltaMode: event.deltaMode }));
+  } else if (isTouch) {
+    if (win.TouchEvent && win.Touch) {
+      const toTouches = (list) => Array.from(list || []).map(t => new win.Touch({
+        identifier: t.identifier, target, clientX: t.clientX - rect.left, clientY: t.clientY - rect.top,
+        screenX: t.screenX, screenY: t.screenY, radiusX: t.radiusX, radiusY: t.radiusY, force: t.force,
+      }));
+      target.dispatchEvent(new win.TouchEvent(event.type, {
+        bubbles: true, cancelable: true, composed: true, view: win,
+        touches: toTouches(event.touches), targetTouches: toTouches(event.touches), changedTouches: toTouches(event.changedTouches),
+      }));
+    }
+    // Browsers send no mousemove while a finger moves, so mouse-only backgrounds get one here.
+    if (event.type === 'touchstart' || event.type === 'touchmove') {
+      target.dispatchEvent(new win.MouseEvent('mousemove', mouseInit));
+    }
+  } else {
+    target.dispatchEvent(new win.MouseEvent(event.type, mouseInit));
+  }
+}
+
+function installInteractionRelay() {
+  if (interactionRelayInstalled) return;
+  interactionRelayInstalled = true;
+
+  // Moves are coalesced to the latest event of each type per animation frame.
+  const pendingMoves = new Map();
+  let frameRequested = false;
+  const flushMoves = () => {
+    frameRequested = false;
+    const iframe = getActiveBackgroundIframe();
+    if (iframe) pendingMoves.forEach(e => relayEventToBackground(e, iframe));
+    pendingMoves.clear();
+  };
+
+  const onInput = (event) => {
+    if (!event.isTrusted || document.hidden) return;
+    const iframe = getActiveBackgroundIframe();
+    const allowed = iframe?.dataset.mouse;
+    if (!allowed || !allowed.split(' ').includes(RELAY_GROUP_OF[event.type])) return;
+    try {
+      if (RELAY_MOVE_TYPES.includes(event.type)) {
+        pendingMoves.set(event.type, event);
+        if (!frameRequested) {
+          frameRequested = true;
+          requestAnimationFrame(flushMoves);
+        }
+      } else {
+        relayEventToBackground(event, iframe);
+      }
+    } catch (error) {
+      isDebug ? console.error("interactionRelay: failed to relay " + event.type, error) : null;
+    }
+  };
+
+  RELAY_EVENT_TYPES.forEach(type => window.addEventListener(type, onInput, { capture: true, passive: true }));
 }
 
 function getCurrentViewPath() {
@@ -740,6 +862,7 @@ async function initialize() {
 
   if (initializeLovelaceVars == true && lovelaceUI.lovelaceObject.config["bg-animation"]) {
     initializeRuntimeVariables();
+    installInteractionRelay();
     await setPlaylistIndexes();
     await getGalleryRootManifest();
     await initializeStagePlaylists();
