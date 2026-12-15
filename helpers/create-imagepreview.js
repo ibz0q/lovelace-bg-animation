@@ -13,7 +13,10 @@ const metadataFolder = '../gallery/metadata'; // Replace with your actual metada
 const latestPackages = getLatestPackages('../gallery/packages');
 const GIF_FPS = Number(process.env.GIF_FPS || 12);
 const GIF_SECONDS = 3;
-const GIF_DOWNSCALE = Number(process.env.GIF_DOWNSCALE || 5); // 1280x720 viewport -> 256x144 (shown at 200px wide)
+// GIF frames keep the 1280x720 layout but render at 0.4x pixel density (512x288), so framing is
+// unchanged while software WebGL has far fewer pixels to draw and read back.
+const GIF_PIXEL_RATIO = 0.4;
+const GIF_DOWNSCALE = 2; // 512x288 -> 256x144 (shown at 200px wide)
 const GIF_FRAME_MS = Math.round(1000 / GIF_FPS / 10) * 10; // GIF delays are in 10 ms steps
 
 // Software WebGL on the runners draws only a few frames a second, and a screenshot takes about
@@ -22,6 +25,7 @@ const GIF_FRAME_MS = Math.round(1000 / GIF_FPS / 10) * 10; // GIF delays are in 
 // and CSS/Web Animations are paused and stepped. Each GIF frame is then exactly GIF_FRAME_MS
 // apart however slow rendering is.
 const VIRTUAL_TIME = `(() => {
+  if (window.__advanceVirtualTime) return;
   let now = performance.now();
   const offset = Date.now() - now;
   performance.now = () => now;
@@ -122,21 +126,34 @@ function startServer(rootDir) {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
+async function openPreview(browser, url, deviceScaleFactor = 1) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor });
+  const page = await context.newPage();
+  page.setDefaultTimeout(PAGE_TIMEOUT);
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForTimeout(6000);
+  // Freeze the animation: a page that keeps drawing can starve the screenshot (and the other
+  // workers) of CPU on the runners' software GPU.
+  await page.evaluate(VIRTUAL_TIME);
+  return context;
+}
+
 async function takeScreenshot(browser, baseUrl, filePath) {
   const packageName = path.basename(path.dirname(filePath));
-  // lower resolution for faster processing
+  const url = `${baseUrl}/${packageName}/preview.html`;
   // Clear outputs from earlier runs so a failed render is never cached as a success.
   for (const f of ['screenshot.png', 'preview.gif']) fs.rmSync(path.join(path.dirname(filePath), f), { force: true });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  page.setDefaultTimeout(PAGE_TIMEOUT);
+
+  let context;
   try {
-    await page.goto(`${baseUrl}/${packageName}/preview.html`, { waitUntil: 'load' });
-    await page.waitForTimeout(6000);
-    await page.screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
+    context = await openPreview(browser, url);
+    await context.pages()[0].screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
+    await context.close();
 
     if (latestPackages.includes(packageName)) {
       try {
-        const frameCount = await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
+        context = await openPreview(browser, url, GIF_PIXEL_RATIO);
+        const frameCount = await captureAnimatedPreview(context.pages()[0], path.join(path.dirname(filePath), 'preview.gif'));
         console.log(`Animated preview done: ${packageName} (${frameCount} frames)`);
       } catch (error) {
         console.log(`Animated preview failed for ${packageName}: ${error.message}`);
@@ -146,13 +163,13 @@ async function takeScreenshot(browser, baseUrl, filePath) {
   } catch (error) {
     console.log(`Screenshot failed for ${packageName}: ${error.message}`);
   } finally {
-    await page.close();
+    await context?.close().catch(() => {});
   }
 }
 
 // Previews are cached between runs (actions/cache in the Pages workflow) and reused when the
 // package folder's hash in gallery.manifest is unchanged. Bump PREVIEW_VERSION to force a full redo.
-const PREVIEW_VERSION = 2;
+const PREVIEW_VERSION = 3;
 const PREVIEW_CACHE_DIR = process.env.PREVIEW_CACHE_DIR || '../.preview-cache';
 // Each worker gets its own browser (and so its own software GPU process); WebGL pages sharing
 // one browser render one at a time and time out. Default: one worker per CPU.
