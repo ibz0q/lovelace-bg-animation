@@ -1711,6 +1711,162 @@
         "animated",
         "abstract"
       ]
+    },
+    {
+      "id": "animation.96.digital-dna",
+      "version": "v1",
+      "name": "Digital DNA",
+      "description": "A slowly turning double helix of glowing particles with a drifting colour gradient",
+      "author": "Ibz",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation",
+      "hash": "d959ea7183257aab04cabcdffada4f79dd9346a4",
+      "parameters": [
+        {
+          "name": "backgroundColor",
+          "default": "#05060f",
+          "description": "Background colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "color1",
+          "default": "#612574",
+          "description": "First gradient colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "color2",
+          "default": "#293583",
+          "description": "Second gradient colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "color3",
+          "default": "#1954ec",
+          "description": "Third gradient colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "particleCount",
+          "default": 18000,
+          "description": "Number of particles (5000-40000)",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "particleSize",
+          "default": 3,
+          "description": "Particle size (1-8)",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "rotationSpeed",
+          "default": 0.15,
+          "description": "Rotation speed of the helix (0-1)",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "colorSpeed",
+          "default": 0.2,
+          "description": "Speed of the colour drift (0-1)",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "alpha",
+          "default": 0.55,
+          "description": "Particle opacity (0.1-1)",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "tilt",
+          "default": 25,
+          "description": "Tilt of the helix in degrees",
+          "type": "number",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "particles",
+        "3d",
+        "ambient",
+        "slow"
+      ]
+    },
+    {
+      "id": "animation.97.sleep-waves",
+      "version": "v1",
+      "name": "Sleep Waves",
+      "description": "Slow drifting green wireframe waves from TheIntroDB website background, used with permission",
+      "author": "TheIntroDB (Pasithea0)",
+      "source": "https://theintrodb.org/",
+      "hash": "5cd38a350c4a4717553b0a3fe2152ca91c70d8cb",
+      "parameters": [
+        {
+          "name": "color1",
+          "default": "#00542d",
+          "description": "Gradient color stop 1 (darkest)",
+          "type": "string",
+          "helper": "color"
+        },
+        {
+          "name": "color2",
+          "default": "#038939",
+          "description": "Gradient color stop 2",
+          "type": "string",
+          "helper": "color"
+        },
+        {
+          "name": "color3",
+          "default": "#00cf68",
+          "description": "Gradient color stop 3",
+          "type": "string",
+          "helper": "color"
+        },
+        {
+          "name": "color4",
+          "default": "#2fef70",
+          "description": "Gradient color stop 4 (brightest)",
+          "type": "string",
+          "helper": "color"
+        },
+        {
+          "name": "backgroundColor",
+          "default": "#000000",
+          "description": "Page background behind the waves",
+          "type": "string",
+          "helper": "color"
+        },
+        {
+          "name": "speed",
+          "default": 1,
+          "description": "Animation speed multiplier",
+          "type": "number"
+        },
+        {
+          "name": "blur",
+          "default": "4px",
+          "description": "CSS blur applied to the waves (site uses 4px)",
+          "type": "string"
+        }
+      ],
+      "tags": [
+        "ambient",
+        "slow",
+        "waves",
+        "webgl",
+        "shader"
+      ]
     }
   ],
   "common": {

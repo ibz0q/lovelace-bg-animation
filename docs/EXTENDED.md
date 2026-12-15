@@ -4,9 +4,48 @@
 
 This file is generated through an Github Action, if any of the image previews do not load. There is an issue with the action.  
 
-## All backgrounds (86 total) - Newest first
+## All backgrounds (88 total) - Newest first
 
 
+
+###  > animation.97.sleep-waves (Sleep Waves - Slow drifting green wireframe waves from TheIntroDB website background, used with permission)
+
+`- id: animation.97.sleep-waves`
+
+
+Supported params:
+- `color1` - Gradient color stop 1 (darkest) (defaults: `#00542d`)
+- `color2` - Gradient color stop 2 (defaults: `#038939`)
+- `color3` - Gradient color stop 3 (defaults: `#00cf68`)
+- `color4` - Gradient color stop 4 (brightest) (defaults: `#2fef70`)
+- `backgroundColor` - Page background behind the waves (defaults: `#000000`)
+- `speed` - Animation speed multiplier (defaults: `1`)
+- `blur` - CSS blur applied to the waves (site uses 4px) (defaults: `4px`)
+
+
+![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.sleep-waves/screenshot.png)
+[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.sleep-waves/preview.html) - *Author: TheIntroDB (Pasithea0)* - Offline support? **Yes**
+
+###  > animation.96.digital-dna (Digital DNA - A slowly turning double helix of glowing particles with a drifting colour gradient)
+
+`- id: animation.96.digital-dna`
+
+
+Supported params:
+- `backgroundColor` - Background colour (defaults: `#05060f`)
+- `color1` - First gradient colour (defaults: `#612574`)
+- `color2` - Second gradient colour (defaults: `#293583`)
+- `color3` - Third gradient colour (defaults: `#1954ec`)
+- `particleCount` - Number of particles (5000-40000) (defaults: `18000`)
+- `particleSize` - Particle size (1-8) (defaults: `3`)
+- `rotationSpeed` - Rotation speed of the helix (0-1) (defaults: `0.15`)
+- `colorSpeed` - Speed of the colour drift (0-1) (defaults: `0.2`)
+- `alpha` - Particle opacity (0.1-1) (defaults: `0.55`)
+- `tilt` - Tilt of the helix in degrees (defaults: `25`)
+
+
+![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.96.digital-dna/screenshot.png)
+[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.96.digital-dna/preview.html) - *Author: Ibz* - Offline support? **Yes**
 
 ###  > animation.94.flow-gradient-focused (Flow Gradient (Focused) - Animated gradient orb concentrated in the top-right corner with Perlin flow field distortion, subtle Voronoi warping, Gaussian blur and film grain. Faithful recreation of apollostudio.design canvas effect.
 )
