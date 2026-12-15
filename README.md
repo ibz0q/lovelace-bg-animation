@@ -1,8 +1,6 @@
 # Lovelace Background Animations 
 
-Replace Home Assistant's background with an animation! 
-
-Preview them [here](https://ibz0q.github.io/lovelace-bg-animation/)
+Replace Home Assistant's background with an animation! Preview all: [here](https://ibz0q.github.io/lovelace-bg-animation/)
 
 **Current Release: v1.1.9**
 
