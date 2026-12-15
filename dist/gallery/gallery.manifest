@@ -1713,55 +1713,105 @@
       ]
     },
     {
-      "id": "animation.97.digital-fabric",
+      "id": "animation.96.digital-dna",
       "version": "v1",
-      "name": "Digital Fabric",
-      "description": "Slow drifting green wireframe waves",
-      "author": "Pasithea0",
-      "hash": "6328cc57dd2cb525199d22bad58c7aad788fb522",
+      "name": "Digital DNA",
+      "description": "A slowly turning double helix of glowing particles with a drifting colour gradient",
+      "author": "Ibz",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation",
+      "hash": "d959ea7183257aab04cabcdffada4f79dd9346a4",
       "parameters": [
         {
-          "name": "waveStrength",
-          "default": 0.14,
-          "description": "Wave height",
-          "type": "number"
+          "name": "backgroundColor",
+          "default": "#05060f",
+          "description": "Background colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
         },
         {
-          "name": "waveScaleX",
-          "default": 2.58,
-          "description": "Horizontal wave size (lower = broad swells, higher = choppy)",
-          "type": "number"
+          "name": "color1",
+          "default": "#612574",
+          "description": "First gradient colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
         },
         {
-          "name": "waveScaleY",
-          "default": 2.3200000000000003,
-          "description": "Vertical wave size (lower = broad swells, higher = choppy)",
-          "type": "number"
+          "name": "color2",
+          "default": "#293583",
+          "description": "Second gradient colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
         },
         {
-          "name": "drift",
-          "default": 0.24,
-          "description": "How fast the waves travel",
-          "type": "number"
+          "name": "color3",
+          "default": "#1954ec",
+          "description": "Third gradient colour",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
         },
         {
-          "name": "colorScale",
-          "default": 4.9,
-          "description": "How patchy the colour bands are",
-          "type": "number"
+          "name": "particleCount",
+          "default": 18000,
+          "description": "Number of particles (5000-40000)",
+          "type": "number",
+          "behavior": "environment"
         },
         {
-          "name": "wireframe",
-          "default": true,
-          "description": "Draw as a wire mesh (false for a solid surface)",
-          "type": "boolean"
+          "name": "particleSize",
+          "default": 3,
+          "description": "Particle size (1-8)",
+          "type": "number",
+          "behavior": "environment"
         },
         {
-          "name": "lineDensity",
-          "default": 64,
-          "description": "Mesh resolution (halved on low-end devices; lower is lighter)",
-          "type": "number"
+          "name": "rotationSpeed",
+          "default": 0.15,
+          "description": "Rotation speed of the helix (0-1)",
+          "type": "number",
+          "behavior": "environment"
         },
+        {
+          "name": "colorSpeed",
+          "default": 0.2,
+          "description": "Speed of the colour drift (0-1)",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "alpha",
+          "default": 0.55,
+          "description": "Particle opacity (0.1-1)",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "tilt",
+          "default": 25,
+          "description": "Tilt of the helix in degrees",
+          "type": "number",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "particles",
+        "3d",
+        "ambient",
+        "slow"
+      ]
+    },
+    {
+      "id": "animation.97.sleep-waves",
+      "version": "v1",
+      "name": "Sleep Waves",
+      "description": "Slow drifting green wireframe waves from TheIntroDB website background, used with permission",
+      "author": "TheIntroDB (Pasithea0)",
+      "source": "https://theintrodb.org/",
+      "hash": "5cd38a350c4a4717553b0a3fe2152ca91c70d8cb",
+      "parameters": [
         {
           "name": "color1",
           "default": "#00542d",
@@ -1816,139 +1866,6 @@
         "waves",
         "webgl",
         "shader"
-      ]
-    },
-    {
-      "id": "animation.98.sleep-waves",
-      "version": "v1",
-      "name": "Sleep Waves",
-      "description": "A Unicorn Studio ripple scene",
-      "author": "Pasithea0",
-      "hash": "93e7d8a6ae30a06c0a6a50157eb5b7d0903bff17",
-      "parameters": [
-        {
-          "name": "scale",
-          "default": 1,
-          "description": "Render scale (0.5 roughly halves GPU cost)",
-          "type": "number"
-        },
-        {
-          "name": "fadeBottom",
-          "default": "80%",
-          "description": "Where the fade-out at the bottom starts (100% disables the fade)",
-          "type": "string"
-        },
-        {
-          "name": "opacity",
-          "default": 1,
-          "description": "Overall opacity, lower to keep cards readable",
-          "type": "number"
-        },
-        {
-          "name": "backgroundColor",
-          "default": "#000000",
-          "description": "Page background behind the scene",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "dpi",
-          "default": 1.5,
-          "description": "Render resolution multiplier (site uses 1.5, lower for weaker devices)",
-          "type": "number"
-        },
-        {
-          "name": "fps",
-          "default": 60,
-          "description": "Frame rate cap",
-          "type": "number"
-        }
-      ],
-      "tags": [
-        "ambient",
-        "slow",
-        "waves",
-        "webgl",
-        "offline"
-      ]
-    },
-    {
-      "id": "animation.99.digital-earth-dna",
-      "version": "v1",
-      "name": "Earth. Digital DNA",
-      "description": "Glowing particle DNA helix with bloom, from the DNA Capital website home scene.",
-      "author": "DNA Capital",
-      "source": "https://dnacapital.com/",
-      "hash": "a842d093a7ebe78a01c819d847dd3024fb52c1f7",
-      "parameters": [
-        {
-          "name": "backgroundColor",
-          "default": "#1f1f26",
-          "description": "Page background",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "fogColor",
-          "default": "#000000",
-          "description": "Colour the helix fades into with depth",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "particleColor1",
-          "default": "#612574",
-          "description": "Helix particle colour 1",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "particleColor2",
-          "default": "#293583",
-          "description": "Helix particle colour 2",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "particleColor3",
-          "default": "#1954EC",
-          "description": "Helix particle colour 3",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "glowColor1",
-          "default": "#75154E",
-          "description": "Background glow colour 1",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "glowColor2",
-          "default": "#2616EA",
-          "description": "Background glow colour 2",
-          "type": "string",
-          "helper": "color"
-        },
-        {
-          "name": "bloomStrength",
-          "default": 0.6,
-          "description": "Glow intensity (0 turns bloom off, lighter on low-power devices)",
-          "type": "number"
-        },
-        {
-          "name": "rotationSpeed",
-          "default": 3.53,
-          "description": "How fast the helix turns",
-          "type": "number"
-        }
-      ],
-      "tags": [
-        "dna",
-        "particles",
-        "webgl",
-        "threejs",
-        "offline"
       ]
     }
   ],
