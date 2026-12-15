@@ -9,11 +9,36 @@ const { getLatestPackages } = require('./latest-packages');
 
 const metadataFolder = '../gallery/metadata'; // Replace with your actual metadata folder path
 
-// Low frame rate animated thumbnails for the README "Latest backgrounds" grid.
+// Animated thumbnails for the README "Latest backgrounds" grid.
 const latestPackages = getLatestPackages('../gallery/packages');
-const GIF_FPS = 4;          // 3-5 fps keeps files small
-const GIF_FRAMES = 12;      // 3 second loop
-const GIF_DOWNSCALE = 4;    // 1280x720 viewport -> 320x180
+const GIF_FPS = Number(process.env.GIF_FPS || 12);
+const GIF_SECONDS = 3;
+const GIF_DOWNSCALE = Number(process.env.GIF_DOWNSCALE || 5); // 1280x720 viewport -> 256x144 (shown at 200px wide)
+const GIF_FRAME_MS = Math.round(1000 / GIF_FPS / 10) * 10; // GIF delays are in 10 ms steps
+
+// Software WebGL on the runners draws only a few frames a second, and a screenshot takes about
+// a second, so recording in real time gives a jerky, sped-up slideshow. Instead the page's clock
+// is taken over: requestAnimationFrame, performance.now and Date.now only advance when told to,
+// and CSS/Web Animations are paused and stepped. Each GIF frame is then exactly GIF_FRAME_MS
+// apart however slow rendering is.
+const VIRTUAL_TIME = `(() => {
+  let now = performance.now();
+  const offset = Date.now() - now;
+  performance.now = () => now;
+  Date.now = () => Math.round(now + offset);
+  let queue = [], nextId = 0;
+  window.requestAnimationFrame = (cb) => { queue.push({ id: ++nextId, cb }); return nextId; };
+  window.cancelAnimationFrame = (id) => { queue = queue.filter((q) => q.id !== id); };
+  window.__advanceVirtualTime = (ms) => {
+    const steps = Math.max(1, Math.round(ms / 16.67));
+    for (let i = 0; i < steps; i++) {
+      now += ms / steps;
+      const due = queue; queue = [];
+      for (const { cb } of due) { try { cb(now); } catch (e) { console.error(e); } }
+    }
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = (a.currentTime || 0) + ms; }
+  };
+})()`;
 
 // Box-filter downscale of RGBA pixels by an integer factor.
 function downscale(png, factor) {
@@ -36,17 +61,27 @@ function downscale(png, factor) {
 }
 
 async function captureAnimatedPreview(page, outPath) {
-  const gif = GIFEncoder();
-  const delay = Math.round(1000 / GIF_FPS);
-  for (let i = 0; i < GIF_FRAMES; i++) {
-    const started = Date.now();
-    const frame = downscale(PNG.sync.read(await page.screenshot()), GIF_DOWNSCALE);
-    const palette = quantize(frame.data, 256);
-    gif.writeFrame(applyPalette(frame.data, palette), frame.width, frame.height, { palette, delay, repeat: 0 });
-    await page.waitForTimeout(Math.max(0, delay - (Date.now() - started)));
+  await page.evaluate(VIRTUAL_TIME);
+  const frames = [];
+  for (let i = 0; i < Math.round(GIF_SECONDS * 1000 / GIF_FRAME_MS); i++) {
+    await page.evaluate((ms) => window.__advanceVirtualTime(ms), GIF_FRAME_MS);
+    frames.push(downscale(PNG.sync.read(await page.screenshot()), GIF_DOWNSCALE));
   }
+
+  // One palette shared by every frame stops colours shimmering between frames.
+  const sampled = frames.filter((_, i) => i % 4 === 0).map((f) => f.data);
+  const sample = new Uint8Array(sampled.reduce((n, d) => n + d.length, 0));
+  sampled.reduce((offset, d) => (sample.set(d, offset), offset + d.length), 0);
+  const palette = quantize(sample, 256);
+
+  const gif = GIFEncoder();
+  frames.forEach(({ width, height, data }, i) => {
+    const options = i === 0 ? { palette, delay: GIF_FRAME_MS, repeat: 0 } : { delay: GIF_FRAME_MS };
+    gif.writeFrame(applyPalette(data, palette), width, height, options);
+  });
   gif.finish();
   fs.writeFileSync(outPath, gif.bytes());
+  return frames.length;
 }
 
 async function collectPaths(dir) {
@@ -101,8 +136,8 @@ async function takeScreenshot(browser, baseUrl, filePath) {
 
     if (latestPackages.includes(packageName)) {
       try {
-        await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
-        console.log("Animated preview done:", packageName);
+        const frameCount = await captureAnimatedPreview(page, path.join(path.dirname(filePath), 'preview.gif'));
+        console.log(`Animated preview done: ${packageName} (${frameCount} frames)`);
       } catch (error) {
         console.log(`Animated preview failed for ${packageName}: ${error.message}`);
       }
@@ -117,7 +152,7 @@ async function takeScreenshot(browser, baseUrl, filePath) {
 
 // Previews are cached between runs (actions/cache in the Pages workflow) and reused when the
 // package folder's hash in gallery.manifest is unchanged. Bump PREVIEW_VERSION to force a full redo.
-const PREVIEW_VERSION = 1;
+const PREVIEW_VERSION = 2;
 const PREVIEW_CACHE_DIR = process.env.PREVIEW_CACHE_DIR || '../.preview-cache';
 // Each worker gets its own browser (and so its own software GPU process); WebGL pages sharing
 // one browser render one at a time and time out. Default: one worker per CPU.
