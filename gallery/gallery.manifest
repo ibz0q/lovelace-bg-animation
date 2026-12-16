@@ -1718,7 +1718,7 @@
       "name": "Digital Fabric",
       "description": "Slow drifting green wireframe waves",
       "author": "Pasithea0",
-      "hash": "432027c0eccbb0fb31f9268167966156b5d63294",
+      "hash": "87b32630232f8beb4e4c99e0639651c4540ddef6",
       "parameters": [
         {
           "name": "waveStrength",
@@ -1741,7 +1741,13 @@
         {
           "name": "drift",
           "default": 0.24,
-          "description": "How fast the waves travel",
+          "description": "How fast the waves travel across the surface",
+          "type": "number"
+        },
+        {
+          "name": "waveSpeed",
+          "default": 0,
+          "description": "How fast the fabric ripples and changes shape in place (0 = original, try 0.5)",
           "type": "number"
         },
         {
@@ -1800,7 +1806,7 @@
         {
           "name": "speed",
           "default": 1,
-          "description": "Animation speed multiplier",
+          "description": "Overall speed of everything, waves and colours (multiplier)",
           "type": "number"
         },
         {
@@ -1824,7 +1830,7 @@
       "name": "Sleep Waves",
       "description": "A Unicorn Studio ripple scene",
       "author": "Pasithea0",
-      "hash": "93e7d8a6ae30a06c0a6a50157eb5b7d0903bff17",
+      "hash": "49a59c8cba4c4c85d9a15bef7252811f31d3e3d8",
       "parameters": [
         {
           "name": "scale",
@@ -1842,6 +1848,12 @@
           "name": "opacity",
           "default": 1,
           "description": "Overall opacity, lower to keep cards readable",
+          "type": "number"
+        },
+        {
+          "name": "borderIntensity",
+          "default": 1,
+          "description": "Brightness of the green edge border (1 = original, 0 = hidden)",
           "type": "number"
         },
         {

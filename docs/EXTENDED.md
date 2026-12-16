@@ -25,8 +25,8 @@ Supported params:
 - `rotationSpeed` - How fast the helix turns (defaults: `3.53`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.99.digital-earth-dna/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.99.digital-earth-dna/preview.html) - *Author: DNA Capital* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.99.digital-earth-dna/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.99.digital-earth-dna) - *Author: DNA Capital* - Offline support? **Yes**
 
 ###  > animation.98.sleep-waves (Sleep Waves - A Unicorn Studio ripple scene)
 
@@ -37,13 +37,14 @@ Supported params:
 - `scale` - Render scale (0.5 roughly halves GPU cost) (defaults: `1`)
 - `fadeBottom` - Where the fade-out at the bottom starts (100% disables the fade) (defaults: `80%`)
 - `opacity` - Overall opacity, lower to keep cards readable (defaults: `1`)
+- `borderIntensity` - Brightness of the green edge border (1 = original, 0 = hidden) (defaults: `1`)
 - `backgroundColor` - Page background behind the scene (defaults: `#000000`)
 - `dpi` - Render resolution multiplier (site uses 1.5, lower for weaker devices) (defaults: `1.5`)
 - `fps` - Frame rate cap (defaults: `60`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.98.sleep-waves/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.98.sleep-waves/preview.html) - *Author: Pasithea0* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.98.sleep-waves/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.98.sleep-waves) - *Author: Pasithea0* - Offline support? **Yes**
 
 ###  > animation.97.digital-fabric (Digital Fabric - Slow drifting green wireframe waves)
 
@@ -54,7 +55,8 @@ Supported params:
 - `waveStrength` - Wave height (defaults: `0.14`)
 - `waveScaleX` - Horizontal wave size (lower = broad swells, higher = choppy) (defaults: `2.58`)
 - `waveScaleY` - Vertical wave size (lower = broad swells, higher = choppy) (defaults: `2.3200000000000003`)
-- `drift` - How fast the waves travel (defaults: `0.24`)
+- `drift` - How fast the waves travel across the surface (defaults: `0.24`)
+- `waveSpeed` - How fast the fabric ripples and changes shape in place (0 = original, try 0.5) (defaults: `0`)
 - `colorScale` - How patchy the colour bands are (defaults: `4.9`)
 - `wireframe` - Draw as a wire mesh (false for a solid surface) (defaults: `true`)
 - `lineDensity` - Mesh resolution (halved on low-end devices; lower is lighter) (defaults: `64`)
@@ -63,12 +65,12 @@ Supported params:
 - `color3` - Gradient color stop 3 (defaults: `#00cf68`)
 - `color4` - Gradient color stop 4 (brightest) (defaults: `#2fef70`)
 - `backgroundColor` - Page background behind the waves (defaults: `#000000`)
-- `speed` - Animation speed multiplier (defaults: `1`)
+- `speed` - Overall speed of everything, waves and colours (multiplier) (defaults: `1`)
 - `blur` - CSS blur applied to the waves (site uses 4px) (defaults: `4px`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.digital-fabric/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.97.digital-fabric/preview.html) - *Author: Pasithea0* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.97.digital-fabric/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.97.digital-fabric) - *Author: Pasithea0* - Offline support? **Yes**
 
 ###  > animation.94.flow-gradient-focused (Flow Gradient (Focused) - Animated gradient orb concentrated in the top-right corner with Perlin flow field distortion, subtle Voronoi warping, Gaussian blur and film grain. Faithful recreation of apollostudio.design canvas effect.
 )
@@ -77,8 +79,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.94.flow-gradient-focused/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.94.flow-gradient-focused/preview.html) - *Author: Apollo Studio* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.94.flow-gradient-focused/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.94.flow-gradient-focused) - *Author: Apollo Studio* - Offline support? **Yes**
 
 ###  > animation.93.flow-gradient (Flow Gradient - Animated gradient blobs with Perlin flow field distortion, Voronoi displacement, Gaussian blur and film grain. Extracted from apollostudio.design.
 )
@@ -87,8 +89,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.93.flow-gradient/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.93.flow-gradient/preview.html) - *Author: Apollo Studio* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.93.flow-gradient/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.93.flow-gradient) - *Author: Apollo Studio* - Offline support? **Yes**
 
 ###  > animation.92.aurora-v2 (Icelandic Aurora v2 - Watch the aurora borealis dance across your screen. (Improved performance))
 
@@ -103,8 +105,8 @@ Supported params:
 - `controlsVisible` - Show controls by default (defaults: `false`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.92.aurora-v2/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.92.aurora-v2/preview.html) - *Author: Ibz* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.92.aurora-v2/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.92.aurora-v2) - *Author: Ibz* - Offline support? **Yes**
 
 ###  > animation.91.sliced-blobs (Dimensional Slicing - Dimensional blob slicing (Modified from Neuro by senia Kondrashova)
 
@@ -112,8 +114,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.91.sliced-blobs/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.91.sliced-blobs/preview.html) - *Author: Ibz* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.91.sliced-blobs/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.91.sliced-blobs) - *Author: Ibz* - Offline support? **Yes**
 
 ###  > animation.90.aurora (Icelandic Aurora - Watch the aurora borealis dance across your screen.)
 
@@ -130,8 +132,8 @@ Supported params:
 - `enableAnimationTimeout` - Enable/disable animation timeout feature (defaults: `true`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.90.aurora/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.90.aurora/preview.html) - *Author: Ibz* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.90.aurora/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.90.aurora) - *Author: Ibz* - Offline support? **Yes**
 
 ###  > animation.89.shamrocks (Shamrock - A shamrock of flowers, a celebration of the Irish spirit, history and spring.)
 
@@ -139,8 +141,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.89.shamrocks/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.89.shamrocks/preview.html) - *Author: Scott Weaver* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.89.shamrocks/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.89.shamrocks) - *Author: Scott Weaver* - Offline support? **Yes**
 
 ###  > animation.88.fish-tank (Fish Tank - Somethings fishy here! A fish tank animation with a variety of fish species and swimming speeds.)
 
@@ -160,8 +162,8 @@ Supported params:
 - `backgroundImage` - Background image (defaults: `oceanBackdrop.jpg`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.88.fish-tank/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.88.fish-tank/preview.html) - *Author: Scott Weaver* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.88.fish-tank/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.88.fish-tank) - *Author: Scott Weaver* - Offline support? **Yes**
 
 ###  > animation.87.point-sprites (Point Sprites - WebGL randomly generated starfield)
 
@@ -169,8 +171,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.87.point-sprites/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.87.point-sprites/preview.html) - *Author: AzazelN28* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.87.point-sprites/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.87.point-sprites) - *Author: AzazelN28* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -195,8 +197,8 @@ Found these dependencies in (../gallery/packages/animation.87.point-sprites/pack
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.85.truchet-10-print-imitation/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.85.truchet-10-print-imitation/preview.html) - *Author: Dillon* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.85.truchet-10-print-imitation/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.85.truchet-10-print-imitation) - *Author: Dillon* - Offline support? **Yes**
 
 ###  > animation.84.troisjs-starfield (Color Starfield - Made with TroisJS)
 
@@ -207,8 +209,8 @@ Supported params:
 - `POINTS_COUNT` - Number of points (defaults: `30000`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.84.troisjs-starfield/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.84.troisjs-starfield/preview.html) - *Author: Kevin Levron* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.84.troisjs-starfield/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.84.troisjs-starfield) - *Author: Kevin Levron* - Offline support? **Yes**
 
 ###  > animation.83.strange-tubes (Strange Tubes #2 - Tubes, again...)
 
@@ -216,8 +218,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.83.strange-tubes/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.83.strange-tubes/preview.html) - *Author: Kevin Levron* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.83.strange-tubes/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.83.strange-tubes) - *Author: Kevin Levron* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -242,8 +244,8 @@ Found these dependencies in (../gallery/packages/animation.83.strange-tubes/pack
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.82.storm/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.82.storm/preview.html) - *Author: Liam Egan* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.82.storm/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.82.storm) - *Author: Liam Egan* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -268,8 +270,8 @@ Found these dependencies in (../gallery/packages/animation.82.storm/package.yaml
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.81.remember-windows/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.81.remember-windows/preview.html) - *Author: Lanny* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.81.remember-windows/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.81.remember-windows) - *Author: Lanny* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -294,8 +296,8 @@ Found these dependencies in (../gallery/packages/animation.81.remember-windows/p
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.80.particle-waves/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.80.particle-waves/preview.html) - *Author: Boris Šehovac* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.80.particle-waves/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.80.particle-waves) - *Author: Boris Šehovac* - Offline support? **Yes**
 
 ###  > animation.79.canvas-ribbons (Canvas Ribbons - )
 
@@ -303,8 +305,8 @@ Found these dependencies in (../gallery/packages/animation.81.remember-windows/p
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.79.canvas-ribbons/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.79.canvas-ribbons/preview.html) - *Author: Boris Šehovac* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.79.canvas-ribbons/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.79.canvas-ribbons) - *Author: Boris Šehovac* - Offline support? **Yes**
 
 ###  > animation.78.just-in-case (Just In Case - Text animation with a shader in the background.)
 
@@ -312,8 +314,8 @@ Found these dependencies in (../gallery/packages/animation.81.remember-windows/p
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.78.just-in-case/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.78.just-in-case/preview.html) - *Author: Matthias Hurrle* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.78.just-in-case/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.78.just-in-case) - *Author: Matthias Hurrle* - Offline support? **Yes**
 
 ###  > animation.77.hexanimation-2 (Hexanimation 2 - Mouse vertical position controls pattern size when you click.  )
 
@@ -321,8 +323,8 @@ Found these dependencies in (../gallery/packages/animation.81.remember-windows/p
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.77.hexanimation-2/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.77.hexanimation-2/preview.html) - *Author: Dillon* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.77.hexanimation-2/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.77.hexanimation-2) - *Author: Dillon* - Offline support? **Yes**
 
 ###  > animation.76.hexanimation (Hexanimation - Mouse vertical position controls pattern size when you click.)
 
@@ -330,8 +332,8 @@ Found these dependencies in (../gallery/packages/animation.81.remember-windows/p
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.76.hexanimation/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.76.hexanimation/preview.html) - *Author: Dillon* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.76.hexanimation/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.76.hexanimation) - *Author: Dillon* - Offline support? **Yes**
 
 ###  > animation.75.hexagonal-truchet-10-print (Hexagonal Truchet 10 Print - Inspired by [Ben Matthews])
 
@@ -342,8 +344,8 @@ Supported params:
 - `screen_duration` - Time to cross the screen vertically (defaults: `200`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.75.hexagonal-truchet-10-print/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.75.hexagonal-truchet-10-print/preview.html) - *Author: Dillon* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.75.hexagonal-truchet-10-print/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.75.hexagonal-truchet-10-print) - *Author: Dillon* - Offline support? **Yes**
 
 ###  > animation.74.dvd-screensaver (DVD Screensaver - Simple DVD screensaver implementation with requestAnimationFrame)
 
@@ -351,8 +353,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.74.dvd-screensaver/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.74.dvd-screensaver/preview.html) - *Author: Karl Saunders* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.74.dvd-screensaver/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.74.dvd-screensaver) - *Author: Karl Saunders* - Offline support? **Yes**
 
 ###  > animation.73.alien-blackout-intro-scene-react-webgl (Alien - Blackout Intro Scene - Made with React and WebGL)
 
@@ -360,8 +362,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.73.alien-blackout-intro-scene-react-webgl/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.73.alien-blackout-intro-scene-react-webgl/preview.html) - *Author: Boris Šehovac* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.73.alien-blackout-intro-scene-react-webgl/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.73.alien-blackout-intro-scene-react-webgl) - *Author: Boris Šehovac* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -389,8 +391,8 @@ Supported params:
 - `waveColor` - The color of the wave in RGB format (defaults: `rgb(255,255,255)`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.72.playstation-3-bg-style/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.72.playstation-3-bg-style/preview.html) - *Author: Boris Šehovac* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.72.playstation-3-bg-style/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.72.playstation-3-bg-style) - *Author: Boris Šehovac* - Offline support? **Yes**
 
 ###  > animation.71.interactive-gradient (Nothing - Interactive gradient)
 
@@ -398,8 +400,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.71.interactive-gradient/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.71.interactive-gradient/preview.html) - *Author: Ray Victor PRO* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.71.interactive-gradient/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.71.interactive-gradient) - *Author: Ray Victor PRO* - Offline support? **Yes**
 
 ###  > animation.70.blur (Blur - Shift)
 
@@ -410,8 +412,8 @@ Supported params:
 - `opacity` - The opacity of the background (defaults: `0.5`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.70.blur/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.70.blur/preview.html) - *Author: tympanus* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.70.blur/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.70.blur) - *Author: tympanus* - Offline support? **Yes**
 
 ###  > animation.69.bit-ocean (Bit Ocean - Bit Ocean)
 
@@ -419,8 +421,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.69.bit-ocean/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.69.bit-ocean/preview.html) - *Author: Griffin Moyer* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.69.bit-ocean/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.69.bit-ocean) - *Author: Griffin Moyer* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -445,8 +447,8 @@ Found these dependencies in (../gallery/packages/animation.69.bit-ocean/package.
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.68.rgb-wave/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.68.rgb-wave/preview.html) - *Author: Yuki* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.68.rgb-wave/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.68.rgb-wave) - *Author: Yuki* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -471,8 +473,8 @@ Found these dependencies in (../gallery/packages/animation.68.rgb-wave/package.y
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.67.fly-particle/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.67.fly-particle/preview.html) - *Author: Original Author* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.67.fly-particle/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.67.fly-particle) - *Author: Original Author* - Offline support? **Yes**
 
 ###  > animation.66.fog-of-war (Fog of War - WebGL Fog)
 
@@ -480,8 +482,8 @@ Found these dependencies in (../gallery/packages/animation.68.rgb-wave/package.y
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.66.fog-of-war/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.66.fog-of-war/preview.html) - *Author: yoichi kobayashi* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.66.fog-of-war/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.66.fog-of-war) - *Author: yoichi kobayashi* - Offline support? **Yes**
 
 ###  > animation.65.cristal-lands (Cristal Lands - Cristal Lands)
 
@@ -489,8 +491,8 @@ Found these dependencies in (../gallery/packages/animation.68.rgb-wave/package.y
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.65.cristal-lands/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.65.cristal-lands/preview.html) - *Author: nskrgv* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.65.cristal-lands/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.65.cristal-lands) - *Author: nskrgv* - Offline support? **Yes**
 
 ###  > animation.64.howls-moving-castle (Howl's Moving Castle - Howl's Moving Castle
 )
@@ -499,8 +501,8 @@ Found these dependencies in (../gallery/packages/animation.68.rgb-wave/package.y
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.64.howls-moving-castle/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.64.howls-moving-castle/preview.html) - *Author: Nathan Gordon* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.64.howls-moving-castle/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.64.howls-moving-castle) - *Author: Nathan Gordon* - Offline support? **Yes**
 
 ###  > animation.63.green-circuit (Green Circuit - I'm in)
 
@@ -511,8 +513,8 @@ Supported params:
 - `textColor` - The color of the dots (defaults: `rgba(22,222,82,0.6992)`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.63.green-circuit/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.63.green-circuit/preview.html) - *Author: Jared Stanley* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.63.green-circuit/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.63.green-circuit) - *Author: Jared Stanley* - Offline support? **Yes**
 
 ###  > animation.62.neural (Neural - Neural Glow)
 
@@ -520,8 +522,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.62.neural/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.62.neural/preview.html) - *Author: Ksenia Kondrashova* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.62.neural/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.62.neural) - *Author: Ksenia Kondrashova* - Offline support? **Yes**
 
 ###  > animation.61.cube (Pure CSS cube - [Inspiration](https://twitter.com/beesandbombs/status/1562937289784844288). Dedicated to the memory of someone dear who passed away in January 2019. Missing you every day.)
 
@@ -529,8 +531,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.61.cube/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.61.cube/preview.html) - *Author: Ana Tudor* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.61.cube/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.61.cube) - *Author: Ana Tudor* - Offline support? **Yes**
 
 ###  > animation.60.digital-frontier (The Digital Frontier - Dial me in)
 
@@ -538,8 +540,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.60.digital-frontier/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.60.digital-frontier/preview.html) - *Author: Ben Matthews* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.60.digital-frontier/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.60.digital-frontier) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.59.dimension-two-and-a-half (Dimension of Two and a Half - Vanishing point attractors)
 
@@ -547,8 +549,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.59.dimension-two-and-a-half/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.59.dimension-two-and-a-half/preview.html) - *Author: Alex Andrix* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.59.dimension-two-and-a-half/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.59.dimension-two-and-a-half) - *Author: Alex Andrix* - Offline support? **Yes**
 
 ###  > animation.58.browniandrix-noise-l3 (Browniandrix noise L3 - Working with a nanomechanics physicist. The dude told me about the nature of Brownian motion, so I made my own special version.
 Then I applied it to attractors, and each attractor is followed by its own baby particle, with a  set of viscosity and spring force. What we see is the particle babes motion.)
@@ -557,8 +559,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.58.browniandrix-noise-l3/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.58.browniandrix-noise-l3/preview.html) - *Author: Alex Andrix* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.58.browniandrix-noise-l3/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.58.browniandrix-noise-l3) - *Author: Alex Andrix* - Offline support? **Yes**
 
 ###  > animation.57.browniandrix-noise (Browniandrix noise - Working with a nanomechanics physicist. The dude told me about the nature of Brownian motion, so I made my own special version. Then I applied it to attractors, and each attractor is followed by its own baby particle, with a  set of viscosity and spring force. What we see is the particle babes motion.)
 
@@ -566,8 +568,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.57.browniandrix-noise/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.57.browniandrix-noise/preview.html) - *Author: Alex Andrix* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.57.browniandrix-noise/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.57.browniandrix-noise) - *Author: Alex Andrix* - Offline support? **Yes**
 
 ###  > animation.56.azimuthal-viscosity (Azimuthal Viscosity 3 - )
 
@@ -575,8 +577,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.56.azimuthal-viscosity/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.56.azimuthal-viscosity/preview.html) - *Author: Alex Andrix* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.56.azimuthal-viscosity/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.56.azimuthal-viscosity) - *Author: Alex Andrix* - Offline support? **Yes**
 
 ###  > animation.54.stars-galaxy (Stars Galaxy - Stars Galaxy made for CodePen challenge. This Pen was realized using CSS with SASS. Stars are pseudo elements rotated and translated.)
 
@@ -584,8 +586,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.54.stars-galaxy/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.54.stars-galaxy/preview.html) - *Author: MenSeb* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.54.stars-galaxy/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.54.stars-galaxy) - *Author: MenSeb* - Offline support? **Yes**
 
 ###  > animation.53.stars (Stars - The odd twinkle)
 
@@ -593,8 +595,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.53.stars/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.53.stars/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.53.stars/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.53.stars) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.52.polyhedron-galaxy (Polyhedron galaxy - Practicing with ThreeJS)
 
@@ -602,8 +604,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.52.polyhedron-galaxy/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.52.polyhedron-galaxy/preview.html) - *Author: Júlia Erő* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.52.polyhedron-galaxy/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.52.polyhedron-galaxy) - *Author: Júlia Erő* - Offline support? **Yes**
 
 ###  > animation.50.sidelined (Line Loop - Side lines)
 
@@ -611,8 +613,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.50.sidelined/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.50.sidelined/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.50.sidelined/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.50.sidelined) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.49.curved-lines (Curved Lines - `#GrayScale_HintOfRainbow_CurvedLinesWeekend`)
 
@@ -620,8 +622,8 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.49.curved-lines/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.49.curved-lines/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.49.curved-lines/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.49.curved-lines) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.48.colorful-wanderers (Colorful Wanderers - 
 
@@ -631,8 +633,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.48.colorful-wanderers/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.48.colorful-wanderers/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.48.colorful-wanderers/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.48.colorful-wanderers) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.47.color-trails (Color Trails - )
 
@@ -640,8 +642,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.47.color-trails/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.47.color-trails/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.47.color-trails/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.47.color-trails) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.46.codevember-05-simplex-vector-flow-field (#Codevember 05 Simplex Vector Flow Field - Using Jonas Wagner's simplex noise JS implementation to create a vector flow field: https://github.com/jwagner/simplex-noise.js)
 
@@ -649,8 +651,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.46.codevember-05-simplex-vector-flow-field/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.46.codevember-05-simplex-vector-flow-field/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.46.codevember-05-simplex-vector-flow-field/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.46.codevember-05-simplex-vector-flow-field) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.36.starfield (Starfield - Engage)
 
@@ -658,8 +660,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.36.starfield/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.36.starfield/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.36.starfield/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.36.starfield) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.35.canvas-light-explosion (Canvas Light Explosion - Click to clear and change hue.)
 
@@ -667,8 +669,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.35.canvas-light-explosion/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.35.canvas-light-explosion/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.35.canvas-light-explosion/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.35.canvas-light-explosion) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.34.canvas-color-teams (Canvas Color Teams - )
 
@@ -676,8 +678,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.34.canvas-color-teams/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.34.canvas-color-teams/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.34.canvas-color-teams/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.34.canvas-color-teams) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.33.canvas-bokeh (Canvas Bokeh Generation - Pretty heavy, and not exactly true to real photography, but it's a start.)
 
@@ -685,8 +687,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.33.canvas-bokeh/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.33.canvas-bokeh/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.33.canvas-bokeh/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.33.canvas-bokeh) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.32.canvas-blending-gradient-circles (Canvas Blending Gradient Circles - )
 
@@ -694,8 +696,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.32.canvas-blending-gradient-circles/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.32.canvas-blending-gradient-circles/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.32.canvas-blending-gradient-circles/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.32.canvas-blending-gradient-circles) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.31.blooming-flower (Blooming Flower - )
 
@@ -703,8 +705,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.31.blooming-flower/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.31.blooming-flower/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.31.blooming-flower/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.31.blooming-flower) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.28.black-sand-flow-field-v2 (Black Sand Flow Field v2 - )
 
@@ -712,8 +714,8 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.28.black-sand-flow-field-v2/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.28.black-sand-flow-field-v2/preview.html) - *Author: Jack Rugile* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.28.black-sand-flow-field-v2/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.28.black-sand-flow-field-v2) - *Author: Jack Rugile* - Offline support? **Yes**
 
 ###  > animation.27.tron (Tron - LightCycles in Tron)
 
@@ -728,8 +730,8 @@ Supported params:
 - `backgroundColor` - Background color (defaults: `rgb(0,0,0)`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.27.tron/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.27.tron/preview.html) - *Author: DanDog* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.27.tron/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.27.tron) - *Author: DanDog* - Offline support? **Yes**
 
 ###  > animation.26.gpu-particles (GPU Particles - First Time GPGPU Particles)
 
@@ -737,8 +739,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.26.gpu-particles/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.26.gpu-particles/preview.html) - *Author: Tim Severien* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.26.gpu-particles/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.26.gpu-particles) - *Author: Tim Severien* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -763,8 +765,8 @@ Found these dependencies in (../gallery/packages/animation.26.gpu-particles/pack
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.25.galactic-swimmers/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.25.galactic-swimmers/preview.html) - *Author: Bas Groothedde* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.25.galactic-swimmers/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.25.galactic-swimmers) - *Author: Bas Groothedde* - Offline support? **Yes**
 
 ###  > animation.24.trapped-gradient (Trapped graident - Trapped particles with gradient connections)
 
@@ -772,8 +774,8 @@ Found these dependencies in (../gallery/packages/animation.26.gpu-particles/pack
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.24.trapped-gradient/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.24.trapped-gradient/preview.html) - *Author: Bas Groothedde* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.24.trapped-gradient/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.24.trapped-gradient) - *Author: Bas Groothedde* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -806,8 +808,8 @@ Supported params:
 - `maxSteps` - Animation duration (5000-20000) (defaults: `12000`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.23.ribbons-four/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.23.ribbons-four/preview.html) - *Author: Ben Matthews* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.23.ribbons-four/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.23.ribbons-four) - *Author: Ben Matthews* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -832,8 +834,8 @@ Found these dependencies in (../gallery/packages/animation.23.ribbons-four/packa
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.22.cloth-ribbons/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.22.cloth-ribbons/preview.html) - *Author: Bas Groothedde* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.22.cloth-ribbons/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.22.cloth-ribbons) - *Author: Bas Groothedde* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -858,8 +860,8 @@ Found these dependencies in (../gallery/packages/animation.22.cloth-ribbons/pack
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.21.noise-abstraction/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.21.noise-abstraction/preview.html) - *Author: Akimitsu Hamamuro* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.21.noise-abstraction/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.21.noise-abstraction) - *Author: Akimitsu Hamamuro* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -884,8 +886,8 @@ Found these dependencies in (../gallery/packages/animation.21.noise-abstraction/
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.20.manifold/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.20.manifold/preview.html) - *Author: Ben Matthews* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.20.manifold/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.20.manifold) - *Author: Ben Matthews* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -915,8 +917,8 @@ Supported params:
 - `particleSize` - Size of particles (2-15) (defaults: `5`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.19.trapped-particles/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.19.trapped-particles/preview.html) - *Author: Bas Groothedde* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.19.trapped-particles/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.19.trapped-particles) - *Author: Bas Groothedde* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -941,8 +943,8 @@ Found these dependencies in (../gallery/packages/animation.19.trapped-particles/
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.18.particle-cube/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.18.particle-cube/preview.html) - *Author: Bas Groothedde* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.18.particle-cube/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.18.particle-cube) - *Author: Bas Groothedde* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -975,8 +977,8 @@ Supported params:
 - `maxSteps` - Animation duration (1000-10000) (defaults: `5000`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.17.ribbons/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.17.ribbons/preview.html) - *Author: Ben Matthews* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.17.ribbons/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.17.ribbons) - *Author: Ben Matthews* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -1001,8 +1003,8 @@ Found these dependencies in (../gallery/packages/animation.17.ribbons/package.ya
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.16.veil/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.16.veil/preview.html) - *Author: Ben Matthews* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.16.veil/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.16.veil) - *Author: Ben Matthews* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -1027,8 +1029,8 @@ Found these dependencies in (../gallery/packages/animation.16.veil/package.yaml)
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.15.sound/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.15.sound/preview.html) - *Author: Ben Matthews* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.15.sound/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.15.sound) - *Author: Ben Matthews* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -1053,8 +1055,8 @@ Found these dependencies in (../gallery/packages/animation.15.sound/package.yaml
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.14.ribbons-two/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.14.ribbons-two/preview.html) - *Author: Ben Matthews* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.14.ribbons-two/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.14.ribbons-two) - *Author: Ben Matthews* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -1079,8 +1081,8 @@ Found these dependencies in (../gallery/packages/animation.14.ribbons-two/packag
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.13.cyber-lights/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.13.cyber-lights/preview.html) - *Author: Ben Matthews* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.13.cyber-lights/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.13.cyber-lights) - *Author: Ben Matthews* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -1105,8 +1107,8 @@ Found these dependencies in (../gallery/packages/animation.13.cyber-lights/packa
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.12.gradient-particles/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.12.gradient-particles/preview.html) - *Author: cssscript.com* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.12.gradient-particles/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.12.gradient-particles) - *Author: cssscript.com* - Offline support? **Yes**
 
 ###  > animation.11.space (Space - The final frontier)
 
@@ -1120,8 +1122,8 @@ Supported params:
 - `boostSpeed` - Speed when mouse is pressed (100-500) (defaults: `300`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.11.space/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.11.space/preview.html) - *Author: Akimitsu Hamamuro* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.11.space/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.11.space) - *Author: Akimitsu Hamamuro* - Offline support? **Yes**
 
 ###  > animation.10.css-dark-particles (CSS Dark Particles - CSS Dark Particles)
 
@@ -1129,8 +1131,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.10.css-dark-particles/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.10.css-dark-particles/preview.html) - *Author: Takeshi Kano* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.10.css-dark-particles/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.10.css-dark-particles) - *Author: Takeshi Kano* - Offline support? **Yes**
 
 ###  > animation.9.rainbow-particles (Particle Horizon - rainbow particle horizon)
 
@@ -1138,8 +1140,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.9.rainbow-particles/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.9.rainbow-particles/preview.html) - *Author: Matei Copot* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.9.rainbow-particles/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.9.rainbow-particles) - *Author: Matei Copot* - Offline support? **Yes**
 
 ###  > animation.7.rainbowness (Rainbowness - Rainbowness)
 
@@ -1147,8 +1149,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.7.rainbowness/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.7.rainbowness/preview.html) - *Author: Matei Copot* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.7.rainbowness/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.7.rainbowness) - *Author: Matei Copot* - Offline support? **Yes**
 
 ###  > animation.6.binary-spiral (Binary Spirals - Binary Spirals)
 
@@ -1156,8 +1158,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.6.binary-spiral/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.6.binary-spiral/preview.html) - *Author: Matei Copot* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.6.binary-spiral/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.6.binary-spiral) - *Author: Matei Copot* - Offline support? **Yes**
 
 ###  > animation.5.neon-hexagon (Neon Hexagon - Neon Hexagon Foming Particles)
 
@@ -1165,8 +1167,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.5.neon-hexagon/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.5.neon-hexagon/preview.html) - *Author: Matei Copot* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.5.neon-hexagon/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.5.neon-hexagon) - *Author: Matei Copot* - Offline support? **Yes**
 
 ###  > animation.5.plasma (Rainbow Particles - rainbow particle horizon)
 
@@ -1174,8 +1176,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.5.plasma/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.5.plasma/preview.html) - *Author: Matei Copot* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.5.plasma/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.5.plasma) - *Author: Matei Copot* - Offline support? **Yes**
 
 ###  > animation.4.colored-swipe (Colored Swipe Transition - Whole page colored swipes)
 
@@ -1183,8 +1185,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.4.colored-swipe/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.4.colored-swipe/preview.html) - *Author: Andreas Wilcox* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.4.colored-swipe/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.4.colored-swipe) - *Author: Andreas Wilcox* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -1209,8 +1211,8 @@ Found these dependencies in (../gallery/packages/animation.4.colored-swipe/packa
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.3.spipa-circle/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.3.spipa-circle/preview.html) - *Author: Alex Andrix* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.3.spipa-circle/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.3.spipa-circle) - *Author: Alex Andrix* - Offline support? **Yes**
 
 ###  > animation.2.shooting-stars (Shooting Stars - Random speed shooting stars)
 
@@ -1218,8 +1220,8 @@ Found these dependencies in (../gallery/packages/animation.4.colored-swipe/packa
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.2.shooting-stars/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.2.shooting-stars/preview.html) - *Author: alphardex* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.2.shooting-stars/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.2.shooting-stars) - *Author: alphardex* - Offline support? **Yes**
 
 ###  > animation.1.home-assistant-particles (Home Assistant Background - Clean particle background with configurable settings and customizable background)
 
@@ -1237,8 +1239,8 @@ Supported params:
 - `linkOpacity` - Opacity of particle connections (0.1-1.0) (defaults: `0.7`)
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.1.home-assistant-particles/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/animation.1.home-assistant-particles/preview.html) - *Author: Home Assistant Team* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.1.home-assistant-particles/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.1.home-assistant-particles) - *Author: Home Assistant Team* - Offline support? **Yes**
 
 ###  > generator.86.silky-carpet (Silky Carpet - Simulating noise variance)
 
@@ -1246,8 +1248,8 @@ Supported params:
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.86.silky-carpet/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.86.silky-carpet/preview.html) - *Author: Sarah Drasner* - Offline support? No
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/generator.86.silky-carpet/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#generator.86.silky-carpet) - *Author: Sarah Drasner* - Offline support? No
 <details>
     <summary>(external dependencies detected, need inlining)</summary>
     <br />
@@ -1272,8 +1274,8 @@ Found these dependencies in (../gallery/packages/generator.86.silky-carpet/packa
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.79.more-columns/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.79.more-columns/preview.html) - *Author: Dillon* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/generator.79.more-columns/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#generator.79.more-columns) - *Author: Dillon* - Offline support? **Yes**
 
 ###  > generator.2.knots (Knots - Not knots)
 
@@ -1281,8 +1283,8 @@ Found these dependencies in (../gallery/packages/generator.86.silky-carpet/packa
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.2.knots/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.2.knots/preview.html) - *Author: Dillon* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/generator.2.knots/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#generator.2.knots) - *Author: Dillon* - Offline support? **Yes**
 
 ###  > generator.1.svg-wave (Gradient Wave Generator - SVG Gradient Wave Generator)
 
@@ -1290,8 +1292,8 @@ Found these dependencies in (../gallery/packages/generator.86.silky-carpet/packa
 
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.1.svg-wave/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/generator.1.svg-wave/preview.html) - *Author: Fabio Ottaviani* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/generator.1.svg-wave/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#generator.1.svg-wave) - *Author: Fabio Ottaviani* - Offline support? **Yes**
 
 ###  > application.1.media-background (Media Background - Media slideshow with various transition effects (Supports images and videos))
 
@@ -1322,5 +1324,5 @@ Supported params:
   - `loop`: `boolean` - Whether to loop the video (videos only). When true, the video loops until the duration expires instead of advancing when it ends.
 
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/application.1.media-background/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/application.1.media-background/preview.html) - *Author: Ibz* - Offline support? **Yes**
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/application.1.media-background/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#application.1.media-background) - *Author: Ibz* - Offline support? **Yes**
