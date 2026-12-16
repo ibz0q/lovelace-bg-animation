@@ -30,6 +30,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      CLOUDFLARE_PROJECT: ha-live-animations
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,9 +55,6 @@ jobs:
 
       - name: Generate Metadata
         run: node ./helpers/create-metadata.js
-
-      - name: Copy web preview to root
-        run: cp docs/web-preview/index.html ./index.html
 
       - name: Cache Playwright browsers
         uses: actions/cache@v4
@@ -88,8 +88,8 @@ jobs:
           path: .preview-cache
           key: previews-${{ github.run_id }}
 
-      - name: Remove files not served on Pages
-        run: rm -rf node_modules helpers docs schema dist .preview-cache
+      - name: Stage site
+        run: node ./helpers/stage-site.js "$RUNNER_TEMP/site"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -97,8 +97,22 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: ${{ runner.temp }}/site
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Cloudflare Pages is the main host (higher limits); GitHub Pages above stays as a mirror.
+      # Skipped until the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are set.
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_CLOUDFLARE == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npx --yes wrangler@4 pages project list | grep -qw "$CLOUDFLARE_PROJECT" \
+            || npx --yes wrangler@4 pages project create "$CLOUDFLARE_PROJECT" --production-branch=main
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" --project-name="$CLOUDFLARE_PROJECT" \
+            --branch="$GITHUB_REF_NAME" --commit-hash="$GITHUB_SHA" --commit-dirty=true

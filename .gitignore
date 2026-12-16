@@ -16,3 +16,5 @@ gallery/metadata/*tests/e2e/.auth/
 playwright-report/
 test-results/
 .preview-cache/
+site/
+.wrangler/

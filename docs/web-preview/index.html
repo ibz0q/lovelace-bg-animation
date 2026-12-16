@@ -2259,8 +2259,11 @@
         }
 
         class BackgroundGallery {
-            // Global asset root URL - change this to point to your local server
-            static ASSET_ROOT_URL = 'https://ibz0q.github.io/lovelace-bg-animation';
+            // Assets come from whichever site serves this page (Cloudflare Pages or the GitHub Pages
+            // mirror); opened as a local file it falls back to Cloudflare.
+            static ASSET_ROOT_URL = window.location.protocol === 'file:'
+                ? 'https://ha-live-animations.pages.dev'
+                : window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '');
 
             constructor() {
                 this.packages = [];
@@ -3106,7 +3109,7 @@
                 div.dataset.packageId = pkg.id;
 
                 // Create thumbnail URL (same as in create-docs.js)
-                const thumbnailUrl = `https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/${pkg.id}/screenshot.png`;
+                const thumbnailUrl = `${BackgroundGallery.ASSET_ROOT_URL}/gallery/metadata/${pkg.id}/screenshot.png`;
 
                 // Store image URL in data attribute for lazy loading
                 div.dataset.imageUrl = thumbnailUrl;
@@ -3309,7 +3312,7 @@
                                     return sanitizedValue;
                                 }
 
-                                const defaultValue = (packageYaml.parameters && packageYaml.parameters[key]) ? packageYaml.parameters[key] : packageYaml.parameters.find(item => item.name == key)?.default || match;
+                                const defaultValue = packageYaml.parameters?.[key] ?? packageYaml.parameters?.find?.(item => item.name == key)?.default ?? match;
                                 // Using default value for ${key}
                                 return defaultValue;
                             case 'metadata':
