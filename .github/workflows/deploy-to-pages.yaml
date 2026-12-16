@@ -13,6 +13,7 @@ on:
       - completed
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -35,10 +36,10 @@ jobs:
       HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '26'
           cache: npm
@@ -57,7 +58,7 @@ jobs:
         run: node ./helpers/create-metadata.js
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('helpers/package-lock.json') }}
@@ -69,7 +70,7 @@ jobs:
 
       # Previews of packages whose files haven't changed are reused from the last run.
       - name: Restore preview cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .preview-cache
           key: previews-${{ github.run_id }}
@@ -83,7 +84,7 @@ jobs:
 
       # Saved before the cleanup below deletes the folder.
       - name: Save preview cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .preview-cache
           key: previews-${{ github.run_id }}
@@ -105,15 +106,15 @@ jobs:
       # GitHub Pages stays as a mirror; once Cloudflare is set up its failures don't fail the run.
       - name: Setup Pages
         continue-on-error: ${{ env.HAS_CLOUDFLARE == 'true' }}
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
         continue-on-error: ${{ env.HAS_CLOUDFLARE == 'true' }}
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
 
       - name: Deploy to GitHub Pages
         id: deployment
         continue-on-error: ${{ env.HAS_CLOUDFLARE == 'true' }}
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
