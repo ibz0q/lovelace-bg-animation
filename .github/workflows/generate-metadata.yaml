@@ -8,6 +8,8 @@ on:
       - 'gallery/packages/**'
       - 'src/**'
       - 'package.json'
+      - 'docs/web-preview/**'
+      - 'helpers/stage-site.js'
   workflow_dispatch:
 
 permissions:

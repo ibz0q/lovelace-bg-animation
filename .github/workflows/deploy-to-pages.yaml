@@ -91,28 +91,29 @@ jobs:
       - name: Stage site
         run: node ./helpers/stage-site.js "$RUNNER_TEMP/site"
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ runner.temp }}/site
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-      # Cloudflare Pages is the main host (higher limits); GitHub Pages above stays as a mirror.
-      # Skipped until the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are set.
+      # Cloudflare Pages is the main host; skipped until the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are set.
       - name: Deploy to Cloudflare Pages
         if: env.HAS_CLOUDFLARE == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
-        run: |
-          npx --yes wrangler@4 pages project list | grep -qw "$CLOUDFLARE_PROJECT" \
-            || npx --yes wrangler@4 pages project create "$CLOUDFLARE_PROJECT" --production-branch=main
-          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" --project-name="$CLOUDFLARE_PROJECT" \
-            --branch="$GITHUB_REF_NAME" --commit-hash="$GITHUB_SHA" --commit-dirty=true
+        run: >-
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" --project-name="$CLOUDFLARE_PROJECT"
+          --branch="$GITHUB_REF_NAME" --commit-hash="$GITHUB_SHA" --commit-dirty=true
+
+      # GitHub Pages stays as a mirror; once Cloudflare is set up its failures don't fail the run.
+      - name: Setup Pages
+        continue-on-error: ${{ env.HAS_CLOUDFLARE == 'true' }}
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        continue-on-error: ${{ env.HAS_CLOUDFLARE == 'true' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        continue-on-error: ${{ env.HAS_CLOUDFLARE == 'true' }}
+        uses: actions/deploy-pages@v4
