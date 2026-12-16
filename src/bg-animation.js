@@ -249,7 +249,7 @@ function initializeRuntimeVariables() {
       "type": rootPluginConfig.gallery?.type ?? "local",
       "localRootPath": rootPluginConfig.gallery?.localRootPath ?? "/local/lovelace-bg-animation/dist",
       "manifestFileName": rootPluginConfig.gallery?.manifestFileName ?? "gallery.manifest",
-      "remoteRootUrl": rootPluginConfig.gallery?.remoteRootUrl ?? "https://ha-live-animations.pages.dev"
+      "remoteRootUrl": rootPluginConfig.gallery?.remoteRootUrl ?? "https://live-bg-animations.pages.dev"
     },
     "transition": {
       "enable": rootPluginConfig.transition?.enable ?? true,

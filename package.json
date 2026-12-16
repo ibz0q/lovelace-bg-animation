@@ -19,7 +19,7 @@
     "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs",
     "site:stage": "node helpers/stage-site.js site",
     "site:serve": "npx --yes wrangler@4 pages dev site",
-    "site:deploy": "npx --yes wrangler@4 pages deploy site --project-name=ha-live-animations --branch=main"
+    "site:deploy": "npx --yes wrangler@4 pages deploy site --project-name=live-bg-animations --branch=main"
   },
   "author": "",
   "license": "ISC",
