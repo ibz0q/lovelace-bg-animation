@@ -31,16 +31,16 @@ The app categorizes packages into different types:
 ## Technical Details
 
 - Loads package data from the gallery manifest
-- Preview URLs follow the pattern: `https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/{packageId}/preview.html`
+- Preview URLs follow the pattern: `https://live-bg-animations.pages.dev/gallery/metadata/{packageId}/preview.html`
 - Built with vanilla JavaScript, no external dependencies
 - Minimal CSS with backdrop blur effects
 - Mobile-responsive design
 
 ## Deployment
 
-This app is automatically deployed to GitHub Pages as part of the main repository deployment process. It's located at:
+This app is automatically deployed to Cloudflare Pages (with GitHub Pages as a mirror) as part of the main repository deployment process. It is served at the site root:
 
-`https://ibz0q.github.io/lovelace-bg-animation/docs/web-preview/`
+`https://live-bg-animations.pages.dev/`
 
 ## Files
 

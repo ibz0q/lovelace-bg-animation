@@ -203,8 +203,8 @@ ${offlineMode}
 
 ${parameters}
 
-![Image Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/${packageName}/screenshot.png)
-[Live Preview](https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata/${packageName}/preview.html) - *Author: ${packageData.metadata.author}* - Offline support? ${offlineModeExpand}`
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/${packageName}/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#${packageName}) - *Author: ${packageData.metadata.author}* - Offline support? ${offlineModeExpand}`
     }
   }
 }
@@ -250,10 +250,11 @@ readmeContent = readmeContent.replace(regex, `$1\n\n${contributorsHtml}\n\n$3`);
 
 // "Latest backgrounds" grid: newest packages as animated thumbnails (preview.gif, made by
 // create-imagepreview.js in the Pages workflow), 4 per row, each linking to its live preview.
-const pagesRoot = 'https://ibz0q.github.io/lovelace-bg-animation/gallery/metadata';
+const pagesRoot = 'https://live-bg-animations.pages.dev/gallery/metadata';
+const previewerRoot = 'https://live-bg-animations.pages.dev/';
 const latestCells = getLatestPackages(galleryDir).map((id) => {
   const name = YAML.parse(fs.readFileSync(path.join(galleryDir, id, 'package.yaml'), 'utf8'))?.metadata?.name?.trim() || id;
-  return `<td align="center" width="25%"><a href="${pagesRoot}/${id}/preview.html"><img src="${pagesRoot}/${id}/preview.gif" width="200" alt="${name}"></a><br><sub><a href="${pagesRoot}/${id}/preview.html">${name}</a></sub></td>`;
+  return `<td align="center" width="25%"><a href="${previewerRoot}#${id}"><img src="${pagesRoot}/${id}/preview.gif" width="200" alt="${name}"></a><br><sub><a href="${previewerRoot}#${id}">${name}</a></sub></td>`;
 });
 const latestRows = [];
 for (let i = 0; i < latestCells.length; i += 4) latestRows.push(`<tr>\n${latestCells.slice(i, i + 4).join('\n')}\n</tr>`);
