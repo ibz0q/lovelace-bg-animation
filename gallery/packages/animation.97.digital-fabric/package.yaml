@@ -24,7 +24,11 @@ parameters:
     type: number
   - name: drift
     default: 0.24
-    description: How fast the waves travel
+    description: How fast the waves travel across the surface
+    type: number
+  - name: waveSpeed
+    default: 0
+    description: How fast the fabric ripples and changes shape in place (0 = original, try 0.5)
     type: number
   - name: colorScale
     default: 4.9
@@ -65,7 +69,7 @@ parameters:
     helper: color
   - name: speed
     default: 1
-    description: Animation speed multiplier
+    description: Overall speed of everything, waves and colours (multiplier)
     type: number
   - name: blur
     default: 4px
@@ -671,7 +675,7 @@ template: |
         uTime: { value: 0 },
         uNoiseScaleX: { value: {{parameter: waveScaleX}} },
         uNoiseScaleY: { value: {{parameter: waveScaleY}} },
-        uNoiseSpeed: { value: 0 },
+        uNoiseSpeed: { value: {{parameter: waveSpeed}} },
         uNoiseStrength: { value: {{parameter: waveStrength}} },
         uNoiseShiftX: { value: -0.03 },
         uNoiseShiftY: { value: 0.23 },
