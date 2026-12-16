@@ -22,6 +22,10 @@ parameters:
     default: 1
     description: Overall opacity, lower to keep cards readable
     type: number
+  - name: borderIntensity
+    default: 1
+    description: Brightness of the green edge border (1 = original, 0 = hidden)
+    type: number
   - name: backgroundColor
     default: "#000000"
     description: Page background behind the scene
@@ -47,8 +51,15 @@ template: |
       /* Same container and mask as the site's BackgroundRipples component */
       #scene {
         position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-        -webkit-mask-image: linear-gradient(transparent, black 0%, black {{parameter: fadeBottom}}, transparent);
-        mask-image: linear-gradient(transparent, black 0%, black {{parameter: fadeBottom}}, transparent);
+        --edge: rgba(0, 0, 0, {{parameter: borderIntensity}});
+        -webkit-mask-image:
+          linear-gradient(var(--edge), var(--edge) 20px, black 40px, black {{parameter: fadeBottom}}, transparent),
+          linear-gradient(to right, var(--edge), var(--edge) 20px, black 40px, black calc(100% - 40px), var(--edge) calc(100% - 20px), var(--edge));
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(var(--edge), var(--edge) 20px, black 40px, black {{parameter: fadeBottom}}, transparent),
+          linear-gradient(to right, var(--edge), var(--edge) 20px, black 40px, black calc(100% - 40px), var(--edge) calc(100% - 20px), var(--edge));
+        mask-composite: intersect;
         pointer-events: none;
         opacity: {{parameter: opacity}};
       }
