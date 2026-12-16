@@ -12,7 +12,18 @@ fs.copyFileSync(path.join(root, 'docs', 'web-preview', 'index.html'), path.join(
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(out, 'LICENSE'));
 
 // Cloudflare Pages sends no CORS headers by default, and the plugin fetches the gallery from
-// Home Assistant's origin.
-fs.writeFileSync(path.join(out, '_headers'), '/*\n  Access-Control-Allow-Origin: *\n');
+// Home Assistant's origin. Common files are named by hash so never change; package files are
+// served from cache and revalidated in the background.
+fs.writeFileSync(path.join(out, '_headers'), [
+  '/*',
+  '  Access-Control-Allow-Origin: *',
+  '/gallery/common/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '/gallery/packages/*',
+  '  Cache-Control: public, max-age=0, stale-while-revalidate=604800',
+  '/gallery/metadata/*',
+  '  Cache-Control: public, max-age=0, stale-while-revalidate=604800',
+  ''
+].join('\n'));
 
 console.log(`Site staged in ${out}`);

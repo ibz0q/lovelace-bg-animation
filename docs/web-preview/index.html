@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lovelace BG Animation Gallery</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="gallery/gallery.manifest" as="fetch" crossorigin>
     <style>
         * {
             margin: 0;
@@ -2175,7 +2177,6 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/sass.js/0.11.1/sass.sync.min.js"></script>
     <script>
         // Security utility functions for XSS protection
         function sanitizeHtml(str) {
@@ -2286,6 +2287,8 @@
             }
 
             async init() {
+                const hashId = window.location.hash.slice(1).split('?')[0];
+                if (hashId) this.yamlRequest = { id: hashId, yaml: this.fetchPackageYaml(hashId) };
                 await this.loadGalleryManifest();
                 this.setupEventListeners();
                 this.updateListViewButtonStates();
@@ -3234,9 +3237,9 @@
 
             // updatePackageInfo method removed since package-info div was removed
 
-            async getPackageYaml(pkg) {
+            async fetchPackageYaml(id) {
                 try {
-                    const packageUrl = `${BackgroundGallery.ASSET_ROOT_URL}/gallery/packages/${pkg.id}/package.yaml`;
+                    const packageUrl = `${BackgroundGallery.ASSET_ROOT_URL}/gallery/packages/${id}/package.yaml`;
                     const response = await fetch(packageUrl);
                     if (!response.ok) {
                         throw new Error('Package YAML not available');
@@ -3249,7 +3252,28 @@
                 }
             }
 
+            async getPackageYaml(pkg) {
+                const request = this.yamlRequest;
+                this.yamlRequest = null;
+                return request?.id === pkg.id ? request.yaml : this.fetchPackageYaml(pkg.id);
+            }
+
+            loadSass() {
+                this.sassReady ??= new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sass.js/0.11.1/sass.sync.min.js';
+                    script.onload = () => resolve(window.Sass);
+                    script.onerror = () => {
+                        this.sassReady = null;
+                        reject(new Error('Failed to load Sass'));
+                    };
+                    document.head.appendChild(script);
+                });
+                return this.sassReady;
+            }
+
             async compileSass(scss) {
+                const Sass = await this.loadSass();
                 return new Promise((resolve, reject) => {
                     Sass.compile(scss, result => {
                         if (result.status === 0) {
@@ -3406,16 +3430,19 @@
             }
 
             async loadPackage(pkg) {
+                const loadId = this.loadId = (this.loadId || 0) + 1;
                 this.showLoading('Downloading package...');
 
                 try {
                     const packageYaml = await this.getPackageYaml(pkg);
+                    if (loadId !== this.loadId) return;
                     if (!packageYaml) {
                         throw new Error('Failed to load package YAML');
                     }
 
                     this.showLoading('Processing package configuration...');
                     const processedTemplate = await this.processPackageYaml(packageYaml, pkg);
+                    if (loadId !== this.loadId) return;
                     if (!processedTemplate) {
                         throw new Error('Failed to process package YAML');
                     }
@@ -3471,15 +3498,18 @@
 
                     // Hide loading after iframe loads
                     iframe.onload = () => {
-                        this.hideLoading();
+                        if (loadId === this.loadId) this.hideLoading();
+                        if (!this.sassReady) (window.requestIdleCallback || setTimeout)(() => this.loadSass().catch(() => {}), { timeout: 3000 });
                     };
 
                     // Fallback timeout for loading
-                    setTimeout(() => {
-                        this.hideLoading();
+                    clearTimeout(this.loadingTimeout);
+                    this.loadingTimeout = setTimeout(() => {
+                        if (loadId === this.loadId) this.hideLoading();
                     }, 5000);
 
                 } catch (error) {
+                    if (loadId !== this.loadId) return;
                     console.error('Error loading package:', error);
                     this.hideLoading();
                     this.showError(`Failed to load ${pkg.name}. Package may not be available.`);
