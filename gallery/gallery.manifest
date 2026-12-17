@@ -474,7 +474,7 @@
       "description": "Apple's Aerial screensaver videos (landscapes, cities, underwater, Earth from space) streamed live from Apple's own feed through HomieProxy, with location captions and category filters",
       "author": "Ibz",
       "source": "https://github.com/ibz0q/lovelace-bg-animation",
-      "hash": "9fb106ff9b3203a7747f683f9f612799bef225ee",
+      "hash": "d80cdec523709b5d6cab4969755b04243ee16c8a",
       "parameters": [
         {
           "name": "proxyUrl",
@@ -488,18 +488,6 @@
           "default": "",
           "description": "Access token of that HomieProxy endpoint (not needed when proxyUrl is empty).",
           "type": "string",
-          "behavior": "environment"
-        },
-        {
-          "name": "signUrls",
-          "default": "auto",
-          "description": "Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin.",
-          "type": "string",
-          "enum": [
-            "auto",
-            "always",
-            "never"
-          ],
           "behavior": "environment"
         },
         {
@@ -634,6 +622,20 @@
           "default": true,
           "description": "Show Apple's location captions (e.g. 'Over Mongolia traveling toward China') as the video plays.",
           "type": "boolean",
+          "behavior": "environment"
+        },
+        {
+          "name": "textFadeAfter",
+          "default": 0,
+          "description": "Fade the title and each caption out after this many seconds. 0 keeps them on screen.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "textFadeDuration",
+          "default": 1200,
+          "description": "How long the title and captions take to fade in and out, in milliseconds.",
+          "type": "number",
           "behavior": "environment"
         },
         {

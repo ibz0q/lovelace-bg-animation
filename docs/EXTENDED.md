@@ -990,7 +990,6 @@ Supported params:
 Supported params:
 - `proxyUrl` - Your HomieProxy endpoint, e.g. /api/homie_proxy/apple-tv (same Home Assistant) or a full URL to a standalone HomieProxy. Leave empty to load everything directly from Apple - that only works on devices that trust Apple's certificate authority (Apple devices, or ones where you installed Apple's root certificate). (defaults: ``)
 - `proxyToken` - Access token of that HomieProxy endpoint (not needed when proxyUrl is empty). (defaults: ``)
-- `signUrls` - Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin. (defaults: `auto`)
 - `feed` - Which Apple feed to use. 'tvos' = newest tvOS feed (1080p H.264, plays in every browser), discovered from the community feed list with a pinned tvOS 26 fallback. 'macos' = newest macOS feed, discovered from Apple's own configuration file (4K HEVC, needs a device that can decode HEVC). 'custom' = the URL in feedUrl. (defaults: `tvos`)
 - `feedUrl` - Only for feed 'custom' - URL of an Apple resources .tar or entries.json. (defaults: ``)
 - `quality` - Preferred video variant. Falls back to the closest available one. 1080-H264 is the most compatible; the HEVC (SDR/HDR/4K) variants need hardware HEVC support. (defaults: `1080-H264`)
@@ -1007,6 +1006,8 @@ Supported params:
 - `fit` - How the video fills the screen. (defaults: `cover`)
 - `showTitle` - Show the video's name and place. (defaults: `true`)
 - `showCaptions` - Show Apple's location captions (e.g. 'Over Mongolia traveling toward China') as the video plays. (defaults: `true`)
+- `textFadeAfter` - Fade the title and each caption out after this many seconds. 0 keeps them on screen. (defaults: `0`)
+- `textFadeDuration` - How long the title and captions take to fade in and out, in milliseconds. (defaults: `1200`)
 - `textPosition` - Where the title and captions appear. (defaults: `bottom-left`)
 - `textColor` - Colour of the title and captions. (defaults: `#ffffff`)
 - `textScale` - Size multiplier for the title and captions. (defaults: `1`)
