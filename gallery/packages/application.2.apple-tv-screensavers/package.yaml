@@ -222,6 +222,7 @@ template: |
     #status button.copy { font: inherit; font-size: 12px; font-weight: 600; line-height: 1; padding: 6px 10px; border-radius: 7px; border: 0; background: rgba(255,255,255,.14); color: #e8e8ee; cursor: pointer; }
     #status button.copy:hover { background: rgba(255,255,255,.24); }
     @media (max-width: 760px) { #status .cols { grid-template-columns: 1fr; } #status .field { grid-template-columns: minmax(0, 1fr) max-content; } #status .field > span:first-child { grid-column: 1 / -1; } #status .field > span:empty { display: none; } }
+    #status .alt { margin: 16px 0 4px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; }
     #status details { margin-top: 6px; font-size: 14px; } #status summary { cursor: pointer; font-weight: 600; opacity: .85; }
     #status .spin { width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%;
       animation: r 1s linear infinite; display: inline-block; vertical-align: -5px; margin-right: 10px; }
@@ -334,8 +335,8 @@ template: |
       ].join("\n");
       card.className = "card setup";
       card.innerHTML =
-        `<h1>Set up HomieProxy</h1>` +
-        `<p class="lead">Apple's video server uses a certificate most browsers don't trust. HomieProxy is a free Home Assistant integration that fetches the videos for your browser.</p>` +
+        `<h1>This background needs HomieProxy or trusting Apple's CA</h1>` +
+        `<p class="lead">Apple's video server uses a certificate from Apple's own certificate authority, which most browsers don't trust. HomieProxy is a free Home Assistant integration that fetches the videos for your browser.</p>` +
         `<div class="links">${link(HOMIEPROXY.install, "Install HomieProxy (HACS)", "btn")}${link(HOMIEPROXY.github, "HomieProxy on GitHub", "btn ghost")}</div>` +
         `<div class="cols">` +
           (HOWTO_VIDEO ? `<video class="howto" src="${HOWTO_VIDEO}" autoplay muted loop playsinline></video>` : `<div></div>`) +
@@ -352,9 +353,9 @@ template: |
             `</li>` +
           `</ol>` +
         `</div>` +
-        `<details${openReason ? " open" : ""}><summary>Why am I seeing this?</summary>${reason || ""}` +
-          `<p class="muted">Or skip HomieProxy on a device you control: install <i>Apple Root CA - G3</i> and <i>Apple Server Authentication CA</i> from ` +
-          `${link("https://www.apple.com/certificateauthority/", "apple.com/certificateauthority")} as trusted roots, then reload.</p></details>`;
+        `<p class="alt"><b>Or trust Apple's CA</b> on a device you control: install <i>Apple Root CA - G3</i> and <i>Apple Server Authentication CA</i> from ` +
+          `${link("https://www.apple.com/certificateauthority/", "apple.com/certificateauthority")} as trusted roots, then reload. No HomieProxy needed.</p>` +
+        `<details${openReason ? " open" : ""}><summary>Why am I seeing this?</summary>${reason || ""}</details>`;
       const vid = card.querySelector("video");
       if (vid) vid.addEventListener("error", () => vid.remove());
       status.classList.add("show");
