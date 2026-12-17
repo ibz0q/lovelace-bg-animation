@@ -15,12 +15,12 @@ helpers:
 parameters:
   - name: proxyUrl
     default: ""
-    description: Your HomieProxy endpoint, e.g. /api/homie_proxy/apple-tv (same Home Assistant) or a full URL to a standalone HomieProxy. Required - Apple serves these videos with a certificate browsers do not trust, so they must go through the proxy.
+    description: Your HomieProxy endpoint, e.g. /api/homie_proxy/apple-tv (same Home Assistant) or a full URL to a standalone HomieProxy. Leave empty to load everything directly from Apple - that only works on devices that trust Apple's certificate authority (Apple devices, or ones where you installed Apple's root certificate).
     type: string
     behavior: environment
   - name: proxyToken
     default: ""
-    description: Access token of that HomieProxy endpoint.
+    description: Access token of that HomieProxy endpoint (not needed when proxyUrl is empty).
     type: string
     behavior: environment
   - name: signUrls
@@ -273,20 +273,27 @@ template: |
     };
     const hideStatus = () => status.classList.remove("show");
 
-    // ── Setup check ───────────────────────────────────────────────────────
-    if (!cfg.proxyUrl || !cfg.proxyToken) {
-      say("Apple TV Screensavers needs HomieProxy",
-        `<p>Apple serves these videos with a certificate from its own certificate authority, which browsers refuse. ` +
-        `They play through <b>HomieProxy</b>, a small Home Assistant integration.</p>` +
-        `<p>Install HomieProxy, add an endpoint (for example <code>apple-tv</code>), then set ` +
-        `<code>proxyUrl: /api/homie_proxy/apple-tv</code> and <code>proxyToken</code> on this background.</p>` +
-        `<p class="muted">Setup guide: github.com/ibz0q/lovelace-bg-animation - Apple TV Screensavers</p>`);
+    // ── Direct or proxied ─────────────────────────────────────────────────
+    // No proxyUrl → talk to Apple directly. Apple's video host sends CORS
+    // headers, so this works wherever the browser trusts Apple's CA.
+    const direct = !cfg.proxyUrl;
+    const SETUP_ADVICE =
+      `<p>Apple serves these videos with a certificate from its own certificate authority (<i>Apple Server Authentication CA</i>), ` +
+      `which most browsers don't trust. Either:</p><ol>` +
+      `<li><b>Install HomieProxy</b> (recommended): a small Home Assistant integration that fetches the videos for the browser. ` +
+      `Add an endpoint (for example <code>apple-tv</code>), then set <code>proxyUrl: /api/homie_proxy/apple-tv</code> and ` +
+      `<code>proxyToken</code> on this background.</li>` +
+      `<li><b>Or trust Apple's certificate on this device:</b> install <i>Apple Root CA - G3</i> and <i>Apple Server Authentication CA</i> ` +
+      `from <code>apple.com/certificateauthority</code> into the device's trusted root store, then reload.</li></ol>` +
+      `<p class="muted">Setup guide: github.com/ibz0q/lovelace-bg-animation → docs/APPLE_TV_SCREENSAVERS.md</p>`;
+    if (!direct && !cfg.proxyToken) {
+      say("HomieProxy token missing", `<p><code>proxyUrl</code> is set but <code>proxyToken</code> is empty. Copy the token from the HomieProxy endpoint's <i>Manage access tokens</i>.</p>`);
       return;
     }
 
     // ── HomieProxy URLs (optionally signed by Home Assistant) ─────────────
     const origin = (() => { try { return window.parent.location.origin; } catch (e) { return self.origin; } })();
-    const proxyBase = new URL(cfg.proxyUrl, origin);
+    const proxyBase = new URL(cfg.proxyUrl || "/", origin);
     const hass = (() => {
       try {
         return env.lovelaceUI?.haMainElement?.host?.hass
@@ -294,8 +301,8 @@ template: |
       } catch (e) { return null; }
     })();
     const canSign = !!(hass && typeof hass.callWS === "function" && proxyBase.origin === origin);
-    const wantSign = cfg.signUrls === "always" || (cfg.signUrls === "auto" && canSign);
-    if (cfg.signUrls === "always" && !canSign) {
+    const wantSign = !direct && (cfg.signUrls === "always" || (cfg.signUrls === "auto" && canSign));
+    if (!direct && cfg.signUrls === "always" && !canSign) {
       say("Can't sign proxy URLs", `<p><code>signUrls: always</code> is set, but no Home Assistant session is available ` +
         `here or the proxy is on another origin. Use <code>signUrls: auto</code> or turn off ` +
         `<i>Require Home Assistant authentication</i> on the HomieProxy endpoint.</p>`);
@@ -303,6 +310,7 @@ template: |
     }
 
     const proxied = async (target, extra = {}, expires = 86400) => {
+      if (direct) return target;
       const u = new URL(proxyBase.href);
       u.searchParams.set("token", cfg.proxyToken);
       u.searchParams.set("url", target);
@@ -319,7 +327,17 @@ template: |
     const corsExtra = proxyBase.origin === origin ? {} : { "response_header[Access-Control-Allow-Origin]": "*" };
     const fetchProxied = async (target, as = "arrayBuffer") => {
       const url = await proxied(target, corsExtra, 600);
-      const r = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+      let r;
+      try {
+        r = await fetch(url, direct ? { cache: "no-store", mode: "cors", credentials: "omit" } : { cache: "no-store", credentials: "same-origin" });
+      } catch (e) {
+        // fetch() only throws on network-level failures: in direct mode
+        // that's almost always the browser rejecting Apple's certificate.
+        const err = new Error(e.message || "network error");
+        err.network = true;
+        err.target = target;
+        throw err;
+      }
       if (!r.ok) {
         let detail = "";
         try { detail = (await r.clone().json()).error || ""; } catch (e) { }
@@ -503,6 +521,12 @@ template: |
     // ── Diagnostics ───────────────────────────────────────────────────────
     function explain(err) {
       const s = err && err.status;
+      if (direct) {
+        if (err && err.network && /configuration\.apple\.com/.test(err.target || ""))
+          return `<p>The <code>macos</code> feed needs HomieProxy: Apple's configuration server doesn't allow browsers to read it directly. ` +
+            `Use <code>feed: tvos</code>, set <code>feedUrl</code> with <code>feed: custom</code>, or set up HomieProxy.</p>`;
+        if (err && (err.network || err.decode === false)) return `<p>Couldn't reach Apple directly from this browser.</p>` + SETUP_ADVICE;
+      }
       if (s === 401) return `<p>HomieProxy rejected the request (<b>401</b>). Check <code>proxyToken</code>. ` +
         `If the endpoint has <i>Require Home Assistant authentication</i> on, leave <code>signUrls: auto</code> and make sure the proxy is on the same Home Assistant.</p>`;
       if (s === 403) return `<p>HomieProxy blocked the request (<b>403</b>). Add these to the endpoint's <i>Allowed hostnames</i>: ` +
@@ -515,7 +539,11 @@ template: |
     say("Loading Apple TV screensavers", `<p class="muted">Fetching Apple's video list…</p>`, true);
     let feed;
     try { feed = await getFeed(); }
-    catch (e) { console.error("[apple-tv]", e); say("Couldn't load Apple's video list", explain(e)); return; }
+    catch (e) {
+      console.error("[apple-tv]", e);
+      say(direct && e.network ? "Apple TV Screensavers can't reach Apple" : "Couldn't load Apple's video list", explain(e));
+      return;
+    }
 
     let playlist = buildPlaylist(feed.videos);
     if (!playlist.length) {
@@ -559,9 +587,11 @@ template: |
     async function diagnose(v) {
       try {
         const url = await proxied(pickUrl(v), corsExtra, 600);
-        const r = await fetch(url, { headers: { Range: "bytes=0-1" }, cache: "no-store" });
+        let r;
+        try { r = await fetch(url, { headers: { Range: "bytes=0-1" }, cache: "no-store" }); }
+        catch (e) { const n = new Error(e.message || "network error"); n.network = true; n.target = url; return n; }
         if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; return e; }
-        return new Error("The proxy works, but this browser can't decode the video. Try quality: 1080-H264.");
+        return new Error(`${direct ? "Apple's server is reachable" : "The proxy works"}, but this browser can't decode the video. Try quality: 1080-H264.`);
       } catch (e) { return e; }
     }
 

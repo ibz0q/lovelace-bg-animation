@@ -2,11 +2,18 @@
 
 Apple's Aerial screensaver videos as your dashboard background: landscapes, cities, underwater scenes and Earth from space. The package reads Apple's own video feed, so new videos show up when Apple publishes them. It can show each video's name and the location captions Apple displays on Apple TV ("Over Mongolia traveling toward China").
 
-## Why it needs HomieProxy
+## Why it uses HomieProxy
 
-Apple serves these videos from `sylvan.apple.com` with a certificate issued by **Apple's own certificate authority** ("Apple Server Authentication CA"). Apple devices trust that authority, but Chrome, Edge, Firefox and Fully Kiosk do not, so a dashboard can't load the videos directly.
+Apple serves these videos from `sylvan.apple.com` with a certificate issued by **Apple's own certificate authority** ("Apple Server Authentication CA"). Apple devices trust that authority, but Chrome, Edge, Firefox and Fully Kiosk do not, so a dashboard usually can't load the videos directly.
 
-[HomieProxy](https://github.com/ibz0q/homie-proxy) is a small Home Assistant integration that fetches the videos for the browser. The package sends **everything** through it: the video list and the video streams.
+There are two ways to play them:
+
+| | How | When to use it |
+|---|---|---|
+| **Through HomieProxy** (recommended) | Set `proxyUrl` and `proxyToken`. [HomieProxy](https://github.com/ibz0q/homie-proxy), a small Home Assistant integration, fetches the video list and the videos for the browser | Works on every device, nothing to install on the devices. Can keep a disk cache so each video is downloaded from Apple once |
+| **Direct** | Leave `proxyUrl` empty. The browser loads everything straight from Apple | Only on devices that trust Apple's certificate: Apple devices, or devices where you [installed Apple's certificates](#trusting-apples-certificate-direct-mode). Each device downloads every video itself |
+
+If direct mode can't reach Apple, the background tells you to install HomieProxy or trust the certificate.
 
 ## Setup
 
@@ -70,9 +77,26 @@ The token is stored in your dashboard configuration, so **anyone who can open yo
 
 The package adds `skip_tls_checks=cert_authority` **only** to requests for `sylvan.apple.com`, because Apple's CA isn't in the standard trust store. That turns off certificate verification for those requests. Someone able to intercept traffic between your Home Assistant and Apple could swap the videos. They could not reach anything else, because of the allowed-hostnames list. The feed list and Apple's configuration file use normal, fully verified HTTPS.
 
+## Trusting Apple's certificate (direct mode)
+
+Only do this if you can't use HomieProxy. It changes which certificates the whole device trusts.
+
+1. From Apple's official page, **apple.com/certificateauthority**, download **Apple Root CA - G3** and **Apple Server Authentication CA**. Download from nowhere else.
+2. Install both in the device's **trusted root** store:
+   - **Windows**: double-click each file → *Install Certificate* → *Local Machine* → *Trusted Root Certification Authorities* (Chrome and Edge use this store).
+   - **macOS / iOS / iPadOS**: Apple devices already trust them, so there's nothing to do.
+   - **Android** (Fully Kiosk, Chrome): *Settings → Security → Encryption & credentials → Install a certificate → CA certificate*.
+   - **Firefox**: *Settings → Privacy & Security → Certificates → View Certificates → Authorities → Import*, or set `security.enterprise_roots.enabled` to use the system store.
+   - **Linux**: copy them to `/usr/local/share/ca-certificates/` as `.crt` and run `sudo update-ca-certificates`.
+3. Reload the dashboard. To check, open `https://sylvan.apple.com/` in the same browser: you should get a "not found" page, not a certificate warning.
+
+In direct mode the `macos` feed doesn't work, because Apple's configuration server doesn't let browsers read it. Use `feed: tvos`.
+
 ## Bandwidth
 
 Each 1080p video is 150 to 600 MB and plays for 2 to 10 minutes. HomieProxy streams it through Home Assistant chunk by chunk, so memory use stays flat. Seeking uses HTTP range requests. The package pauses when the dashboard tab is hidden, and it caches the video list in the browser (`refreshHours`, default 24), so Apple's 3 MB feed archive isn't downloaded on every page load.
+
+**Turn on HomieProxy's disk cache** (endpoint → *Configure → Disk cache*) if several screens show the background or you watch it often. Each video is then downloaded from Apple once; later plays and seeks come from Home Assistant's disk. Suggested settings: TTL `604800` (a week; Apple doesn't change a published video), max size `20000` MB (about 70 to 100 videos; the full 1080p tvOS set of 139 is larger, and the least recently played are dropped first), max file size `1024` MB. Leave the directory empty to use `<config>/homie_proxy_cache/apple-tv`, or point it at a bigger disk.
 
 ## Feeds
 
@@ -88,8 +112,8 @@ Each 1080p video is 150 to 600 MB and plays for 2 to 10 minutes. HomieProxy stre
 
 | Parameter | Default | Description |
 |---|---|---|
-| `proxyUrl` | — | HomieProxy endpoint, e.g. `/api/homie_proxy/apple-tv`, or a full URL to a standalone HomieProxy |
-| `proxyToken` | — | Endpoint token |
+| `proxyUrl` | — | HomieProxy endpoint, e.g. `/api/homie_proxy/apple-tv`, or a full URL to a standalone HomieProxy. Empty = [direct mode](#why-it-uses-homieproxy) |
+| `proxyToken` | — | Endpoint token (not used in direct mode) |
 | `signUrls` | `auto` | `auto` / `always` / `never`: sign proxy URLs with Home Assistant |
 | `feed` | `tvos` | `tvos` / `macos` / `custom` |
 | `feedUrl` | — | For `feed: custom` |
@@ -118,7 +142,8 @@ The package explains problems on screen:
 
 | Message | Fix |
 |---|---|
-| *needs HomieProxy* | Set `proxyUrl` and `proxyToken` |
+| *can't reach Apple* | Direct mode (`proxyUrl` empty) and this browser doesn't trust Apple's certificate. Set up HomieProxy or [trust the certificate](#trusting-apples-certificate-direct-mode) |
+| *HomieProxy token missing* | `proxyUrl` is set but `proxyToken` is empty |
 | *401* | Wrong token, or the endpoint requires Home Assistant auth but the URL couldn't be signed (`signUrls: never`, or the proxy is on another origin) |
 | *403* | Add the three hostnames to **Allowed hostnames**; outbound mode must be `external` or `any` |
 | *404* | `proxyUrl` doesn't match the endpoint name |
