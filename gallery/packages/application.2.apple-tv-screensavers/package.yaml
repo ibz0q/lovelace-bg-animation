@@ -336,7 +336,7 @@ template: |
       card.className = "card setup";
       card.innerHTML =
         `<h1>This background needs HomieProxy or trusting Apple's CA</h1>` +
-        `<p class="lead">Apple's video server uses a certificate from Apple's own certificate authority, which most browsers don't trust. HomieProxy is a free Home Assistant integration that fetches the videos for your browser.</p>` +
+        `<p class="lead">Apple's video server uses a certificate from Apple's own certificate authority, which most browsers don't trust. HomieProxy was written to fix issues such as these: a Home Assistant integration that fetches the videos for your browser.</p>` +
         `<div class="links">${link(HOMIEPROXY.install, "Install HomieProxy (HACS)", "btn")}${link(HOMIEPROXY.github, "HomieProxy on GitHub", "btn ghost")}</div>` +
         `<div class="cols">` +
           (HOWTO_VIDEO ? `<video class="howto" src="${HOWTO_VIDEO}" autoplay muted loop playsinline></video>` : `<div></div>`) +
