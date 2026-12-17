@@ -21,3 +21,24 @@ jobs:
         with:
           category: "plugin"
           ignore: "license"
+
+  validate-packages:
+    # Checks package.yaml files against schema/v1_package.yaml. It only warns:
+    # new packages get warning annotations, and the job never fails on schema problems.
+    runs-on: "ubuntu-latest"
+    timeout-minutes: 10
+    steps:
+      - uses: "actions/checkout@v7"
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+      - name: Install helper dependencies
+        working-directory: helpers
+        run: npm ci
+      - name: Check packages against the schema
+        working-directory: helpers
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'origin/main' }}
+        run: node validate-packages.js --base "$BASE_REF"
