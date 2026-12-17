@@ -165,13 +165,14 @@ bg-animation:
       enable: false # Enable sidebar transparency
       style: "background: transparent !important;" # Custom sidebar style
   gallery: # *
-    type: "remote" # Type of gallery: "local" | "remote"
+    type: "remote" # Type of gallery: "remote" (default, loads backgrounds from remoteRootUrl) | "local" (from your Home Assistant's www folder)
     localRootPath: "/local/lovelace-bg-animation/dist" # Local gallery root path
     manifestFileName: "gallery.manifest" # Gallery manifest filename
     remoteRootUrl: "https://live-bg-animations.pages.dev" # Remote gallery URL
   sort: "random" # * Order backgrounds will be displayed: "random" | "reverse" | "id_asc" | "id_desc"
   interaction:
     mouse: false # * Pass mouse input through to background frame. Off by default. # Options: false | true | array ["hover", "scroll", "touch"], or list what you want: "hover" | "scroll" | "touch" | "click"
+    click: false # * Click empty dashboard space to change background: false | "next" | "random". Clicks on cards, buttons, the header or the sidebar don't count.
     gesture: false # * Webcam hand control (HA needs be loaded with HTTPS otherwise camera permission will not work) Move hand = hover, hold still = click, hold longer = grab/drag, swipe = scroll. Options: mirror: true, sensitivity: 0.5, dwell: 800, cursor: true
   background:
     global: # Global bgs are applied to all views, unless there is one specified below 

@@ -111,6 +111,25 @@ test('control card is registered and switches the background', async ({ page }) 
   await expect(page.locator(activeIframe)).toHaveCSS('opacity', '1');
 });
 
+test('clicking empty dashboard space switches the background, clicking a card does not', async ({ page }) => {
+  await openDashboard(page);
+  await expect(page.locator(activeIframe)).toHaveCSS('opacity', '1');
+  const first = await page.locator(activeFrame).getAttribute('data-package-id');
+
+  // A card: no switch.
+  await page.locator('lovelace-bg-animation').click();
+  await page.waitForTimeout(3000);
+  expect(await page.locator(activeFrame).getAttribute('data-package-id')).toBe(first);
+
+  // Empty space near the bottom right of the view: switches to the next background.
+  const { width, height } = page.viewportSize();
+  await page.mouse.click(width - 40, height - 40);
+  await expect
+    .poll(() => page.locator(activeFrame).getAttribute('data-package-id'), { timeout: 20_000 })
+    .not.toBe(first);
+  await expect(page.locator('#bg-animation-container iframe.lovelace-bg-animation')).toHaveCount(1, { timeout: 10_000 });
+});
+
 test('relays hover and scroll input into the background', async ({ page }) => {
   await openDashboard(page);
   const iframe = page.locator(activeIframe);

@@ -246,7 +246,7 @@ function initializeRuntimeVariables() {
   rootPluginConfig = lovelaceUI?.lovelaceObject?.config["bg-animation"]
   rootPluginConfig = {
     "gallery": {
-      "type": rootPluginConfig.gallery?.type ?? "local",
+      "type": rootPluginConfig.gallery?.type ?? "remote",
       "localRootPath": rootPluginConfig.gallery?.localRootPath ?? "/local/lovelace-bg-animation/dist",
       "manifestFileName": rootPluginConfig.gallery?.manifestFileName ?? "gallery.manifest",
       "remoteRootUrl": rootPluginConfig.gallery?.remoteRootUrl ?? "https://live-bg-animations.pages.dev"
@@ -288,6 +288,7 @@ function initializeRuntimeVariables() {
     "interaction": {
       "mouse": resolveMouseEvents(rootPluginConfig.interaction?.mouse),
       "gesture": resolveGestureConfig(rootPluginConfig.interaction?.gesture),
+      "click": ["next", "random"].includes(rootPluginConfig.interaction?.click) ? rootPluginConfig.interaction.click : false,
     },
   }
 
@@ -533,6 +534,28 @@ function relayEventToBackground(event, iframe) {
   }
 }
 
+// interaction.click: "next" | "random" switches background when empty dashboard space is clicked.
+// A click counts only on the dashboard itself, not on a card, control, dialog, header or sidebar.
+const nonBackgroundTags = /^(HA-CARD|HUI-CARD|HA-DIALOG|HA-MORE-INFO-DIALOG|HA-SIDEBAR|HA-BUTTON|HA-ICON-BUTTON|HA-MENU-BUTTON|MWC-BUTTON|BUTTON|A|INPUT|TEXTAREA|SELECT|LABEL)$/;
+let clickSwitchInstalled = false;
+
+function isBackgroundClick(event) {
+  const path = event.composedPath();
+  if (!path.some(el => el?.tagName === 'HUI-ROOT')) return false;
+  return !path.some(el => el?.tagName && (nonBackgroundTags.test(el.tagName) || el.classList?.contains('header') || el.classList?.contains('edit-mode')));
+}
+
+function installClickSwitch() {
+  if (clickSwitchInstalled) return;
+  clickSwitchInstalled = true;
+  window.addEventListener('click', (event) => {
+    const mode = rootPluginConfig?.interaction?.click;
+    if (!mode || !event.isTrusted || event.button !== 0 || !isBackgroundClick(event)) return;
+    isDebug ? console.log("click switch: " + mode) : null;
+    window.bgMediaGovernor(mode === 'random' ? 'random' : 'forward');
+  }, { capture: true, passive: true });
+}
+
 function installInteractionRelay() {
   if (interactionRelayInstalled) return;
   interactionRelayInstalled = true;
@@ -774,6 +797,13 @@ window.bgMediaGovernor = function (action, secondary) {
       playlistIndex.next = (playlistIndex.current + 1) % currentPlaylist.length;
       startPlaylistInterval(currentPlaylist)
       break;
+    case 'random': {
+      // Any background except the one showing.
+      const pick = Math.floor(Math.random() * (currentPlaylist.length - 1));
+      playlistIndex.next = pick >= playlistIndex.current ? pick + 1 : pick;
+      startPlaylistInterval(currentPlaylist)
+      break;
+    }
     case 'play_track':
       if (!secondary) {
         isDebug ? console.log("No track id provided, skipping") : null;
@@ -1022,6 +1052,7 @@ async function initialize() {
   if (initializeLovelaceVars == true && lovelaceUI.lovelaceObject.config["bg-animation"]) {
     initializeRuntimeVariables();
     installInteractionRelay();
+    installClickSwitch();
     syncGestureTracking();
     await setPlaylistIndexes();
     await getGalleryRootManifest();
