@@ -212,6 +212,19 @@ bg-animation:
           duration: 40000 
 ```
 
+### Apple TV screensavers
+
+`application.2.apple-tv-screensavers` plays Apple's Aerial screensaver videos straight from Apple's feed. Apple serves the videos with a certificate most browsers don't trust, so it plays them through [HomieProxy](https://github.com/ibz0q/homie-proxy) (with an optional disk cache). Leave `proxyUrl` empty to load them directly on devices that trust Apple's certificate. See **[docs/APPLE_TV_SCREENSAVERS.md](docs/APPLE_TV_SCREENSAVERS.md)** for setup and how to keep the proxy locked down.
+
+```yaml
+      - id: application.2.apple-tv-screensavers
+        duration: false
+        parameters:
+          proxyUrl: /api/homie_proxy/apple-tv
+          proxyToken: YOUR-ENDPOINT-TOKEN
+          categories: [Landscape, Underwater]
+```
+
 There is also an optional card that let's you control bg's:
 
 ![alt text](docs/card.png)
