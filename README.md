@@ -9,38 +9,38 @@ Replace Home Assistant's background with an animation! Preview all: [here](https
 
 <table>
 <tr>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.100.colour-flow"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.100.colour-flow/preview.gif" width="200" alt="Colour Flow"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.100.colour-flow">Colour Flow</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.99.digital-earth-dna"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.99.digital-earth-dna/preview.gif" width="200" alt="Earth. Digital DNA"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.99.digital-earth-dna">Earth. Digital DNA</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.98.sleep-waves"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.98.sleep-waves/preview.gif" width="200" alt="Sleep Waves"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.98.sleep-waves">Sleep Waves</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.97.digital-fabric"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.97.digital-fabric/preview.gif" width="200" alt="Digital Fabric"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.97.digital-fabric">Digital Fabric</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.94.flow-gradient-focused"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.94.flow-gradient-focused/preview.gif" width="200" alt="Flow Gradient (Focused)"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.94.flow-gradient-focused">Flow Gradient (Focused)</a></sub></td>
 </tr>
 <tr>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.94.flow-gradient-focused"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.94.flow-gradient-focused/preview.gif" width="200" alt="Flow Gradient (Focused)"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.94.flow-gradient-focused">Flow Gradient (Focused)</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.93.flow-gradient"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.93.flow-gradient/preview.gif" width="200" alt="Flow Gradient"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.93.flow-gradient">Flow Gradient</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.92.aurora-v2"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.92.aurora-v2/preview.gif" width="200" alt="Icelandic Aurora v2"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.92.aurora-v2">Icelandic Aurora v2</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.91.sliced-blobs"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.91.sliced-blobs/preview.gif" width="200" alt="Dimensional Slicing"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.91.sliced-blobs">Dimensional Slicing</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.90.aurora"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.90.aurora/preview.gif" width="200" alt="Icelandic Aurora"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.90.aurora">Icelandic Aurora</a></sub></td>
 </tr>
 <tr>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.90.aurora"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.90.aurora/preview.gif" width="200" alt="Icelandic Aurora"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.90.aurora">Icelandic Aurora</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.89.shamrocks"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.89.shamrocks/preview.gif" width="200" alt="Shamrock"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.89.shamrocks">Shamrock</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.88.fish-tank"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.88.fish-tank/preview.gif" width="200" alt="Fish Tank"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.88.fish-tank">Fish Tank</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.87.point-sprites"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.87.point-sprites/preview.gif" width="200" alt="Point Sprites"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.87.point-sprites">Point Sprites</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#generator.86.silky-carpet"><img src="https://live-bg-animations.pages.dev/gallery/metadata/generator.86.silky-carpet/preview.gif" width="200" alt="Silky Carpet"></a><br><sub><a href="https://live-bg-animations.pages.dev/#generator.86.silky-carpet">Silky Carpet</a></sub></td>
 </tr>
 <tr>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#generator.86.silky-carpet"><img src="https://live-bg-animations.pages.dev/gallery/metadata/generator.86.silky-carpet/preview.gif" width="200" alt="Silky Carpet"></a><br><sub><a href="https://live-bg-animations.pages.dev/#generator.86.silky-carpet">Silky Carpet</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.85.truchet-10-print-imitation"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.85.truchet-10-print-imitation/preview.gif" width="200" alt="Truchet 10 Print (imitation)"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.85.truchet-10-print-imitation">Truchet 10 Print (imitation)</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.84.troisjs-starfield"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.84.troisjs-starfield/preview.gif" width="200" alt="Color Starfield"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.84.troisjs-starfield">Color Starfield</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.83.strange-tubes"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.83.strange-tubes/preview.gif" width="200" alt="Strange Tubes #2"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.83.strange-tubes">Strange Tubes #2</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.82.storm"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.82.storm/preview.gif" width="200" alt="Storm"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.82.storm">Storm</a></sub></td>
 </tr>
 <tr>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.82.storm"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.82.storm/preview.gif" width="200" alt="Storm"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.82.storm">Storm</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.81.remember-windows"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.81.remember-windows/preview.gif" width="200" alt="Remember Windows?"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.81.remember-windows">Remember Windows?</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.80.particle-waves"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.80.particle-waves/preview.gif" width="200" alt="Particle Waves WebGL Shader"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.80.particle-waves">Particle Waves WebGL Shader</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.79.canvas-ribbons"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.79.canvas-ribbons/preview.gif" width="200" alt="Canvas Ribbons"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.79.canvas-ribbons">Canvas Ribbons</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#generator.79.more-columns"><img src="https://live-bg-animations.pages.dev/gallery/metadata/generator.79.more-columns/preview.gif" width="200" alt="More columns"></a><br><sub><a href="https://live-bg-animations.pages.dev/#generator.79.more-columns">More columns</a></sub></td>
 </tr>
 </table>
 
-[See all 88 backgrounds with previews](docs/EXTENDED.md)
+[See all 89 backgrounds with previews](docs/EXTENDED.md)
 <!-- latest-backgrounds:end -->
 
  
@@ -59,6 +59,7 @@ Replace Home Assistant's background with an animation! Preview all: [here](https
  - Scott Weaver (2)
  - Kevin Levron (2)
  - Akimitsu Hamamuro (2)
+ - DJSubterrain (1)
  - DNA Capital (1)
  - AzazelN28 (1)
  - Liam Egan (1)

@@ -4,9 +4,43 @@
 
 This file is generated through an Github Action, if any of the image previews do not load. There is an issue with the action.  
 
-## All backgrounds (88 total) - Newest first
+## All backgrounds (89 total) - Newest first
 
 
+
+###  > animation.100.colour-flow (Colour Flow - Two to six colours that bleed into each other and slowly flow: across, diagonally, round or in rings. Optional smoke overlay that can fill the screen or fade in from a side, a corner or a drawn line.)
+
+`- id: animation.100.colour-flow`
+
+
+Supported params:
+- `colours` - 2 to 6 colours (#RRGGBB): the corners first (top left, top right, bottom right, bottom left), then the top and bottom middles. Default: yellow, magenta, blue and pale green. (defaults: `null`)
+- `direction` - 0 left to right, 1 right to left, 2 bottom to top, 3 top to bottom, 4 towards top right, 5 towards bottom left, 6 towards bottom right, 7 towards top left, 8 circular clockwise, 9 circular counter-clockwise, 10 radial inside out, 11 radial outside in. Default 0. (defaults: `null`)
+- `speed` - 0 (still) to 100. Default 20. (defaults: `null`)
+- `detail` - 0 to 100: how many repeats of the blend fit on screen (20 = exactly once). Default 20. (defaults: `null`)
+- `waviness` - 0 to 100: how much the blend bends and swirls. Default 40. (defaults: `null`)
+- `frameRate` - 5 to 60 frames a second. Default 30. (defaults: `null`)
+- `overlay` - 0 none, 12 smoke. Default 0. (defaults: `null`)
+- `overlayOpacity` - 0 to 100. Default 45. (defaults: `null`)
+- `overlayZoom` - 0 (36 pieces down the screen) to 100 (about 3). Default 40. (defaults: `null`)
+- `overlayRotation` - 0 to 360 degrees. Default 0. (defaults: `null`)
+- `overlayBlur` - 0 to 100. Default 0. (defaults: `null`)
+- `overlayAmount` - Smoke thickness, 0 to 100. Default 50. (defaults: `null`)
+- `waterLight` - Water light (caustics) over the overlay, 0 to 100. Default 0. (defaults: `null`)
+- `ripple` - How much the pattern ripples as if seen through water, 0 to 100. Default 0. (defaults: `null`)
+- `blendCentreX` - Where the middle of the blend sits across the screen, 0.1 to 0.9. Default 0.5. (defaults: `null`)
+- `blendCentreY` - Where the middle of the blend sits down the screen, 0.1 to 0.9. Default 0.5. (defaults: `null`)
+- `vignetteColour` - Colour the edges fade to. Default #000000. (defaults: `null`)
+- `vignetteOpacity` - 0 (off) to 100. Default 0. (defaults: `null`)
+- `vignetteSize` - How far in the edge fade reaches, 0 to 100. Default 50. (defaults: `null`)
+- `smokeFade` - Where the smoke shows: Everywhere, Along the bottom, Along the top, Down the left, Down the right, Bottom left corner, Bottom right corner, Top left corner, Top right corner, or Drawn line (uses smokeLine). (defaults: `null`)
+- `smokeReach` - How far in from that side the smoke comes, 0 to 100. Default 50. (defaults: `null`)
+- `smokeSoftness` - How gently the smoke fades out, 0 to 100. Default 60. (defaults: `null`)
+- `smokeLine` - A drawn line: ax,ay,bx,by,px,py,bend,swap (screen positions 0 to 1 with y down, the pull point that bends it, bend 0 to 100, swap 0 or 1). (defaults: `null`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.100.colour-flow/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.100.colour-flow) - *Author: DJSubterrain* - Offline support? **Yes**
 
 ###  > animation.99.digital-earth-dna (Earth. Digital DNA - Glowing particle DNA helix with bloom, from the DNA Capital website home scene.)
 
