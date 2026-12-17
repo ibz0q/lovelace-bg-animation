@@ -35,7 +35,7 @@ jobs:
       run: npm ci
 
     - name: Clear Dist Folder
-      run: rm -rf ./dist/gallery/packages/
+      run: rm -rf ./dist/gallery/packages/ ./dist/gallery/common/
 
     - name: Build
       run: npm run build
