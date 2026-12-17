@@ -1,0 +1,309 @@
+version: v1
+metadata:
+  name: Mesh Gradient
+  description: Soft, glowing colour fields that slowly drift, fold and blend into each other, like a modern desktop wallpaper. Pick a preset or your own colours.
+  author: ibz0q
+  source: https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.101.mesh-gradient
+  tags:
+    - gradient
+    - webgl
+    - ambient
+    - slow
+    - offline
+parameters:
+  - name: preset
+    default: Dusk
+    description: Colour preset. Ignored when colours is set.
+    type: string
+    enum:
+      - Dusk
+      - Peach
+      - Ocean
+      - Aurora
+      - Lagoon
+      - Bloom
+      - Ember
+      - Graphite
+    behavior: environment
+  - name: colours
+    default: null
+    description: 2 to 6 colours (#RRGGBB) to use instead of a preset.
+    type: array
+    behavior: environment
+  - name: speed
+    default: 25
+    description: How fast the colours drift, 0 (still) to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: softness
+    default: 55
+    description: How wide and soft each colour field is, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: warp
+    default: 45
+    description: How much the fields bend and swirl, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: folds
+    default: 35
+    description: Strength of the soft, silk-like light folds, 0 (off) to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: grain
+    default: 30
+    description: Fine film grain that hides colour banding, 0 (off) to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: seed
+    default: 0
+    description: Any number; changes where the colours start.
+    type: number
+    behavior: environment
+  - name: frameRate
+    default: 30
+    description: Frames per second, 5 to 60.
+    type: number
+    helper: number(5-60)
+    behavior: environment
+  - name: resolution
+    default: 50
+    description: Render resolution in percent, 25 to 100. A soft gradient looks the same at 50 and costs a quarter of the work.
+    type: number
+    helper: number(25-100)
+    behavior: environment
+template: |
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <meta charset="UTF-8" />
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+  </head>
+  <body>
+  <canvas id="c"></canvas>
+  <script id="frag" type="x-shader/x-fragment">
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+
+  uniform vec2 u_res;
+  uniform float u_time;
+  uniform vec3 u_lab[6];     // colours in OKLab, so blends stay vivid instead of turning muddy
+  uniform float u_count;
+  uniform float u_soft;
+  uniform float u_warp;
+  uniform float u_folds;
+  uniform float u_grain;
+  uniform float u_seed;
+
+  float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p = p * 2.03 + vec2(1.7, 9.2);
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  vec3 oklabToLinear(vec3 c) {
+    float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+    float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+    float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+    l = l * l * l;
+    m = m * m * m;
+    s = s * s * s;
+    return vec3( 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
+  }
+
+  vec3 linearToSrgb(vec3 c) {
+    c = clamp(c, 0.0, 1.0);
+    return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+  }
+
+  void main() {
+    vec2 uv = gl_FragCoord.xy / u_res;
+    float aspect = u_res.x / u_res.y;
+    vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+    float t = u_time;
+
+    // bend the space the colours live in, so the fields swirl rather than sit as round blobs
+    vec2 q = vec2(fbm(p * 1.1 + vec2(0.0, t * 0.07) + u_seed),
+                  fbm(p * 1.1 + vec2(5.2, -t * 0.06) + u_seed));
+    vec2 w = p + u_warp * (q - 0.5) * 1.2;
+
+    // each colour drifts on its own slow path around a home position spread by the golden angle
+    vec2 centres[6];
+    float dmin = 1e9;
+    for (int i = 0; i < 6; i++) {
+      float fi = float(i);
+      float a = fi * 2.39996 + u_seed;
+      vec2 home = vec2(cos(a) * 0.42 * aspect, sin(a) * 0.38) * (0.55 + 0.45 * fract(fi * 0.618 + 0.3));
+      centres[i] = home + vec2(sin(t * (0.13 + 0.03 * fi) + fi * 1.7) * 0.25 * aspect,
+                               cos(t * (0.11 + 0.025 * fi) + fi * 2.3) * 0.22);
+      vec2 d = w - centres[i];
+      if (fi < u_count) dmin = min(dmin, dot(d, d));
+    }
+
+    // Gaussian weights, measured from the nearest colour so they never underflow to black
+    vec3 acc = vec3(0.0);
+    float wsum = 0.0;
+    float chroma = 0.0;
+    float s2 = u_soft * u_soft;
+    for (int i = 0; i < 6; i++) {
+      if (float(i) >= u_count) break;
+      vec2 d = w - centres[i];
+      float wt = exp(-(dot(d, d) - dmin) / s2);
+      acc += u_lab[i] * wt;
+      chroma += length(u_lab[i].yz) * wt;
+      wsum += wt;
+    }
+    vec3 lab = acc / wsum;
+    // mixing opposite hues shrinks saturation; restore the blended colours' own saturation so the middle stays vivid
+    float c = length(lab.yz);
+    if (c > 1e-4) lab.yz *= (chroma / wsum) / c;
+
+    // soft light folds, like layered silk catching the light
+    float f = sin((w.x * 1.3 + w.y * 2.1) * 3.0 + fbm(w * 1.6 + t * 0.05) * 6.0 - t * 0.25);
+    float hi = smoothstep(0.35, 1.0, f);
+    float lo = smoothstep(-0.1, -1.0, f);
+    lab.x += u_folds * (0.16 * hi - 0.10 * lo);
+    lab.yz *= 1.0 - 0.3 * u_folds * hi;            // highlights lean towards white, like a sheen
+    lab.x -= 0.10 * dot(p, p);                      // gentle vignette for depth
+
+    vec3 rgb = linearToSrgb(oklabToLinear(lab));
+    rgb += (hash(gl_FragCoord.xy + fract(t * 7.0) * 100.0) - 0.5) * u_grain * (6.0 / 255.0);
+    gl_FragColor = vec4(rgb, 1.0);
+  }
+  </script>
+  <script>
+  (function () {
+    // Mesh Gradient: soft colour fields that drift and blend. Every setting comes from the package parameters.
+    const env = window.env || {};
+    const PRESETS = {
+      Dusk:     ["#1B1464", "#6A3093", "#E8508A", "#FF9A62", "#3A86FF"],
+      Peach:    ["#FFB199", "#FF6F91", "#FFC75F", "#F9F871", "#C34A8A"],
+      Ocean:    ["#03045E", "#0077B6", "#00B4D8", "#90E0EF", "#5E60CE"],
+      Aurora:   ["#0B132B", "#1C7C54", "#73E2A7", "#3A0CA3", "#4CC9F0"],
+      Lagoon:   ["#00A6A6", "#00E5C0", "#2E86DE", "#C2F970", "#065A82"],
+      Bloom:    ["#FF5DA2", "#B967FF", "#FFD1E8", "#7B2FF7", "#FF8FB1"],
+      Ember:    ["#2B0A0A", "#9D0208", "#E85D04", "#FFBA08", "#6A040F"],
+      Graphite: ["#0F1115", "#2A2F3A", "#4B5563", "#9CA3AF", "#1F2937"],
+    };
+    const num = (v, def, lo, hi) => { const n = Number(v); return Math.min(hi, Math.max(lo, v === null || v === undefined || v === "" || !isFinite(n) ? def : n)); };
+    const hexOk = h => /^#?[0-9a-f]{6}$/i.test(String(h).trim());
+    let list = Array.isArray(env.colours) ? env.colours.filter(hexOk).slice(0, 6) : [];
+    if (list.length < 2) list = PRESETS[env.preset] || PRESETS.Dusk;
+
+    // sRGB hex -> OKLab (https://bottosson.github.io/posts/oklab/)
+    function toLab(hex) {
+      const n = parseInt(String(hex).trim().replace("#", ""), 16);
+      const lin = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      const [r, g, b] = lin;
+      const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+      const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+      const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+      return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+              1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+              0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+    }
+
+    const S = {
+      speed: num(env.speed, 25, 0, 100) / 100 * 1.6,
+      soft: 0.08 + num(env.softness, 55, 0, 100) / 100 * 0.5,
+      warp: num(env.warp, 45, 0, 100) / 100,
+      folds: num(env.folds, 35, 0, 100) / 100,
+      grain: num(env.grain, 30, 0, 100) / 100,
+      seed: num(env.seed, 0, -1e6, 1e6) % 1000,
+      fps: num(env.frameRate, 30, 5, 60),
+      scale: num(env.resolution, 50, 25, 100) / 100,
+    };
+
+    const canvas = document.getElementById("c");
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: false });
+    if (!gl) {   // no WebGL: fall back to a still CSS gradient of the same colours
+      document.body.style.background = "linear-gradient(135deg, " + list.join(", ") + ")";
+      canvas.style.display = "none";
+      return;
+    }
+    function shader(type, src) {
+      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error("Mesh Gradient:", gl.getShaderInfoLog(sh));
+      return sh;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, document.getElementById("frag").textContent));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(prog, n);
+
+    const lab = new Float32Array(18);
+    list.forEach((c, i) => lab.set(toLab(c), i * 3));
+    gl.uniform3fv(U("u_lab"), lab);
+    gl.uniform1f(U("u_count"), list.length);
+    gl.uniform1f(U("u_soft"), S.soft);
+    gl.uniform1f(U("u_warp"), S.warp);
+    gl.uniform1f(U("u_folds"), S.folds);
+    gl.uniform1f(U("u_grain"), S.grain);
+    gl.uniform1f(U("u_seed"), S.seed);
+    const uRes = U("u_res"), uTime = U("u_time");
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * S.scale));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * S.scale));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // the clock loops after ~2.8 hours of animation time, well before float precision suffers
+    let t = 0, last = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (last && now - last < 1000 / S.fps - 1) return;
+      const dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
+      last = now;
+      t = (t + dt * S.speed) % 10000;
+      gl.uniform1f(uTime, t);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
+  </body>
+  </html>
