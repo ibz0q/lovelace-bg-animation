@@ -1,52 +1,128 @@
 $schema: "http://json-schema.org/draft-07/schema#"
+$id: "https://github.com/ibz0q/lovelace-bg-animation/schema/v1_package.yaml"
 title: "Package"
-description: "Schema for a package.yaml file"
+description: "Schema for a gallery/packages/<id>/package.yaml file (see docs/DEVELOPMENT.md). Checked by helpers/validate-packages.js."
 type: "object"
+additionalProperties: false
+required: ["version", "metadata", "template"]
 properties:
+  version:
+    description: "Manifest format version."
+    const: "v1"
+
   metadata:
     type: "object"
+    additionalProperties: false
+    required: ["name", "description", "author"]
     properties:
       name:
         type: "string"
+        minLength: 1
       description:
         type: "string"
+        minLength: 1
       author:
         type: "string"
+        minLength: 1
       source:
+        description: "Where the original work comes from."
         type: "string"
+        pattern: "^https?://"
       tags:
         type: "array"
+        items:
+          type: "string"
+          minLength: 1
+        uniqueItems: true
+      contributors:
+        type: "array"
+        items:
+          type: "object"
+          additionalProperties: false
+          required: ["name"]
+          properties:
+            name:
+              type: "string"
+            profile:
+              type: "string"
+              pattern: "^https?://"
       added:
         type: "string"
       format:
+        description: "Set to false to stop helpers/format-packages.js reformatting this package."
         type: "boolean"
+
   parameters:
     type: "array"
     items:
-      type: "object"
-      properties:
-        id:
-          type: "string"
-        default:
-          type: "string"
-        description:
-          type: "string"
-        type:
-          type: "string"
+      $ref: "#/definitions/parameter"
+
   helpers:
     type: "object"
+    additionalProperties: false
     properties:
       insert_baseurl:
+        description: "Insert <base href> pointing at the package folder so relative asset paths work."
         type: "boolean"
+
   compile:
     type: "array"
     items:
       type: "object"
+      additionalProperties: false
+      required: ["id", "scss"]
       properties:
         id:
+          description: "Referenced from the template as {{compile: id}}."
           type: "string"
+          minLength: 1
         scss:
           type: "string"
+
   template:
+    description: "The HTML document rendered in the background iframe."
     type: "string"
-required: ["metadata", "template"]
+    minLength: 1
+
+definitions:
+  parameter:
+    type: "object"
+    additionalProperties: false
+    required: ["name", "default", "description", "type"]
+    properties:
+      name:
+        description: "Referenced as {{parameter: name}} or window.env[name]."
+        type: "string"
+        pattern: "^[A-Za-z_][A-Za-z0-9_]*$"
+      default:
+        description: "Any value matching type, or null to let the template choose."
+      description:
+        type: "string"
+        minLength: 1
+      type:
+        enum: ["string", "number", "boolean", "array", "object"]
+      behavior:
+        description: "environment exposes the value to the template as window.env[name]."
+        enum: ["environment"]
+      enum:
+        description: "Allowed values."
+        type: "array"
+        minItems: 1
+      helper:
+        description: "Editor hint: a colour picker, or a number slider with a range."
+        type: "string"
+        pattern: "^(color|number\\(-?[0-9.]+--?[0-9.]+\\))$"
+      schema:
+        description: "JSON Schema for array/object values, used by the docs generator."
+        type: "object"
+    allOf:
+      - if: { properties: { type: { const: "string" } }, required: ["type"] }
+        then: { properties: { default: { type: ["string", "null"] } } }
+      - if: { properties: { type: { const: "number" } }, required: ["type"] }
+        then: { properties: { default: { type: ["number", "null"] } } }
+      - if: { properties: { type: { const: "boolean" } }, required: ["type"] }
+        then: { properties: { default: { type: ["boolean", "null"] } } }
+      - if: { properties: { type: { const: "array" } }, required: ["type"] }
+        then: { properties: { default: { type: ["array", "null"] } } }
+      - if: { properties: { type: { const: "object" } }, required: ["type"] }
+        then: { properties: { default: { type: ["object", "null"] } } }
