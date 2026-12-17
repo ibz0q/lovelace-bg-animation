@@ -1,0 +1,875 @@
+version: v1
+metadata:
+  name: Colour Flow
+  description: 'Two to six colours that bleed into each other and slowly flow: across, diagonally, round or in rings. Optional smoke overlay that can fill the screen or fade in from a side, a corner or a drawn line.'
+  author: DJSubterrain
+  source: https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.100.colour-flow
+  tags:
+  - gradient
+  - webgl
+  - ambient
+  - slow
+  - offline
+parameters:
+- name: colours
+  default: null
+  description: '2 to 6 colours (#RRGGBB): the corners first (top left, top right, bottom right, bottom left), then the top and bottom middles. Default: yellow, magenta, blue and pale green.'
+  type: array
+  behavior: environment
+- name: direction
+  default: null
+  description: 0 left to right, 1 right to left, 2 bottom to top, 3 top to bottom, 4 towards top right, 5 towards bottom left, 6 towards bottom right, 7 towards top left, 8 circular clockwise, 9 circular counter-clockwise, 10 radial inside out, 11 radial outside in. Default 0.
+  type: number
+  behavior: environment
+- name: speed
+  default: null
+  description: 0 (still) to 100. Default 20.
+  type: number
+  behavior: environment
+- name: detail
+  default: null
+  description: '0 to 100: how many repeats of the blend fit on screen (20 = exactly once). Default 20.'
+  type: number
+  behavior: environment
+- name: waviness
+  default: null
+  description: '0 to 100: how much the blend bends and swirls. Default 40.'
+  type: number
+  behavior: environment
+- name: frameRate
+  default: null
+  description: 5 to 60 frames a second. Default 30.
+  type: number
+  behavior: environment
+- name: overlay
+  default: null
+  description: 0 none, 12 smoke. Default 0.
+  type: number
+  behavior: environment
+- name: overlayOpacity
+  default: null
+  description: 0 to 100. Default 45.
+  type: number
+  behavior: environment
+- name: overlayZoom
+  default: null
+  description: 0 (36 pieces down the screen) to 100 (about 3). Default 40.
+  type: number
+  behavior: environment
+- name: overlayRotation
+  default: null
+  description: 0 to 360 degrees. Default 0.
+  type: number
+  behavior: environment
+- name: overlayBlur
+  default: null
+  description: 0 to 100. Default 0.
+  type: number
+  behavior: environment
+- name: overlayAmount
+  default: null
+  description: Smoke thickness, 0 to 100. Default 50.
+  type: number
+  behavior: environment
+- name: waterLight
+  default: null
+  description: Water light (caustics) over the overlay, 0 to 100. Default 0.
+  type: number
+  behavior: environment
+- name: ripple
+  default: null
+  description: How much the pattern ripples as if seen through water, 0 to 100. Default 0.
+  type: number
+  behavior: environment
+- name: blendCentreX
+  default: null
+  description: Where the middle of the blend sits across the screen, 0.1 to 0.9. Default 0.5.
+  type: number
+  behavior: environment
+- name: blendCentreY
+  default: null
+  description: Where the middle of the blend sits down the screen, 0.1 to 0.9. Default 0.5.
+  type: number
+  behavior: environment
+- name: vignetteColour
+  default: null
+  description: 'Colour the edges fade to. Default #000000.'
+  type: string
+  behavior: environment
+- name: vignetteOpacity
+  default: null
+  description: 0 (off) to 100. Default 0.
+  type: number
+  behavior: environment
+- name: vignetteSize
+  default: null
+  description: How far in the edge fade reaches, 0 to 100. Default 50.
+  type: number
+  behavior: environment
+- name: smokeFade
+  default: null
+  description: 'Where the smoke shows: Everywhere, Along the bottom, Along the top, Down the left, Down the right, Bottom left corner, Bottom right corner, Top left corner, Top right corner, or Drawn line (uses smokeLine).'
+  type: string
+  behavior: environment
+- name: smokeReach
+  default: null
+  description: How far in from that side the smoke comes, 0 to 100. Default 50.
+  type: number
+  behavior: environment
+- name: smokeSoftness
+  default: null
+  description: How gently the smoke fades out, 0 to 100. Default 60.
+  type: number
+  behavior: environment
+- name: smokeLine
+  default: null
+  description: 'A drawn line: ax,ay,bx,by,px,py,bend,swap (screen positions 0 to 1 with y down, the pull point that bends it, bend 0 to 100, swap 0 or 1).'
+  type: string
+  behavior: environment
+template: |
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <meta charset="UTF-8" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+  </head>
+  <body>
+  <canvas id="c"></canvas>
+  <script id="frag" type="x-shader/x-fragment">
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+
+
+  uniform vec2 u_res;
+  uniform vec3 u_c0;
+  uniform vec3 u_c1;
+  uniform vec3 u_c2;
+  uniform vec3 u_c3;
+  uniform vec3 u_c4;
+  uniform vec3 u_c5;
+  uniform float u_kind;
+  uniform vec2 u_dir;
+  uniform float u_sign;
+  uniform float u_scale;
+  uniform float u_phase;
+  uniform float u_warp;
+  uniform float u_wtime;
+  uniform float u_overlay;
+  uniform float u_oalpha;
+  uniform float u_odens;
+  uniform float u_otime;
+  uniform float u_orot;
+  uniform float u_oblur;
+  uniform float u_ripple;
+  uniform float u_amt;
+  uniform vec2 u_tilt;
+  uniform float u_caus;
+  uniform sampler2D u_tex;
+  uniform float u_cinvert;
+  uniform float u_cwhite;
+
+  uniform vec2 u_cross;
+
+  uniform vec3 u_vigC;
+  uniform float u_vigA;
+  uniform float u_vigS;
+
+  uniform float u_fadeOn;
+  uniform vec2 u_fA;
+  uniform vec2 u_fT;
+  uniform vec2 u_fN;
+  uniform float u_fW;
+  uniform float u_fShift;
+  uniform float u_fTP;
+  uniform float u_fSig;
+
+  const float PI = 3.14159265;
+  const float TAU = 6.28318530718;
+
+
+  float pingpong(float a) {
+    return 0.5 + 0.5 * asin(0.95 * sin(PI * (a - 0.5))) / 1.25324;
+  }
+
+  vec3 row3(vec3 a, vec3 b, vec3 c, float fx) {
+    vec3 l = mix(a, b, smoothstep(0.0, 0.5, fx));
+    vec3 r = mix(b, c, smoothstep(0.5, 1.0, fx));
+    return mix(l, r, step(0.5, fx));
+  }
+
+  float bias(float f, float c) {
+    float p = (2.0 * c - 1.0) / (1.0 - c);
+    return f / (p * (1.0 - f) + 1.0);
+  }
+
+  vec3 tile(vec2 a) {
+    float fx = bias(pingpong(a.x), u_cross.x);
+    float fy = bias(pingpong(a.y), u_cross.y);
+    vec3 top = row3(u_c0, u_c1, u_c2, fx);
+    vec3 bot = row3(u_c5, u_c4, u_c3, fx);
+    return mix(top, bot, fy);
+  }
+
+  float weight(float t, float k) {
+    float d = abs(fract(t - k / 6.0 + 0.5) - 0.5) * 6.0;
+    float w = clamp(1.0 - d, 0.0, 1.0);
+    return w * w * (3.0 - 2.0 * w);
+  }
+
+  vec3 ringColour(float t) {
+    return u_c0 * weight(t, 0.0) + u_c1 * weight(t, 1.0) + u_c2 * weight(t, 2.0)
+         + u_c3 * weight(t, 3.0) + u_c4 * weight(t, 4.0) + u_c5 * weight(t, 5.0);
+  }
+
+  vec3 washColour(vec2 uv, float aspect) {
+    vec2 bend = vec2(sin(uv.y * 5.0 + u_wtime) + 0.5 * sin(uv.y * 11.0 - 2.0 * u_wtime),
+                     cos(uv.x * 4.0 - u_wtime) + 0.5 * cos(uv.x * 9.0 + 2.0 * u_wtime));
+    uv += u_warp * 0.07 * bend;
+    vec2 q = uv - 0.5;
+    vec3 col;
+    if (u_kind < 0.5) {
+      float shift = 2.0 * u_phase;
+      vec2 a = vec2(0.5 + q.x * u_scale - u_dir.x * shift,
+                    0.5 - q.y * u_scale + u_dir.y * shift);
+      col = tile(a);
+    } else if (u_kind < 1.5) {
+      float ang = u_sign * TAU * u_phase;
+      float cs = cos(ang);
+      float sn = sin(ang);
+      vec2 r = vec2(cs * q.x + sn * q.y, -sn * q.x + cs * q.y);
+      col = tile(vec2(0.5 + r.x * u_scale, 0.5 - r.y * u_scale));
+    } else {
+      vec2 p = vec2(q.x * aspect, q.y);
+      float r = length(p) / length(vec2(0.5 * aspect, 0.5));
+      float t = r * u_scale - u_sign * u_phase;
+      vec3 base = tile(vec2(0.5 + q.x, 0.5 - q.y));
+      col = mix(base, ringColour(t), 0.6);
+    }
+    return col;
+  }
+
+
+  float hash21(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+
+  float vnoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  vec4 layer(vec3 c, float a) {
+    return vec4(c * a, a);
+  }
+
+  vec4 over(vec4 below, vec4 above) {
+    return above + below * (1.0 - above.a);
+  }
+
+  float cov(float d, float aa) {
+    return 1.0 - smoothstep(-aa, aa, d);
+  }
+
+  float dot2(vec2 v) {
+    return dot(v, v);
+  }
+
+  float sdBox(vec2 p, vec2 b) {
+    vec2 d = abs(p) - b;
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+  }
+
+  float sdSeg(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  float sdEllipse(vec2 p, vec2 r) {
+    return (length(p / r) - 1.0) * min(r.x, r.y);
+  }
+
+  float sdTri(vec2 p, float apex, float base, float w) {
+    vec2 q = vec2(abs(p.x), p.y);
+    float h = apex - base;
+    float dSlope = (q.x * h - w * (apex - q.y)) / sqrt(h * h + w * w);
+    float dBase = base - q.y;
+    return max(dSlope, dBase);
+  }
+
+  float sdHeart(vec2 p) {
+    p.x = abs(p.x);
+    if (p.y + p.x > 1.0) {
+      return sqrt(dot2(p - vec2(0.25, 0.75))) - 0.35355339;
+    }
+    return sqrt(min(dot2(p - vec2(0.0, 1.0)), dot2(p - 0.5 * max(p.x + p.y, 0.0))))
+           * sign(p.x - p.y);
+  }
+
+  vec2 rot(vec2 p, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return vec2(c * p.x + s * p.y, -s * p.x + c * p.y);
+  }
+
+
+  vec4 shapeTree(vec2 p, float aa) {
+    float dT = min(min(sdTri(p, 0.44, 0.12, 0.27), sdTri(p, 0.27, -0.09, 0.35)),
+                   sdTri(p, 0.07, -0.30, 0.43));
+    float dK = sdBox(p - vec2(0.0, -0.37), vec2(0.07, 0.07));
+    float dS = length(p - vec2(0.0, 0.44)) - 0.05;
+    vec3 green = vec3(0.05, 0.42, 0.16) + vec3(0.04, 0.22, 0.06) * (p.y + 0.3);
+    vec4 res = layer(vec3(0.42, 0.26, 0.10), cov(dK, aa));
+    res = over(res, layer(green, cov(dT, aa)));
+    res = over(res, layer(vec3(1.0, 0.85, 0.25), cov(dS, aa)));
+    return res;
+  }
+
+  vec4 shapePumpkin(vec2 p, float aa) {
+    vec2 q = p - vec2(0.0, -0.06);
+    float dB = min(min(sdEllipse(q - vec2(-0.16, 0.0), vec2(0.21, 0.29)),
+                       sdEllipse(q - vec2(0.16, 0.0), vec2(0.21, 0.29))),
+                   sdEllipse(q, vec2(0.18, 0.32)));
+    float dSt = sdBox(p - vec2(0.02, 0.29), vec2(0.035, 0.075));
+    float dEyeL = sdTri(p - vec2(-0.12, 0.0), 0.07, -0.04, 0.06);
+    float dEyeR = sdTri(p - vec2(0.12, 0.0), 0.07, -0.04, 0.06);
+    float dMouth = sdBox(p - vec2(0.0, -0.15), vec2(0.17, 0.035));
+    float dFace = min(min(dEyeL, dEyeR), dMouth);
+    vec3 orange = vec3(0.98, 0.48, 0.04) * (0.82 + 0.18 * cos(q.x * 22.0));
+    vec4 res = layer(orange, cov(dB, aa));
+    res = over(res, layer(vec3(0.20, 0.45, 0.10), cov(dSt, aa)));
+    res = over(res, layer(vec3(1.0, 0.88, 0.25), cov(dFace, aa)));
+    return res;
+  }
+
+  vec4 shapeSnow(vec2 p, float aa) {
+    float r = length(p);
+    float a = atan(p.y, p.x + 0.00001);
+    a = abs(mod(a + PI / 6.0, PI / 3.0) - PI / 6.0);
+    vec2 q = r * vec2(cos(a), sin(a));
+    float d = sdSeg(q, vec2(0.0), vec2(0.42, 0.0)) - 0.028;
+    d = min(d, sdSeg(q, vec2(0.17, 0.0), vec2(0.30, 0.12)) - 0.022);
+    d = min(d, sdSeg(q, vec2(0.28, 0.0), vec2(0.38, 0.085)) - 0.018);
+    return layer(vec3(0.93, 0.97, 1.0), cov(d, aa));
+  }
+
+  vec4 shapeHeart(vec2 p, float aa) {
+    vec2 hp = p * 1.45 + vec2(0.0, 0.55);
+    float d = sdHeart(hp) / 1.45;
+    vec3 c = vec3(0.92, 0.10, 0.25) + vec3(0.06, 0.2, 0.2) * clamp(p.y * 1.5, 0.0, 1.0);
+    vec4 res = layer(c, cov(d, aa));
+    float dH = length(p - vec2(-0.17, 0.17)) - 0.05;
+    res = over(res, layer(vec3(1.0, 0.8, 0.85), 0.8 * cov(dH, aa)));
+    return res;
+  }
+
+  vec4 shapeStar(vec2 p, float aa) {
+    float R = 0.46;
+    float ri = 0.19;
+    float a = atan(p.x, p.y + 0.00001);
+    a = abs(mod(a, TAU / 5.0) - PI / 5.0);
+    a = PI / 5.0 - a;
+    vec2 q = length(p) * vec2(sin(a), cos(a));
+    vec2 A = vec2(0.0, R);
+    vec2 B = ri * vec2(sin(PI / 5.0), cos(PI / 5.0));
+    vec2 dir = B - A;
+    vec2 n = normalize(vec2(-dir.y, dir.x));
+    float d = dot(q - A, n);
+    return layer(vec3(1.0, 0.82, 0.15), cov(d, aa));
+  }
+
+  vec4 shapeBubble(vec2 p, float aa) {
+    float r = length(p);
+    float ring = abs(r - 0.37) - 0.022;
+    float fill = r - 0.37;
+    float dH = length(p - vec2(-0.14, 0.14)) - 0.06;
+    vec4 res = layer(vec3(0.75, 0.92, 1.0), 0.22 * cov(fill, aa));
+    res = over(res, layer(vec3(0.9, 0.97, 1.0), cov(ring, aa)));
+    res = over(res, layer(vec3(1.0), 0.85 * cov(dH, aa)));
+    return res;
+  }
+
+  vec4 mosaic(vec2 uv, float aspect, float kind) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens;
+    float row = floor(g.y);
+    g.x += 0.5 * mod(row, 2.0);
+    vec2 cell = floor(g);
+    vec2 p = fract(g) - 0.5;
+    float h1 = hash21(cell + 1.7);
+    float h2 = hash21(cell + 9.1);
+    float h3 = hash21(cell + 23.3);
+    float s = 0.84 + 0.16 * h1;
+    float aa = 1.5 / (u_res.y / u_odens) + 0.35 * u_oblur;
+    p /= s;
+    aa /= s;
+    vec4 res;
+    if (kind < 3.5) {
+      res = shapeTree(p, aa);
+    } else if (kind < 4.5) {
+      res = shapePumpkin(p, aa);
+    } else if (kind < 5.5) {
+      res = shapeSnow(rot(p, h2 * TAU), aa);
+    } else if (kind < 6.5) {
+      res = shapeHeart(rot(p, (h2 - 0.5) * 0.5), aa);
+    } else if (kind < 7.5) {
+      res = shapeStar(rot(p, (h2 - 0.5) * 0.6), aa);
+    } else {
+      res = shapeBubble(p, aa);
+    }
+    return res * (0.75 + 0.25 * h3);
+  }
+
+  vec4 honeycomb(vec2 uv, float aspect) {
+    float dens = u_odens * 0.9;
+    vec2 g = vec2(uv.x * aspect, uv.y) * dens;
+    vec2 r = vec2(1.0, 1.7320508);
+    vec2 h = r * 0.5;
+    vec2 a = mod(g, r) - h;
+    vec2 b = mod(g - h, r) - h;
+    vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+    vec2 id = g - gv;
+    float hd = max(dot(abs(gv), vec2(0.5, 0.8660254)), abs(gv.x));
+    float aa = 1.5 / (u_res.y / dens) + 0.35 * u_oblur;
+    float line = smoothstep(0.43 - aa, 0.43 + aa, hd);
+    float fillA = 0.10 + 0.30 * hash21(id + 3.3);
+    float a2 = max(line * 0.95, fillA);
+    return layer(vec3(1.0), a2);
+  }
+
+  vec4 harlequin(vec2 uv, float aspect) {
+    float dens = u_odens * 0.7;
+    vec2 g = vec2(uv.x * aspect, uv.y) * dens;
+    vec2 q = vec2(g.x + g.y, g.x - g.y) * 0.70710678;
+    vec2 c = floor(q);
+    vec2 f = fract(q);
+    float par = mod(c.x + c.y, 2.0);
+    vec2 e = min(f, 1.0 - f);
+    float aa = 1.5 / (u_res.y / dens) + 0.3 * u_oblur;
+    float edge = 1.0 - smoothstep(0.015, 0.015 + 2.0 * aa, min(e.x, e.y));
+    vec4 res = par < 0.5 ? layer(vec3(1.0), 0.70) : layer(vec3(0.0), 0.40);
+    res = over(res, layer(vec3(1.0, 0.9, 0.6), edge));
+    return res;
+  }
+
+
+  vec4 frostLayer(vec2 uv, float aspect) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens * 12.0;
+    float grain = vnoise(g) * 0.6 + vnoise(g * 2.3 + 11.0) * 0.4;
+    grain = mix(grain, 0.5, 0.85 * u_oblur);
+    float streak = vnoise(vec2(g.x * 0.08, g.y * 0.9));
+    vec2 q = (uv - 0.5) * vec2(aspect, 1.0);
+    float edge = smoothstep(0.15, 0.7, length(q));
+    float a = clamp((0.50 + 0.40 * edge) * (0.30 + 0.90 * grain) * (0.8 + 0.4 * streak), 0.0, 1.0);
+    return layer(vec3(0.95, 0.98, 1.0), a);
+  }
+
+  vec2 frostShift(vec2 uv, float aspect) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens * 12.0;
+    vec2 n = vec2(vnoise(g), vnoise(g + 31.7)) - 0.5;
+    return n * 0.03 * u_oalpha;
+  }
+
+  vec2 waterShift(vec2 uv, float aspect, float amount) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens * 0.9;
+    float t = u_otime;
+    vec2 off = vec2(sin(g.x * 1.3 + g.y * 2.1 + t) + 0.5 * sin(g.x * 3.1 - g.y * 1.7 - 2.0 * t),
+                    cos(g.x * 2.3 - g.y * 1.1 - t) + 0.5 * cos(g.y * 3.7 + g.x * 1.9 + 2.0 * t));
+    return off * 0.02 * u_oalpha * amount;
+  }
+
+  vec2 rippleOffset(vec2 uv, float aspect) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens * 0.45;
+    float t = u_otime;
+    vec2 off = vec2(sin(g.x * 1.3 + g.y * 2.1 + t) + 0.5 * sin(g.x * 3.1 - g.y * 1.7 - 2.0 * t),
+                    cos(g.x * 2.3 - g.y * 1.1 - t) + 0.5 * cos(g.y * 3.7 + g.x * 1.9 + 2.0 * t));
+    return off * 0.3 / u_odens;
+  }
+
+  float caustic(vec2 uv, float aspect, float scale) {
+    vec2 p = vec2(uv.x * aspect, uv.y) * u_odens * 1.4 * scale - 250.0;
+    vec2 i = p;
+    float c = 1.0;
+    float inten = 0.005;
+    for (int n = 0; n < 5; n++) {
+      float sgn = mod(float(n), 2.0) < 0.5 ? 1.0 : -1.0;
+      float t = u_otime * sgn * (1.0 + floor(float(n) * 0.5)) + 0.5 + 1.3 * float(n);
+      i = p + vec2(cos(t - i.x) + sin(t + i.y), sin(t - i.y) + cos(t + i.x));
+      c += 1.0 / length(vec2(p.x / (sin(i.x + t) / inten), p.y / (cos(i.y + t) / inten)));
+    }
+    c /= 5.0;
+    c = 1.17 - pow(c, 1.4);
+    return pow(abs(c), mix(8.0, 2.0, u_oblur));
+  }
+
+  vec4 waterLayer(vec2 uv, float aspect) {
+    float c = clamp(caustic(uv, aspect, 0.6 + 0.8 * u_amt), 0.0, 1.0);
+    vec4 res = layer(vec3(0.45, 0.78, 1.0), 0.55);
+    res = over(res, layer(vec3(0.9, 1.0, 1.0), c));
+    return res;
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+      v += a * vnoise(p);
+      p = mat2(0.8, -0.6, 0.6, 0.8) * p * 2.03 + vec2(7.0, 3.0);
+      a *= 0.5;
+    }
+    return v / 0.9375;
+  }
+
+  vec4 smokeLayer(vec2 uv, float aspect) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens * 0.2;
+    float t = u_otime;
+    vec2 q = vec2(fbm(g + 1.4 * vec2(cos(t), sin(t))),
+                  fbm(g + 5.2 + 1.4 * vec2(sin(t + 1.0), cos(t + 2.0))));
+    float r = fbm(g + 2.6 * q + 0.9 * vec2(cos(t + 3.0), sin(t + 3.0)));
+    float thick = (0.5 - u_amt) * 0.5;
+    float dens = smoothstep(0.18 + thick, 0.68 + thick + 0.3 * u_oblur, r + 0.25 * (q.x - 0.5));
+    vec3 shade = mix(vec3(0.30, 0.32, 0.37), vec3(0.97, 0.97, 1.0), smoothstep(0.2, 0.9, r));
+    return layer(shade, dens * 0.95);
+  }
+
+  vec4 customLayer(vec2 uv, float aspect) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens;
+    float ink = texture2D(u_tex, vec2(g.x, -g.y), u_oblur * 6.0).a;
+    ink = mix(ink, 1.0 - ink, u_cinvert);
+    return layer(vec3(u_cwhite), ink);
+  }
+
+  float electric(vec2 uv, float aspect) {
+    vec2 g = vec2(uv.x * aspect, uv.y) * u_odens * 0.8;
+    float t = u_otime;
+    float sharp = mix(26.0, 7.0, u_oblur);
+    float bolts = 0.0;
+    for (int n = 0; n < 3; n++) {
+      float fn = float(n);
+      vec2 path = vec2(cos(t * (1.0 + fn) + fn * 2.1), sin(t * (1.0 + fn) + fn * 2.1)) * (1.1 + 0.4 * fn);
+      vec2 q = g * (1.0 + 0.7 * fn) + path + fn * 17.3;
+      q += 0.9 * (vec2(vnoise(q * 2.1 + 5.0), vnoise(q * 2.1 - 9.0)) - 0.5);
+      float r = 1.0 - abs(2.0 * vnoise(q) - 1.0);
+      float flick = 0.55 + 0.45 * sin(t * (2.0 + 3.0 * fn) + fn * 1.7 + 6.0 * vnoise(q * 0.5));
+      bolts += (pow(r, sharp) + 0.18 * pow(r, sharp * 0.3)) * flick / (1.0 + 0.5 * fn);
+    }
+    vec2 cg = g * 2.2;
+    vec2 cell = floor(cg);
+    vec2 f = fract(cg) - 0.5;
+    float h = hash21(cell + 7.7);
+    vec2 offs = (vec2(hash21(cell + 1.3), hash21(cell + 4.9)) - 0.5) * 0.6;
+    float d = length(f - offs);
+    float tw = pow(max(0.0, sin(t * (1.0 + floor(h * 3.0)) + TAU * h)), 6.0);
+    float spark = step(1.0 - 0.9 * u_amt, h) * tw * (1.0 - smoothstep(0.0, 0.14 + 0.2 * u_oblur, d));
+    return clamp(bolts * mix(0.15, 1.85, u_amt) + spark, 0.0, 1.0);
+  }
+
+
+  float fadeMask(vec2 uv, float aspect) {
+    if (u_fadeOn < 0.5) {
+      return 1.0;
+    }
+    vec2 r = vec2(uv.x * aspect, uv.y) - u_fA;
+    float d = dot(r, u_fN);
+    float k = (dot(r, u_fT) - u_fTP) / u_fSig;
+    float shift = u_fShift * exp(-k * k);
+    return smoothstep(-u_fW, u_fW, d - shift);
+  }
+
+
+  void main() {
+    vec2 uv = gl_FragCoord.xy / u_res;
+    float aspect = u_res.x / u_res.y;
+    float o = u_overlay;
+    float fm = o > 0.5 ? fadeMask(uv, aspect) : 1.0;
+
+    vec2 duv = vec2(0.0);
+    float rippleK = o > 0.5 ? u_ripple * fm : 0.0;
+    if (o > 0.5 && o < 1.5) {
+      duv = frostShift(uv, aspect) * fm;
+    } else if (o > 1.5 && o < 2.5) {
+      duv = waterShift(uv, aspect, 0.15 + 1.7 * u_amt) * fm;
+    } else if (o > 11.5) {
+      duv = waterShift(uv, aspect, 1.0) * fm * 0.6;
+    }
+
+    vec3 col = washColour(uv + duv - 0.35 * u_tilt, aspect);
+
+    vec2 ouv = uv + u_tilt;
+    vec2 ruv = ouv;
+    if (abs(u_orot) > 0.0001) {
+      vec2 rp = rot((ouv - 0.5) * vec2(aspect, 1.0), u_orot);
+      ruv = rp / vec2(aspect, 1.0) + 0.5;
+    }
+    if (rippleK > 0.001) {
+      ruv += rippleOffset(ruv, aspect) * rippleK * 2.0;
+    }
+
+    if (o > 0.5) {
+      vec4 L;
+      if (o < 1.5) {
+        L = frostLayer(ruv, aspect);
+      } else if (o < 2.5) {
+        L = waterLayer(ruv, aspect);
+      } else if (o < 8.5) {
+        L = mosaic(ruv, aspect, o);
+      } else if (o < 9.5) {
+        L = honeycomb(ruv, aspect);
+      } else if (o < 10.5) {
+        L = harlequin(ruv, aspect);
+      } else if (o < 11.5) {
+        L = customLayer(ruv, aspect);
+      } else if (o < 12.5) {
+        L = smokeLayer(ruv, aspect);
+      } else {
+        L = vec4(0.0);
+      }
+      if (o > 12.5) {
+        float el = electric(ruv, aspect);
+        float k = clamp(u_oalpha * 2.0, 0.0, 1.0) * fm;
+        col += (vec3(0.62, 0.82, 1.0) * el + vec3(1.0) * pow(el, 3.0) * 0.5) * k;
+      } else {
+        float k = u_oalpha * fm;
+        col = col * (1.0 - L.a * k) + L.rgb * k;
+      }
+    }
+
+    if (u_caus > 0.001 && o < 1.5 || u_caus > 0.001 && o > 2.5) {
+      float cm = o > 0.5 ? fadeMask(uv, aspect) : 1.0;
+      float cl = clamp(caustic(ruv, aspect, 1.0), 0.0, 1.0);
+      col += vec3(0.85, 1.0, 1.0) * cl * u_caus * cm;
+    }
+
+    if (u_vigA > 0.001) {
+      vec2 q = abs(uv - 0.5) * 2.0;
+      float r = pow(q.x * q.x * q.x + q.y * q.y * q.y, 0.3333333);
+      float w = smoothstep(1.0 - u_vigS, 1.0, r);
+      col = mix(col, u_vigC, w * u_vigA);
+    }
+
+    float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    col += (n - 0.5) / 255.0;
+    gl_FragColor = vec4(col, 1.0);
+  }
+  </script>
+  <script>
+  (async function () {
+    // Colour Flow: a soft blend of two to six colours that flows across, round or in rings, with optional smoke.
+    // Every setting comes from the package parameters; anything left out uses the default.
+    const env = window.env || {};
+    const TAU = Math.PI * 2;
+    const DIRECTIONS = ["Horizontal – left to right", "Horizontal – right to left", "Vertical – bottom to top",
+      "Vertical – top to bottom", "Diagonal – towards top right", "Diagonal – towards bottom left",
+      "Diagonal – towards bottom right", "Diagonal – towards top left", "Circular – clockwise",
+      "Circular – counter-clockwise", "Radial – inside out", "Radial – outside in"];
+
+    const look = {};
+
+    const has = v => v !== undefined && v !== null && v !== "";
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v)));
+    const hex = h => { const n = parseInt(String(h).trim().replace("#", ""), 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    const mixc = (a, b) => [0, 1, 2].map(i => (a[i] + b[i] + 1) >> 1);
+    // the six slots: 0 top left, 1 top middle, 2 top right, 3 bottom right, 4 bottom middle, 5 bottom left.
+    // A list of colours is given corners first (top left, top right, bottom right, bottom left), then bottom middle, top middle.
+    const DEFAULTS = ["#E2F200", "#DE8D7D", "#D928F9", "#077CEA", "#6AB6DC", "#CDEFCE"];
+    const ORDER = { 2: [0, 3], 3: [0, 2, 3], 4: [0, 2, 3, 5], 5: [0, 2, 3, 5, 4], 6: [0, 2, 3, 5, 4, 1] };
+    function slotsFromList(list) {
+      const count = Math.max(2, Math.min(6, list.length));
+      const six = DEFAULTS.map(hex);
+      ORDER[count].forEach((slot, i) => { six[slot] = hex(list[i]); });
+      return fill(six, count);
+    }
+    function fill(six, count) {   // unused slots are blends of their neighbours
+      if (count === 2) { six[2] = mixc(six[0], six[3]); six[5] = six[2]; six[1] = mixc(six[0], six[2]); six[4] = mixc(six[5], six[3]); }
+      else if (count === 3) { six[5] = mixc(six[0], six[3]); six[1] = mixc(six[0], six[2]); six[4] = mixc(six[3], six[5]); }
+      else if (count === 4) { six[1] = mixc(six[0], six[2]); six[4] = mixc(six[3], six[5]); }
+      else if (count === 5) { six[1] = mixc(six[0], six[2]); }
+      return six;
+    }
+
+    function settings() {
+      const h = {};
+      const pick = (name, lookName, def) => has(h[name]) ? h[name] : has(env[name]) ? env[name] : (look[lookName] !== undefined ? look[lookName] : def);
+      const s = {};
+      if (Array.isArray(h.colours)) s.six = slotsFromList(h.colours);
+      else if (Array.isArray(env.colours) && env.colours.length >= 2) s.six = slotsFromList(env.colours);
+      else {
+        const six = (Array.isArray(look.colours) ? look.colours : DEFAULTS).map(hex);
+        while (six.length < 6) six.push(hex(DEFAULTS[six.length]));
+        s.six = fill(six, clamp(look.colourCount ?? 4, 2, 6) | 0);
+      }
+      const MODE = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], SIGN = [1, -1, 1, -1, 1, -1, 1, -1, -1, 1, 1, -1];
+      const d = clamp(pick("direction", "direction", 0), 0, 11) | 0;
+      s.sign = SIGN[d]; s.kind = 0; s.dir = [0, 0];
+      switch (MODE[d]) {
+        case 0: s.dir = [s.sign, 0]; break;
+        case 1: s.dir = [0, s.sign]; break;
+        case 2: s.dir = [s.sign, s.sign]; break;
+        case 3: s.dir = [s.sign, -s.sign]; break;
+        case 4: s.kind = 1; break;
+        default: s.kind = 2;
+      }
+      s.cps = clamp(pick("speed", "speed", 20), 0, 100) / 100 * 0.2;
+      s.scale = 0.5 + clamp(pick("detail", "detail", 20), 0, 100) * 0.025;
+      s.warp = clamp(pick("waviness", "waviness", 40), 0, 100) / 100;
+      s.fps = clamp(pick("frameRate", "frameRate", 30), 5, 60);
+      s.overlay = (clamp(pick("overlay", "overlay", 0), 0, 13) | 0) === 12 ? 12 : 0;   // only smoke is offered here
+      s.oAlpha = clamp(pick("overlayOpacity", "overlayOpacity", 45), 0, 100) / 100;
+      s.oDens = 36 * Math.pow(0.08, clamp(pick("overlayZoom", "overlayZoom", 40), 0, 100) / 100);
+      s.oRot = clamp(pick("overlayRotation", "overlayRotation", 0), 0, 360) * Math.PI / 180;
+      s.oBlur = clamp(pick("overlayBlur", "overlayBlur", 0), 0, 100) / 100;
+      s.amount = clamp(pick("overlayAmount", "smokeThickness", 50), 0, 100) / 100;
+      s.caustic = clamp(pick("waterLight", "overlayWaterLight", 0), 0, 100) / 100;
+      s.ripple = clamp(pick("ripple", "overlayRipple", 0), 0, 100) / 100;
+      s.crossX = clamp(pick("blendCentreX", "blendCentreX", 0.5), 0.1, 0.9);
+      s.crossY = clamp(pick("blendCentreY", "blendCentreY", 0.5), 0.1, 0.9);
+      const vig = look.vignette || {};
+      s.vigC = hex(env.vignetteColour || vig.colour || "#000000").map(v => v / 255);
+      s.vigA = clamp(env.vignetteOpacity ?? vig.opacity ?? 0, 0, 100) / 100;
+      s.vigS = 0.05 + 0.95 * clamp(env.vignetteSize ?? vig.fadeDistance ?? 50, 0, 100) / 100;
+      // where the smoke shows
+      const where = has(h.smokeFade) ? h.smokeFade : (has(env.smokeFade) ? env.smokeFade : null);
+      s.edge = where && FADE_EDGES[where] ? where : null;
+      s.reach = clamp(has(h.smokeReach) ? h.smokeReach : (env.smokeReach ?? 50), 0, 100) / 100;
+      s.soft = clamp(has(h.smokeSoftness) ? h.smokeSoftness : (env.smokeSoftness ?? 60), 0, 100) / 100;
+      // a drawn line: "ax,ay,bx,by,px,py,bend,swap" (screen positions 0 to 1, y down; bend 0 to 100; swap 0 or 1)
+      const lineText = has(h.smokeLine) ? h.smokeLine : env.smokeLine;
+      const v = String(lineText || "").split(",").map(Number);
+      s.line = v.length >= 8 && v.every(n => isFinite(n)) ? {
+        on: true, lineStartX: v[0], lineStartY: v[1], lineEndX: v[2], lineEndY: v[3], pullPointX: v[4], pullPointY: v[5],
+        gravity: v[6], swapSides: v[7] === 1, softness: s.soft * 100 } : null;
+      return s;
+    }
+    const fade = look.fade || {};
+    // simple fades: the side or corner the smoke sits at (x right, y up); "Everywhere" has none
+    const FADE_EDGES = { "Everywhere": "none", "Along the bottom": [0, -1], "Along the top": [0, 1], "Down the left": [-1, 0],
+      "Down the right": [1, 0], "Bottom left corner": [-1, -1], "Bottom right corner": [1, -1], "Top left corner": [-1, 1],
+      "Top right corner": [1, 1], "Drawn line": "line" };
+
+    // ---- WebGL (the shader is OpenGL ES 2.0, which is what WebGL 1 runs) ----
+    const canvas = document.getElementById("c");
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: false }) || canvas.getContext("experimental-webgl");
+    let S = settings();
+    if (!gl) { document.body.style.background = "rgb(" + S.six[0].join(",") + ")"; return; }
+    function shader(type, src) {
+      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error("Colour Flow:", gl.getShaderInfoLog(sh));
+      return sh;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 a_pos;\nvoid main() { gl_Position = vec4(a_pos, 0.0, 1.0); }\n"));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, document.getElementById("frag").textContent));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "a_pos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());   // an empty 1x1 texture for the unused image slot
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+    const U = n => gl.getUniformLocation(prog, n);
+    const f1 = (n, v) => gl.uniform1f(U(n), v), f2 = (n, a, b) => gl.uniform2f(U(n), a, b);
+    const f3 = (n, c) => gl.uniform3f(U(n), c[0], c[1], c[2]);
+    gl.uniform1i(U("u_tex"), 0); f2("u_tilt", 0, 0); f1("u_cinvert", 0); f1("u_cwhite", 0);
+
+    function apply(s) {
+      s.six.forEach((c, i) => f3("u_c" + i, c.map(v => v / 255)));
+      f1("u_kind", s.kind); f2("u_dir", s.dir[0], s.dir[1]); f1("u_sign", s.sign); f1("u_scale", s.scale); f1("u_warp", s.warp);
+      f1("u_overlay", s.overlay); f1("u_oalpha", s.oAlpha); f1("u_odens", s.oDens); f1("u_orot", s.oRot); f1("u_oblur", s.oBlur);
+      f1("u_ripple", s.ripple); f1("u_amt", s.amount); f1("u_caus", s.caustic);
+      f2("u_cross", s.crossX, s.crossY); f3("u_vigC", s.vigC); f1("u_vigA", s.vigA); f1("u_vigS", s.vigS);
+      fadeUniforms(w / h);
+    }
+
+    // the fade line: the overlay shows on one side of a line and fades out across it
+    function fadeUniforms(aspect) {
+      if (S.overlay === 0 || !isFinite(aspect)) { f1("u_fadeOn", 0); return; }
+      if (S.edge === "Drawn line") {
+        if (S.line) lineUniforms(S.line, aspect); else f1("u_fadeOn", 0);
+        return;
+      }
+      if (S.edge) {
+        const e = FADE_EDGES[S.edge];
+        if (e === "none") { f1("u_fadeOn", 0); return; }
+        // the line runs across the screen at "reach" of the way in from that side (or corner), and the smoke keeps to
+        // that side of it, fading out over "softness"
+        let nx = e[0], ny = e[1];
+        let span;
+        if (nx && ny) {                     // a corner: across the diagonal, in the screen's own proportions
+          const l = Math.hypot(aspect, 1);
+          nx = nx * aspect / l; ny = ny / l; span = 2 * (aspect / 2 * Math.abs(nx) + 0.5 * Math.abs(ny));
+        } else {
+          span = nx ? aspect : 1;
+        }
+        // the far edge of the smoke's side, then step back in by "reach"
+        const ex = aspect / 2 + Math.sign(e[0]) * aspect / 2, ey = 0.5 + Math.sign(e[1]) * 0.5;
+        const edgeX = e[0] ? ex : aspect / 2, edgeY = e[1] ? ey : 0.5;
+        const ax = edgeX - nx * S.reach * span, ay = edgeY - ny * S.reach * span;
+        f1("u_fadeOn", 1); f2("u_fA", ax, ay); f2("u_fT", -ny, nx); f2("u_fN", nx, ny);
+        f1("u_fW", 0.004 + 0.6 * S.soft * S.soft); f1("u_fShift", 0); f1("u_fTP", 0); f1("u_fSig", 1);
+        return;
+      }
+      if (!fade.on) { f1("u_fadeOn", 0); return; }
+      lineUniforms(fade, aspect);
+    }
+    function lineUniforms(fade, aspect) {
+      const ax = fade.lineStartX * aspect, ay = 1 - fade.lineStartY;
+      const dx = fade.lineEndX * aspect - ax, dy = (1 - fade.lineEndY) - ay, len = Math.hypot(dx, dy);
+      if (len < 0.02) { f1("u_fadeOn", 0); return; }
+      const tx = dx / len, ty = dy / len, sg = fade.swapSides ? -1 : 1, nx = -ty * sg, ny = tx * sg;
+      const px = (fade.pullPointX ?? (fade.lineStartX + fade.lineEndX) / 2) * aspect - ax;
+      const py = (1 - (fade.pullPointY ?? (fade.lineStartY + fade.lineEndY) / 2)) - ay;
+      const hh = px * nx + py * ny, soft = clamp(fade.softness ?? 50, 0, 100) / 100;
+      f1("u_fadeOn", 1); f2("u_fA", ax, ay); f2("u_fT", tx, ty); f2("u_fN", nx, ny);
+      f1("u_fW", 0.004 + 0.6 * soft * soft); f1("u_fShift", clamp(fade.gravity ?? 60, 0, 100) / 100 * hh);
+      f1("u_fTP", px * tx + py * ty); f1("u_fSig", 0.2 + 0.6 * Math.abs(hh));
+    }
+
+    let w = 1, h = 1;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // a soft blend needs no more pixels than this
+      w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+      h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      canvas.width = w; canvas.height = h;
+      gl.viewport(0, 0, w, h);
+      f2("u_res", w, h);
+      fadeUniforms(w / h);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    apply(S);
+
+    // the animation clocks; each loops, so they never lose precision
+    let phase = 0, wtime = 0, otime = 0, last = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (last && now - last < 1000 / S.fps - 1) return;
+      const dt = last ? Math.min(0.5, (now - last) / 1000) : 0;
+      last = now;
+      phase = (phase + dt * S.cps) % 1;
+      wtime = (wtime + dt * S.cps * 6) % TAU;
+      otime = (otime + dt * 0.45) % TAU;
+      f1("u_phase", phase); f1("u_wtime", wtime); f1("u_otime", otime);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
+  </body>
+  </html>
