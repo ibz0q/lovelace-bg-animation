@@ -253,7 +253,7 @@ template: >
           gl_FragColor = vec4(color, 0.4 * start);
         }
       </script>
-      <script src="./three.min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/84/three.min.js}}"></script>
       <script id="rendered-js">
         class PhysicsRenderer {
           constructor(

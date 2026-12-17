@@ -295,7 +295,7 @@ template: >
             vPos = pos;
           }
       </script>
-      <script src="./three.min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js}}"></script>
       <script src="./OrbitControls.js"></script>
       <script>
         class SecondGrid {
@@ -425,11 +425,6 @@ template: >
               side: THREE.DoubleSide,
               wireframe: false,
             });
-
-            var co = "http://crossorigin.me/",
-              url =
-                "https://s3-us-west-2.amazonaws.com/s.cdpn.io/2017/leopard_stalking.jpg",
-              src = co + url;
 
             var tl = new THREE.TextureLoader();
             tl.setCrossOrigin("Anonymous");
