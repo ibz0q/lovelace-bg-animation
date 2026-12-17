@@ -158,7 +158,7 @@ template: >
     </head>
     <body>
       <canvas></canvas>
-      <script src="./simplex-noise.min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.2.0/simplex-noise.min.js}}"></script>
 
       <script>
         /*=============================================

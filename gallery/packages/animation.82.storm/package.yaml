@@ -29,7 +29,7 @@ template: >
       </style>
     </head>
     <body>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/88/three.min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/88/three.min.js}}"></script>
       <script id="vertexShader" type="x-shader/x-vertex">
         void main() {
             gl_Position = vec4( position, 1.0 );
@@ -107,7 +107,7 @@ template: >
 
       <div id="container" touch-action="none"></div>
 
-      <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/982762/ccapture.js"></script>
+      <script src="{{common: https://s3-us-west-2.amazonaws.com/s.cdpn.io/982762/ccapture.js}}"></script>
       <script>
         /*
   Most of the stuff in here is just bootstrapping. Essentially it's just
@@ -130,14 +130,14 @@ template: >
         let texture, bg;
         loader.setCrossOrigin("anonymous");
         loader.load(
-          "https://s3-us-west-2.amazonaws.com/s.cdpn.io/982762/noise.png",
+          "noise.png",
           (tex) => {
             texture = tex;
             texture.wrapS = THREE.RepeatWrapping;
             texture.wrapT = THREE.RepeatWrapping;
             texture.minFilter = THREE.LinearFilter;
             loader.load(
-              "https://s3-us-west-2.amazonaws.com/s.cdpn.io/982762/clouds-1-tile.jpg",
+              "clouds-1-tile.jpg",
               (tex) => {
                 bg = tex;
                 bg.wrapS = THREE.RepeatWrapping;

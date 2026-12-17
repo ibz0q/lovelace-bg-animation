@@ -8,7 +8,7 @@ metadata:
     - interactive
 template: >
   <script
-  src="https://rawgit.com/akm2/simplex-noise.js/master/simplex-noise.js"></script>
+  src="{{common: https://cdn.jsdelivr.net/gh/akm2/simplex-noise.js@ae93f408160de57f71b2ed05e28c3f52f54d3fe4/simplex-noise.js}}"></script>
 
 
   <canvas id="c"></canvas>

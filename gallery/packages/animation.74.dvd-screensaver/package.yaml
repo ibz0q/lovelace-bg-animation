@@ -16,16 +16,7 @@ template: >
       <style>
         @font-face {
           font-family: "dvd";
-          src: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/86186/dvd.eot?bj2v8n");
-          src:
-            url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/86186/dvd.eot?bj2v8n#iefix")
-              format("embedded-opentype"),
-            url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/86186/dvd.ttf?bj2v8n")
-              format("truetype"),
-            url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/86186/dvd.woff?bj2v8n")
-              format("woff"),
-            url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/86186/dvd.svg?bj2v8n#icomoon")
-              format("svg");
+          src: url("dvd.woff") format("woff");
           font-weight: normal;
           font-style: normal;
         }

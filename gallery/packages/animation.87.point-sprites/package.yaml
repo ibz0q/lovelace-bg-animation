@@ -17,7 +17,7 @@ template: >
       <title>WebGL Point Sprites</title>
       <link
         rel="stylesheet"
-        href="https://public.codepenassets.com/css/normalize-5.0.0.min.css"
+        href="{{common: https://public.codepenassets.com/css/normalize-5.0.0.min.css}}"
       />
       <style>
         html,
@@ -39,7 +39,7 @@ template: >
     <body>
       <canvas width="640" height="480"></canvas>
 
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.3.1/gl-matrix-min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.3.1/gl-matrix-min.js}}"></script>
       <script>
         const canvas = document.querySelector("canvas");
         const gl = canvas.getContext("webgl");

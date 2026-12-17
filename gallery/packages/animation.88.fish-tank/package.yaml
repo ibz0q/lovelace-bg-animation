@@ -68,7 +68,7 @@ template: >
       <title>WebGL Point Sprites</title>
       <link
         rel="stylesheet"
-        href="https://public.codepenassets.com/css/normalize-5.0.0.min.css"
+        href="{{common: https://public.codepenassets.com/css/normalize-5.0.0.min.css}}"
       />
       <style>
         body {

@@ -13,7 +13,7 @@ template: >
   <div id="controls"></div>
 
   <script
-  src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.min.js"></script>
+  src="{{common: https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.min.js}}"></script>
 
   <style>
     * {
