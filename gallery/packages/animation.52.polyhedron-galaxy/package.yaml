@@ -22,7 +22,7 @@ template: |
       </style>
     </head>
     <body>
-      <script src=".\three.min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/r73/three.min.js}}"></script>
       <script>
         var camera,
           scene,

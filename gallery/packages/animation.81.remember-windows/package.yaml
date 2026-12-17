@@ -43,8 +43,8 @@ template: >
     </head>
     <body>
       <canvas id="canvas" width="500" height="500"></canvas>
-      <script src="https://cdn.jsdelivr.net/gh/CreateJS/EaselJS@ff1048658c9e5f19dacc020e4f3fc6c43a7b2a10/extras/PerlinNoise/PerlinNoiseMachine.js"></script>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/EaselJS/1.0.2/easeljs.js"></script>
+      <script src="{{common: https://cdn.jsdelivr.net/gh/CreateJS/EaselJS@ff1048658c9e5f19dacc020e4f3fc6c43a7b2a10/extras/PerlinNoise/PerlinNoiseMachine.js}}"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/EaselJS/1.0.2/easeljs.js}}"></script>
       <script>
         var stage = new createjs.Stage("canvas"),
           w = 500,

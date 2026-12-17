@@ -30,8 +30,8 @@ template: >
     <body>
       <!-- partial:index.partial.html -->
       <!-- partial -->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r79/three.min.js"></script>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.3.0/simplex-noise.min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/r79/three.min.js}}"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.3.0/simplex-noise.min.js}}"></script>
       <script>
         var scene = new THREE.Scene();
         var camera = new THREE.PerspectiveCamera(

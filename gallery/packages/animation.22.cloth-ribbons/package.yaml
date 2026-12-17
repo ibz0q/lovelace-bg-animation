@@ -7,7 +7,7 @@ metadata:
   tags:
     - interactive
 template: |
-  <script src="https://github.com/processing/p5.js/releases/download/0.6.0/p5.min.js"></script>
+  <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.0/p5.min.js}}"></script>
 
   <style>
     body {
