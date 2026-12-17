@@ -504,7 +504,7 @@
       "description": "Whole page colored swipes",
       "author": "Andreas Wilcox",
       "source": "https://codepen.io/SvDvorak/pen/bxoxde",
-      "hash": "07415c7f3b1288a0ec9c7173c0d338b384fb8171",
+      "hash": "edafa9f2e5e5a976a513cb336b09166448ded0b7",
       "tags": [
         "swipe",
         "transition"
@@ -623,7 +623,7 @@
       "description": "Frosted type lights moving diagnolly",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/GLRdKP",
-      "hash": "a1edf7ed1636eb096f819ef0e0f5976b6a1967ea"
+      "hash": "1b9f57cb944b32da1a687125ae5fa33d0da87dee"
     },
     {
       "id": "animation.14.ribbons-two",
@@ -632,7 +632,7 @@
       "description": "It looks like Windows Vista",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/BYbjyg",
-      "hash": "c9d074d10042371a13b7b8340149cdb57b860422"
+      "hash": "3bf0e0dc1ad329b3fa338a5681028930feb7f942"
     },
     {
       "id": "animation.15.sound",
@@ -641,7 +641,7 @@
       "description": "Vibes",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/jOqeYWy",
-      "hash": "737bcf8fd8105b2542e9eefb4c7fe711020da951"
+      "hash": "f4d2b33f04f4dc19b78b65a666266b425096c752"
     },
     {
       "id": "animation.16.veil",
@@ -650,7 +650,7 @@
       "description": "Slithers   of   color   veil   the   screen",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/QmLVax",
-      "hash": "e66d03f01da0cc3fae9173065a83c345fa095686"
+      "hash": "a676fc01280febe3f939a02683bccb3248afd9fc"
     },
     {
       "id": "animation.17.ribbons",
@@ -659,7 +659,7 @@
       "description": "So many layers of ribbons",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/MNVYdq",
-      "hash": "a537087ea41623adc90e857d541748e66cd591f1",
+      "hash": "6615ddde8a102a035085083bbb85b9ec906c48e8",
       "parameters": [
         {
           "name": "walkingSpeed",
@@ -753,7 +753,7 @@
       "description": "Enter into the fold",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/PozModJ",
-      "hash": "512c06fb5eee3991b5b2a1b6d4becf9d79909777",
+      "hash": "eacb0245ba695713040d613821a456b5b25629bc",
       "tags": [
         "manifold",
         "generative",
@@ -780,7 +780,7 @@
       "description": "It Colorful Cloth Ribbons",
       "author": "Bas Groothedde",
       "source": "https://codepen.io/ImagineProgramming/pen/BavevR",
-      "hash": "f99f7234366506408d8d90c516b06ba7dc36f9f2",
+      "hash": "ce00976b067b511b019dd9b02394d66170895111",
       "tags": [
         "interactive"
       ]
@@ -792,7 +792,7 @@
       "description": "It looks like Windows Vista",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/MNVYdq",
-      "hash": "9d1a1c099a629647718744d4bc3a0459c514be19",
+      "hash": "d34a0a934c9f310eff5cd855497562056e5b5fc5",
       "parameters": [
         {
           "name": "walkingSpeed",
@@ -860,7 +860,7 @@
       "description": "First Time GPGPU Particles",
       "author": "Tim Severien",
       "source": "https://codepen.io/timseverien/pen/rWdJZY",
-      "hash": "71136caf0a5f01acce8810fc16284a5ee5babc6d"
+      "hash": "770add3639628acd35aef59062105c2c9199f6db"
     },
     {
       "id": "animation.27.tron",
@@ -909,28 +909,28 @@
       "id": "animation.28.black-sand-flow-field-v2",
       "version": "v1",
       "name": "Black Sand Flow Field v2",
-      "description": "",
+      "description": "Particles streaming through a noise flow field",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/wvPvjLX",
-      "hash": "9079aefb012a499eab3e61e265b59d3329e744ed"
+      "hash": "536b96d459b08f3e4131d6438474c6d8cf48859a"
     },
     {
       "id": "animation.31.blooming-flower",
       "version": "v1",
       "name": "Blooming Flower",
-      "description": "",
+      "description": "A flower that slowly blooms and unfolds",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/qPrGbo",
-      "hash": "b5d24385ca78a781d67254bce93dec2556f4d74c"
+      "hash": "9fd04f3e97c2d1f26fb6020ab0f9d79161c1c1cf"
     },
     {
       "id": "animation.32.canvas-blending-gradient-circles",
       "version": "v1",
       "name": "Canvas Blending Gradient Circles",
-      "description": "",
+      "description": "Gradient circles blending into each other on a canvas",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/pomzqE",
-      "hash": "074ff26e932dc28618bbbba534d609e96a56ad0e",
+      "hash": "a9924324b2d68b866b9b2b0eb7abd32ace177b4e",
       "tags": [
         "interactive"
       ]
@@ -951,10 +951,10 @@
       "id": "animation.34.canvas-color-teams",
       "version": "v1",
       "name": "Canvas Color Teams",
-      "description": "",
+      "description": "Teams of coloured particles moving on a canvas",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/DdyGPB",
-      "hash": "1a711c862be6be0a86ab6c00230dbc53764e884a"
+      "hash": "d386ae97bc856966e1d5eb229f636d7f37dc5191"
     },
     {
       "id": "animation.35.canvas-light-explosion",
@@ -993,10 +993,10 @@
       "id": "animation.47.color-trails",
       "version": "v1",
       "name": "Color Trails",
-      "description": "",
+      "description": "Colourful trails drawn across the screen",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/GprWyw",
-      "hash": "c13df9befb34b3857b1e87e03c3369a7c3fb6f3b",
+      "hash": "75cffc511818325465cb7b8879adf384c6b45a8e",
       "tags": [
         "interactive"
       ]
@@ -1038,7 +1038,7 @@
       "description": "Practicing with ThreeJS",
       "author": "Júlia Erő",
       "source": "https://codepen.io/planktone/pen/EPXMGj",
-      "hash": "997dc709763a4a20b62de932db2d8cfd73d20ae9",
+      "hash": "b2c8fd39d015d7cb1f942602fd76dd6fdcb4befe",
       "tags": [
         "interactive"
       ]
@@ -1065,10 +1065,10 @@
       "id": "animation.56.azimuthal-viscosity",
       "version": "v1",
       "name": "Azimuthal Viscosity 3",
-      "description": "",
+      "description": "Particles swirling in a viscous circular flow",
       "author": "Alex Andrix",
       "source": "https://codepen.io/alexandrix/pen/ZVewby",
-      "hash": "94e66b6f8361593d9483cad0f9575b944ce0e7a7"
+      "hash": "d6913e09ac5b21e7b4242d11144b9f88006f76f9"
     },
     {
       "id": "animation.57.browniandrix-noise",
@@ -1140,12 +1140,13 @@
       "description": "I'm in",
       "author": "Jared Stanley",
       "source": "https://codepen.io/ykob/pen/YewoRz",
-      "hash": "6cdf130df7730d789f0b210ad9792f41a5e3a8b8",
+      "hash": "03f9fd98c9a26fc69ca08caddebfabfd26d6e667",
       "parameters": [
         {
           "name": "textColor",
           "default": "rgba(22,222,82,0.6992)",
           "description": "The color of the dots",
+          "type": "string",
           "helper": "color"
         }
       ]
@@ -1181,16 +1182,16 @@
       "description": "WebGL Fog",
       "author": "yoichi kobayashi",
       "source": "https://codepen.io/ykob/pen/YewoRz",
-      "hash": "fc1f1101ceb1ee983e74b38c3f23b8e204b1d329"
+      "hash": "88c7122e0572037bf6b676a896867a9fa7400eca"
     },
     {
       "id": "animation.67.fly-particle",
       "version": "v1",
       "name": "Fly Particle",
       "description": "Interactive particle animation",
-      "author": "Original Author",
-      "source": "Original Source",
-      "hash": "acefd131063e75fd6e4e13ed56f7d31db7b005ff",
+      "author": "Yoichi Kobayashi",
+      "source": "https://codepen.io/ykob",
+      "hash": "ac378206469ecbc78c4ea9573b64a0777b514ab8",
       "tags": [
         "interactive"
       ]
@@ -1211,7 +1212,7 @@
       "description": "Bit Ocean",
       "author": "Griffin Moyer",
       "source": "https://codepen.io/gmoyer/pen/OxaObd",
-      "hash": "8a1d9eb3b4bf26a04e97c561774f7f2c6f607c2f"
+      "hash": "bdec103b425e2709f6ee1e22486445a981ccc6a1"
     },
     {
       "id": "animation.70.blur",
@@ -1289,13 +1290,13 @@
       "description": "Inspired by [Ben Matthews]",
       "author": "Dillon",
       "source": "https://codepen.io/Dillo/pen/qEWQgXW",
-      "hash": "767aaea98f108b8f04515556a3e633afe4da411a",
+      "hash": "cb15295d6d6e0f9f62b7265803315298e9480b91",
       "parameters": [
         {
           "name": "screen_duration",
           "description": "Time to cross the screen vertically",
           "default": 200,
-          "type": "string",
+          "type": "number",
           "helper": "number(0-500)"
         }
       ],
@@ -1343,10 +1344,10 @@
       "id": "animation.79.canvas-ribbons",
       "version": "v1",
       "name": "Canvas Ribbons",
-      "description": "",
+      "description": "Flowing coloured ribbons on a canvas",
       "author": "Boris Šehovac",
       "source": "https://codepen.io/bsehovac/pen/LQVzxJ",
-      "hash": "ba019014ac4ae88d0fe84e76174d265491bbacc0"
+      "hash": "ce35f3201a68d97158e95f2bed874dbe91c77b42"
     },
     {
       "id": "generator.79.more-columns",
@@ -1393,7 +1394,7 @@
       "description": "Storm approaches",
       "author": "Liam Egan",
       "source": "https://codepen.io/shubniggurath/pen/BVKgJK",
-      "hash": "5ea7c7f74e77e1a89630657062b805e40ac9e811",
+      "hash": "ed7163a51945de5cad7e81de86ce1c58dd4112fc",
       "tags": [
         "interactive"
       ]
@@ -1405,7 +1406,7 @@
       "description": "Tubes, again...",
       "author": "Kevin Levron",
       "source": "https://codepen.io/soju22/pen/JzzvbR",
-      "hash": "14c943e29b36f7aee94fa79d1e88ab6ee13bfa28",
+      "hash": "3562fba124a63eb1c9d5176f7193888a7e736692",
       "tags": [
         "interactive"
       ]
@@ -1417,13 +1418,13 @@
       "description": "Made with TroisJS",
       "author": "Kevin Levron",
       "source": "https://codepen.io/soju22/pen/JjEqebK",
-      "hash": "7174392c3c2b9dee571c494a09245d11becf8a35",
+      "hash": "822f2314acdc3f2d32cb7c5f5cde3e547fdba226",
       "parameters": [
         {
           "name": "POINTS_COUNT",
           "default": 30000,
           "description": "Number of points",
-          "type": "string"
+          "type": "number"
         }
       ]
     },
@@ -1446,7 +1447,7 @@
       "description": "Simulating noise variance",
       "author": "Sarah Drasner",
       "source": "https://codepen.io/sdras/pen/EgmOKV",
-      "hash": "422d1ea0855d56d9380337816ce948e79d5857d3"
+      "hash": "e6dc7cb48baaf6d8032da5d3f6c55f1e94e80e80"
     },
     {
       "id": "animation.87.point-sprites",
@@ -1467,7 +1468,7 @@
       "description": "Somethings fishy here! A fish tank animation with a variety of fish species and swimming speeds.",
       "author": "Scott Weaver",
       "source": "https://codepen.io/sweaver2112/pen/qBdZLMQ",
-      "hash": "18465d22c8bdd9dee987a9be73b0bb12e13fc19e",
+      "hash": "217294ca9c87212be378b7885702734cc9020b52",
       "parameters": [
         {
           "name": "Presets",
@@ -1492,7 +1493,7 @@
         },
         {
           "name": "SingleFishOnly",
-          "default": "false",
+          "default": false,
           "description": "Only single fish",
           "type": "boolean"
         },
@@ -1690,7 +1691,85 @@
       "name": "Flow Gradient",
       "description": "Animated gradient blobs with Perlin flow field distortion, Voronoi displacement, Gaussian blur and film grain. Extracted from apollostudio.design.\n",
       "author": "Apollo Studio",
-      "hash": "33059fb2c91acb4e3836cd12cac58235430a01ca",
+      "hash": "440e18d8c5e0a52884a3ffba119e87cdb658ca12",
+      "parameters": [
+        {
+          "name": "gradientColors",
+          "default": [
+            "#8BFFFF",
+            "#D9FF43",
+            "#EB73A0",
+            "#320072",
+            "#0156B9"
+          ],
+          "description": "Array of gradient colors (2–8 colors).",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "gradientSpeed",
+          "default": 0.16,
+          "description": "Speed of the gradient scroll animation. Higher = faster.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "blobColor1",
+          "default": "#4AAEFF",
+          "description": "Color of the first blob (blended with ADD).",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "blobColor2",
+          "default": "#FF2EBE",
+          "description": "Color of the second blob (blended with OVERLAY).",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "flowSpeed",
+          "default": 0.25,
+          "description": "Speed of the Perlin flow field animation.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "flowStrength",
+          "default": 1.81,
+          "description": "Strength of the flow field distortion (0 = no distortion).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "blurAmount",
+          "default": 3.62,
+          "description": "Gaussian blur radius. Higher = softer, dreamier look.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "voronoiStrength",
+          "default": 0.91,
+          "description": "Voronoi displacement strength. Higher = more cell-like warping.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "grainAmount",
+          "default": 0.36,
+          "description": "Film grain intensity (0–1).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "backgroundColor",
+          "default": "#000000",
+          "description": "Background color shown behind the effect.",
+          "type": "string",
+          "behavior": "environment"
+        }
+      ],
       "tags": [
         "gradient",
         "webgl",
@@ -1704,7 +1783,106 @@
       "name": "Flow Gradient (Focused)",
       "description": "Animated gradient orb concentrated in the top-right corner with Perlin flow field distortion, subtle Voronoi warping, Gaussian blur and film grain. Faithful recreation of apollostudio.design canvas effect.\n",
       "author": "Apollo Studio",
-      "hash": "5d3f1aa25cdb9f94d951f8cb2faa4195c958cd69",
+      "hash": "62e00b66d8e90570706973469b9690408a673a82",
+      "parameters": [
+        {
+          "name": "gradientColors",
+          "default": [
+            "#8BFFFF",
+            "#D9FF43",
+            "#EB73A0",
+            "#320072",
+            "#0156B9"
+          ],
+          "description": "Array of gradient colors (2–8 colors).",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "gradientSpeed",
+          "default": 0.16,
+          "description": "Speed of the gradient scroll animation.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "blobColor1",
+          "default": "#4AAEFF",
+          "description": "Color of the first blob (ADD blend).",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "blobColor2",
+          "default": "#FF2EBE",
+          "description": "Color of the second blob (OVERLAY blend).",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "focusX",
+          "default": 0.72,
+          "description": "Horizontal center of the effect (0 = left, 1 = right).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "focusY",
+          "default": 0.38,
+          "description": "Vertical center of the effect (0 = top, 1 = bottom).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "focusRadius",
+          "default": 0.55,
+          "description": "Spread radius of the effect (0 = tiny, 1 = full canvas).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "flowSpeed",
+          "default": 0.25,
+          "description": "Speed of the Perlin flow field animation.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "flowStrength",
+          "default": 1.81,
+          "description": "Strength of the flow field distortion.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "blurAmount",
+          "default": 3.62,
+          "description": "Gaussian blur radius.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "voronoiStrength",
+          "default": 0.18,
+          "description": "Voronoi displacement strength (keep low for subtle warping).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "grainAmount",
+          "default": 0.36,
+          "description": "Film grain intensity (0–1).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "backgroundColor",
+          "default": "#0a0a14",
+          "description": "Background color shown outside the effect.",
+          "type": "string",
+          "behavior": "environment"
+        }
+      ],
       "tags": [
         "gradient",
         "webgl",
@@ -2144,20 +2322,8 @@
     }
   ],
   "common": {
-    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.7.2/p5.min.js": {
-      "hash": "daca9b7e6eeffba5ee8bb4d88a1074b6aa312655",
-      "filename": "p5.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.0/p5.min.js": {
-      "hash": "497baa3766c6d6c977854b3188c098b9bbadbab0",
-      "filename": "p5.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.min.js": {
-      "hash": "b3de1d185f8793970341f0b51a9c7a5113b979e2",
-      "filename": "p5.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/p5.min.js": {
-      "hash": "be38ed4c8088d34df1afc298be55fe34971de885",
+    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js": {
+      "hash": "36edf3d5a53435602341f5b68d49e4183cfab232",
       "filename": "p5.min.js"
     },
     "https://s3-us-west-2.amazonaws.com/s.cdpn.io/188512/codepen-utilities.min.js": {
@@ -2172,8 +2338,8 @@
       "hash": "d8d6cbac88f4a5da11aae40730660be9bd23c773",
       "filename": "simplex-noise.js"
     },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/87/three.min.js": {
-      "hash": "d39f2b07119c1550ca95dcc9ed0840d5d85b6ab3",
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js": {
+      "hash": "ebe32ddd03cde747a37933e558c61d789658d2c7",
       "filename": "three.min.js"
     },
     "https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.2.0/simplex-noise.min.js": {
@@ -2188,33 +2354,9 @@
       "hash": "d0dbfbc15eee93c9f8a4adbc369a19800348310e",
       "filename": "jquery-3.7.1.min.js"
     },
-    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.7/p5.min.js": {
-      "hash": "daab96f9ad538da48dc9fdab4755d796dda22cb8",
-      "filename": "p5.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r73/three.min.js": {
-      "hash": "9f6c600552e7d9f65dac8455a0ee537b8f822380",
-      "filename": "three.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js": {
-      "hash": "36edf3d5a53435602341f5b68d49e4183cfab232",
-      "filename": "p5.min.js"
-    },
     "https://cdnjs.cloudflare.com/ajax/libs/gsap/1.14.2/TweenMax.min.js": {
       "hash": "82224eedf685142ed368b0de62732a1c2935efae",
       "filename": "TweenMax.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js": {
-      "hash": "ebe32ddd03cde747a37933e558c61d789658d2c7",
-      "filename": "three.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/86/three.min.js": {
-      "hash": "47608aebd8e18c6853650b24b13ad267546387f3",
-      "filename": "three.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/84/three.min.js": {
-      "hash": "5ff1a1f2b888f44e68dfa6552073e93f64021fd9",
-      "filename": "three.min.js"
     },
     "https://cdnjs.cloudflare.com/ajax/libs/three.js/r124/three.min.js": {
       "hash": "87ff32762d0e206faaea271ce12365ec39b7af54",
@@ -2223,10 +2365,6 @@
     "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js": {
       "hash": "85b2c7594de4a322b01e521ee4a969ebca7480d9",
       "filename": "gsap.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r79/three.min.js": {
-      "hash": "e8716ba84316ea0e284d54467cb35ff4725b3cd1",
-      "filename": "three.min.js"
     },
     "https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.3.0/simplex-noise.min.js": {
       "hash": "ba7c8638bca01d0d05266d13a0b4b58d2399e1e1",
@@ -2260,17 +2398,9 @@
       "hash": "19a2f966881fb49fe9136be69a8952c2fa94e4ee",
       "filename": "easeljs.js"
     },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/88/three.min.js": {
-      "hash": "10a3b67f40cef6b0eb5835caa3c4fbc26b459ab2",
-      "filename": "three.min.js"
-    },
     "https://s3-us-west-2.amazonaws.com/s.cdpn.io/982762/ccapture.js": {
       "hash": "4aab809f889dae74cf7e516f490d4f1c023cce0f",
       "filename": "ccapture.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/100/three.min.js": {
-      "hash": "acdd4b48aaec63afe4473b7a3895c136b3ce1b2e",
-      "filename": "three.min.js"
     },
     "https://cdnjs.cloudflare.com/ajax/libs/chroma-js/2.0.3/chroma.min.js": {
       "hash": "8801a0f64b76f69bd5efde90682ce49c2248d98a",
@@ -2291,10 +2421,6 @@
     "https://cdnjs.cloudflare.com/ajax/libs/chroma-js/1.3.4/chroma.min.js": {
       "hash": "8667d323b9f295d63eeb75c57c3a16fd22c4624e",
       "filename": "chroma.min.js"
-    },
-    "https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.2/p5.min.js": {
-      "hash": "971a36ed6b45f7aefd874ba1afecdb2310622673",
-      "filename": "p5.min.js"
     }
   }
 }

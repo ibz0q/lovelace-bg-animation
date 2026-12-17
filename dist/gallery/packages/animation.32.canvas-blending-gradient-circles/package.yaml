@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Canvas Blending Gradient Circles
-  description: ""
+  description: Gradient circles blending into each other on a canvas
   author: Jack Rugile
   source: https://codepen.io/jackrugile/pen/pomzqE
   tags:

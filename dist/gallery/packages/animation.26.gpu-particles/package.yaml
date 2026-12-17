@@ -6,7 +6,7 @@ metadata:
   source: https://codepen.io/timseverien/pen/rWdJZY
 template: >
   <script
-  src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/87/three.min.js}}"></script>
+  src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js}}"></script>
 
   <body></body>
 

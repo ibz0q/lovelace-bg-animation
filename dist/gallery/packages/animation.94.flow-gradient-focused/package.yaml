@@ -9,7 +9,7 @@ metadata:
     - webgl
     - animated
     - abstract
-config:
+parameters:
   - name: gradientColors
     default:
       - "#8BFFFF"

@@ -29,7 +29,7 @@ template: >
       </style>
     </head>
     <body>
-      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/88/three.min.js}}"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js}}"></script>
       <script id="vertexShader" type="x-shader/x-vertex">
         void main() {
             gl_Position = vec4( position, 1.0 );

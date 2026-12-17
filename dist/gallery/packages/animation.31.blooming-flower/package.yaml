@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Blooming Flower
-  description: ""
+  description: A flower that slowly blooms and unfolds
   author: Jack Rugile
   source: https://codepen.io/jackrugile/pen/qPrGbo
 helpers:

@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Black Sand Flow Field v2
-  description: ""
+  description: Particles streaming through a noise flow field
   author: Jack Rugile
   source: https://codepen.io/jackrugile/pen/wvPvjLX
 helpers:
@@ -152,7 +152,7 @@ template: |
         }
       </style>
       <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.2.0/simplex-noise.min.js}}"></script>
-      <script src="./three.min.js"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js}}"></script>
     </head>
     <body>
       <script>
