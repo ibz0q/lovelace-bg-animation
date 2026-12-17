@@ -7,7 +7,7 @@
       "description": "Clean particle background with configurable settings and customizable background",
       "author": "Home Assistant Team",
       "source": "https://github.com/home-assistant/frontend",
-      "hash": "b251aa11aae428f4fa091573092e02eb36ed0209",
+      "hash": "ac1b8f31827824aaffd1b7cc0556c5a2f8c68a0f",
       "parameters": [
         {
           "name": "backgroundColor",
@@ -79,7 +79,7 @@
       "description": "Media slideshow with various transition effects (Supports images and videos)",
       "author": "Ibz",
       "source": "https://github.com/ibz0q/lovelace-bg-animation",
-      "hash": "5887c9ab746503caed817aac4359c5f176970abe",
+      "hash": "6b86ff7000d026699ec3e4cfce4f66ab7a82d1ae",
       "parameters": [
         {
           "name": "transition",
@@ -447,7 +447,7 @@
       "description": "SVG Gradient Wave Generator",
       "author": "Fabio Ottaviani",
       "source": "https://codepen.io/supah/pen/prVVOx",
-      "hash": "f56e70f9dd7070a4d02bb45a2082a16aad0a0b7a",
+      "hash": "3517b4d73ae5f6976d17d7ca5e55f5842a693fd9",
       "tags": [
         "interactive",
         "generative",
@@ -461,7 +461,7 @@
       "description": "Random speed shooting stars",
       "author": "alphardex",
       "source": "https://codepen.io/alphardex/pen/RwrVoeL",
-      "hash": "81a8b9e667bd1718b1fb57c3dad5cade90a9b417",
+      "hash": "7e9b5aa689a0b04ff4a730fdb9fbad2a2f49c8c8",
       "tags": [
         "slow",
         "stars"
@@ -474,7 +474,7 @@
       "description": "Not knots",
       "author": "Dillon",
       "source": "https://codepen.io/Dillo/pen/OJYyMNR",
-      "hash": "15560b1fe5dcc45da95c100a11a3dbba6228069e",
+      "hash": "3e64b75c8e85d1c7c929938cd63fc64ccabfe7af",
       "tags": [
         "interactive",
         "knots",
@@ -491,7 +491,7 @@
       "description": "A cool electro field circle",
       "author": "Alex Andrix",
       "source": "https://codepen.io/alexandrix/pen/oQOvYp",
-      "hash": "2a18fbc8e8d910d628608a0e3de1c597803722d5",
+      "hash": "63b0c12bc7d8a1af91e36cc703313e5a82379d78",
       "tags": [
         "electro",
         "circle"
@@ -504,7 +504,7 @@
       "description": "Whole page colored swipes",
       "author": "Andreas Wilcox",
       "source": "https://codepen.io/SvDvorak/pen/bxoxde",
-      "hash": "3402921e304cf1767896863ecb8948b2a78b755d",
+      "hash": "edafa9f2e5e5a976a513cb336b09166448ded0b7",
       "tags": [
         "swipe",
         "transition"
@@ -517,7 +517,7 @@
       "description": "Neon Hexagon Foming Particles",
       "author": "Matei Copot",
       "source": "https://codepen.io/towc/pen/mJzOWJ",
-      "hash": "0965ad937809549f8dca4255e6369e60e126786e",
+      "hash": "fc6fb9e400b7048de65076ed701f84faf48e6d82",
       "tags": [
         "hexagon",
         "neon",
@@ -531,7 +531,7 @@
       "description": "rainbow particle horizon",
       "author": "Matei Copot",
       "source": "https://codepen.io/towc/pen/WvLaKw",
-      "hash": "8c9d594fc75d45b29b51658a09d2e92217b77f02"
+      "hash": "6e86755cfde1c0efc741d4c60e6d450b0bd14078"
     },
     {
       "id": "animation.6.binary-spiral",
@@ -540,7 +540,7 @@
       "description": "Binary Spirals",
       "author": "Matei Copot",
       "source": "https://codepen.io/towc/pen/dXevxg",
-      "hash": "a3967c76961da92291ea23e229c6d03291e7c906"
+      "hash": "fed22c430a0e174d7d83aa328e236992030789ec"
     },
     {
       "id": "animation.7.rainbowness",
@@ -549,7 +549,7 @@
       "description": "Rainbowness",
       "author": "Matei Copot",
       "source": "https://codepen.io/towc/pen/EbQKmy",
-      "hash": "34497ad9eb5538e231d2546fd1fbf74a88479f55"
+      "hash": "5469eacfbbe575e17a2044356602bd946a64fe09"
     },
     {
       "id": "animation.9.rainbow-particles",
@@ -558,7 +558,7 @@
       "description": "rainbow particle horizon",
       "author": "Matei Copot",
       "source": "https://codepen.io/towc/pen/BQEGdz",
-      "hash": "6600c07376d4743c5ca765d16f398dc8f3b1e9a2"
+      "hash": "47093112a9990215c44f06f376ef6f48e4c946df"
     },
     {
       "id": "animation.10.css-dark-particles",
@@ -567,7 +567,7 @@
       "description": "CSS Dark Particles",
       "author": "Takeshi Kano",
       "source": "https://codepen.io/towc/pen/BQEGdz",
-      "hash": "4bc2530181fc13616252e07606e338c07de36542"
+      "hash": "712b48c70915ed07a50d1d66925610f29fa19d5d"
     },
     {
       "id": "animation.11.space",
@@ -576,7 +576,7 @@
       "description": "The final frontier",
       "author": "Akimitsu Hamamuro",
       "source": "https://codepen.io/akm2/pen/RwQXLdP",
-      "hash": "6c6b1e665166ad18af6e6d80196a497bca8aca56",
+      "hash": "072300b0ae69ebd167a3e0e89e5c9d9e0479671f",
       "parameters": [
         {
           "name": "particleCount",
@@ -614,7 +614,7 @@
       "description": "animated-gradient-particle",
       "author": "cssscript.com",
       "source": "https://www.cssscript.com/demo/animated-gradient-particle/",
-      "hash": "04e0587b70ae3528f0a0e63b8b69c9b629519b50"
+      "hash": "4fc40b11bf8358c58c72dbcd4a0f7f547ee4eb2a"
     },
     {
       "id": "animation.13.cyber-lights",
@@ -623,7 +623,7 @@
       "description": "Frosted type lights moving diagnolly",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/GLRdKP",
-      "hash": "f60a80345770b972d8392615b0b88942d64ebfd6"
+      "hash": "1b9f57cb944b32da1a687125ae5fa33d0da87dee"
     },
     {
       "id": "animation.14.ribbons-two",
@@ -632,7 +632,7 @@
       "description": "It looks like Windows Vista",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/BYbjyg",
-      "hash": "cdca57f51e68e2f69fda4b0dc722511d45db8eae"
+      "hash": "3bf0e0dc1ad329b3fa338a5681028930feb7f942"
     },
     {
       "id": "animation.15.sound",
@@ -641,7 +641,7 @@
       "description": "Vibes",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/jOqeYWy",
-      "hash": "529cf2a63520c09c038892ccb7d9256e9604c196"
+      "hash": "f4d2b33f04f4dc19b78b65a666266b425096c752"
     },
     {
       "id": "animation.16.veil",
@@ -650,7 +650,7 @@
       "description": "Slithers   of   color   veil   the   screen",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/QmLVax",
-      "hash": "b4838161768ca05096d29c730cfd2862537729b5"
+      "hash": "a676fc01280febe3f939a02683bccb3248afd9fc"
     },
     {
       "id": "animation.17.ribbons",
@@ -659,7 +659,7 @@
       "description": "So many layers of ribbons",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/MNVYdq",
-      "hash": "04c6b540309fda75abdbc3cb84fb573837db71ef",
+      "hash": "6615ddde8a102a035085083bbb85b9ec906c48e8",
       "parameters": [
         {
           "name": "walkingSpeed",
@@ -706,7 +706,7 @@
       "description": "Pure JS 3D particle Cube - 1000 particles",
       "author": "Bas Groothedde",
       "source": "https://codepen.io/ImagineProgramming/pen/dXVvYb",
-      "hash": "ac7084d1e90b73185c19753599561b7d27b297f8",
+      "hash": "6df86924e03189cbeb534672ddfe308841c4c345",
       "tags": [
         "interactive"
       ]
@@ -718,7 +718,7 @@
       "description": "Trapped particles with shocking connections",
       "author": "Bas Groothedde",
       "source": "https://codepen.io/ImagineProgramming/pen/MavMNO",
-      "hash": "342ead501ba7993689aaa1a16f14922c4b8eff6b",
+      "hash": "ad054765312b4cdd90d4c5b2861a822b6437c2e0",
       "parameters": [
         {
           "name": "maxDistance",
@@ -753,7 +753,7 @@
       "description": "Enter into the fold",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/PozModJ",
-      "hash": "1872ef37544b53f84001f2e76715459561401d49",
+      "hash": "eacb0245ba695713040d613821a456b5b25629bc",
       "tags": [
         "manifold",
         "generative",
@@ -768,7 +768,7 @@
       "description": "Noise Abstraction",
       "author": "Akimitsu Hamamuro",
       "source": "https://codepen.io/akm2/pen/AxGzJb",
-      "hash": "097db84828515e84bf2eaff3bffebb43a090c2cf",
+      "hash": "82d2c136274a27634ad4c52bb0e08b0d21f1d65f",
       "tags": [
         "interactive"
       ]
@@ -780,7 +780,7 @@
       "description": "It Colorful Cloth Ribbons",
       "author": "Bas Groothedde",
       "source": "https://codepen.io/ImagineProgramming/pen/BavevR",
-      "hash": "0f26a068432a62e39851ecf9cc50ff3601cf26b5",
+      "hash": "ce00976b067b511b019dd9b02394d66170895111",
       "tags": [
         "interactive"
       ]
@@ -792,7 +792,7 @@
       "description": "It looks like Windows Vista",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/MNVYdq",
-      "hash": "c92403e9afec5ceac0114524f92fa48bf362e943",
+      "hash": "d34a0a934c9f310eff5cd855497562056e5b5fc5",
       "parameters": [
         {
           "name": "walkingSpeed",
@@ -839,7 +839,7 @@
       "description": "Trapped particles with gradient connections",
       "author": "Bas Groothedde",
       "source": "https://codepen.io/ImagineProgramming/pen/qdZWag",
-      "hash": "40960e32d9b93385dafa136423f247ac0052ef7e",
+      "hash": "ddd47453572ef693236fb989d5bfe2c7bcdcfdfb",
       "tags": [
         "interactive"
       ]
@@ -851,7 +851,7 @@
       "description": "A sea of particles swimming in the galaxy",
       "author": "Bas Groothedde",
       "source": "https://codepen.io/ImagineProgramming/pen/KwVWmE",
-      "hash": "894e5492764d86116df9b89763b77b1a95b388c2"
+      "hash": "9851e4dd2429f4d2a450c3ff8fbffccfb58f7b4b"
     },
     {
       "id": "animation.26.gpu-particles",
@@ -860,7 +860,7 @@
       "description": "First Time GPGPU Particles",
       "author": "Tim Severien",
       "source": "https://codepen.io/timseverien/pen/rWdJZY",
-      "hash": "0eb187a410faa01cf3b90cd3ed9e78a92894b60b"
+      "hash": "770add3639628acd35aef59062105c2c9199f6db"
     },
     {
       "id": "animation.27.tron",
@@ -869,7 +869,7 @@
       "description": "LightCycles in Tron",
       "author": "DanDog",
       "source": "https://codepen.io/timseverien/pen/rWdJZY",
-      "hash": "a7bc68a17ca79968844ba519b7d8a7414b243b39",
+      "hash": "bf116a8f7ec7f9cbc10b5cc7c393688a07651dce",
       "parameters": [
         {
           "name": "turnRatio",
@@ -912,7 +912,7 @@
       "description": "Particles streaming through a noise flow field",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/wvPvjLX",
-      "hash": "5b38304d52ca15eb5ce015afe24fbcc6268daecc"
+      "hash": "536b96d459b08f3e4131d6438474c6d8cf48859a"
     },
     {
       "id": "animation.31.blooming-flower",
@@ -921,7 +921,7 @@
       "description": "A flower that slowly blooms and unfolds",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/qPrGbo",
-      "hash": "2927749a9b251e7a0c6a945e1ed9fc258512a028"
+      "hash": "9fd04f3e97c2d1f26fb6020ab0f9d79161c1c1cf"
     },
     {
       "id": "animation.32.canvas-blending-gradient-circles",
@@ -930,7 +930,7 @@
       "description": "Gradient circles blending into each other on a canvas",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/pomzqE",
-      "hash": "0b0308d676d0e6adbb30003f60cfa02fd50a50e0",
+      "hash": "a9924324b2d68b866b9b2b0eb7abd32ace177b4e",
       "tags": [
         "interactive"
       ]
@@ -942,7 +942,7 @@
       "description": "Pretty heavy, and not exactly true to real photography, but it's a start.",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/nYzapO",
-      "hash": "ed15e52d3ba63b324498617c57ce8f63a4457805",
+      "hash": "98ad625e1835e7aee6010e03641c91d057e309f5",
       "tags": [
         "interactive"
       ]
@@ -954,7 +954,7 @@
       "description": "Teams of coloured particles moving on a canvas",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/DdyGPB",
-      "hash": "c69c621a8084d8bc4a5339519d4775cd4358e51a"
+      "hash": "d386ae97bc856966e1d5eb229f636d7f37dc5191"
     },
     {
       "id": "animation.35.canvas-light-explosion",
@@ -963,7 +963,7 @@
       "description": "Click to clear and change hue.",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/Xdaavx",
-      "hash": "49bb33cdffcd2e953661742bc839348831beb22d",
+      "hash": "95a1241aa34782d0671ede0882636ce30e1e9c92",
       "tags": [
         "interactive"
       ]
@@ -975,7 +975,7 @@
       "description": "Engage",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/Vwxvbw",
-      "hash": "1d3340850a51949cf5f4465680e55cd271b4bb38",
+      "hash": "c7e8cbb2a4024fc2cd94b1adc5fce00fe4561cbb",
       "tags": [
         "interactive"
       ]
@@ -987,7 +987,7 @@
       "description": "Using Jonas Wagner's simplex noise JS implementation to create a vector flow field: https://github.com/jwagner/simplex-noise.js",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/zodPjd",
-      "hash": "cc4877aee384aa78d34196aadfd50b6e17880c45"
+      "hash": "a0c90cf7e1b770ed79a99d139c6de39aecd4d41c"
     },
     {
       "id": "animation.47.color-trails",
@@ -996,7 +996,7 @@
       "description": "Colourful trails drawn across the screen",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/GprWyw",
-      "hash": "8edf1548ab4f0e8d8ce48acb576e8e36f8a13e8d",
+      "hash": "75cffc511818325465cb7b8879adf384c6b45a8e",
       "tags": [
         "interactive"
       ]
@@ -1008,7 +1008,7 @@
       "description": "\n\nForked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderers](http://codepen.io/satchmorun/pen/yyVJxa/).",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/xbRqGz",
-      "hash": "e13ac9465b968709d4072f28b0600338c7b38636",
+      "hash": "61aaefeb75c52eb2f20e1b20073ef155083fd2d1",
       "tags": [
         "interactive"
       ]
@@ -1020,7 +1020,7 @@
       "description": "`#GrayScale_HintOfRainbow_CurvedLinesWeekend`",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/zGwqbq",
-      "hash": "5295ee81be54fc941425ca09df37ffc98ad6f07f"
+      "hash": "abf9f0e91256f1e429d9e47fe714bfc6df86521d"
     },
     {
       "id": "animation.50.sidelined",
@@ -1029,7 +1029,7 @@
       "description": "Side lines",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/rNvPvod",
-      "hash": "dfd4754f20c942333bd2000ce350d1dce80eead5"
+      "hash": "7cdc15d4a8a041ee9f582a58d0b0dd1efeb59d2a"
     },
     {
       "id": "animation.52.polyhedron-galaxy",
@@ -1038,7 +1038,7 @@
       "description": "Practicing with ThreeJS",
       "author": "Júlia Erő",
       "source": "https://codepen.io/planktone/pen/EPXMGj",
-      "hash": "9fcd1a83d9798ea4ec7976d5005b35ce0a03385f",
+      "hash": "b2c8fd39d015d7cb1f942602fd76dd6fdcb4befe",
       "tags": [
         "interactive"
       ]
@@ -1050,7 +1050,7 @@
       "description": "The odd twinkle",
       "author": "Jack Rugile",
       "source": "https://codepen.io/jackrugile/pen/BjBGoM",
-      "hash": "1f3287d72eaee22a64eae9999e3734d6aa9a980a"
+      "hash": "56a8e2a6d9dccc0684fbf134a1816a4659df2c93"
     },
     {
       "id": "animation.54.stars-galaxy",
@@ -1059,7 +1059,7 @@
       "description": "Stars Galaxy made for CodePen challenge. This Pen was realized using CSS with SASS. Stars are pseudo elements rotated and translated.",
       "author": "MenSeb",
       "source": "https://codepen.io/MenSeb/pen/yWJgeE",
-      "hash": "ce4d6c2dd5cfa1c65bdc3d75b670e2d7e4571ab1"
+      "hash": "f84abb005802459a2d672b6e2ca7d68d7e913c5b"
     },
     {
       "id": "animation.56.azimuthal-viscosity",
@@ -1068,7 +1068,7 @@
       "description": "Particles swirling in a viscous circular flow",
       "author": "Alex Andrix",
       "source": "https://codepen.io/alexandrix/pen/ZVewby",
-      "hash": "eadc48a463ce59de85b1dd5a92a8e6432ed13a3d"
+      "hash": "d6913e09ac5b21e7b4242d11144b9f88006f76f9"
     },
     {
       "id": "animation.57.browniandrix-noise",
@@ -1077,7 +1077,7 @@
       "description": "Working with a nanomechanics physicist. The dude told me about the nature of Brownian motion, so I made my own special version. Then I applied it to attractors, and each attractor is followed by its own baby particle, with a  set of viscosity and spring force. What we see is the particle babes motion.",
       "author": "Alex Andrix",
       "source": "https://codepen.io/alexandrix/pen/jdGBjW",
-      "hash": "bbcd571f7b2163a592a38331034f341ece18f6a4",
+      "hash": "71c923b984246addf5fe31b5eafc12f4e5c981da",
       "tags": [
         "interactive"
       ]
@@ -1089,7 +1089,7 @@
       "description": "Working with a nanomechanics physicist. The dude told me about the nature of Brownian motion, so I made my own special version.\nThen I applied it to attractors, and each attractor is followed by its own baby particle, with a  set of viscosity and spring force. What we see is the particle babes motion.",
       "author": "Alex Andrix",
       "source": "https://codepen.io/alexandrix/pen/VRaGKq",
-      "hash": "8c478cf2dd2bc82faec731202b1deacb9c8f9fb6",
+      "hash": "6fec1a1f5ad2ed6bdc38c82506edad8084fbbf4c",
       "tags": [
         "interactive"
       ]
@@ -1101,7 +1101,7 @@
       "description": "Vanishing point attractors",
       "author": "Alex Andrix",
       "source": "https://codepen.io/alexandrix/pen/OrpdNJ",
-      "hash": "246474afdc4e26b4f8cdce3f7075a180971921f0"
+      "hash": "2f28d6803894e0d627eeb169a6060977d2ddcf42"
     },
     {
       "id": "animation.60.digital-frontier",
@@ -1110,7 +1110,7 @@
       "description": "Dial me in",
       "author": "Ben Matthews",
       "source": "https://codepen.io/tsuhre/pen/YzjEBoG",
-      "hash": "52c7d858911c2d668d4987be5ca69bda4ef3f6e7"
+      "hash": "aa69770adc95c404579723b8a3ef80e6531f0d54"
     },
     {
       "id": "animation.61.cube",
@@ -1119,7 +1119,7 @@
       "description": "[Inspiration](https://twitter.com/beesandbombs/status/1562937289784844288). Dedicated to the memory of someone dear who passed away in January 2019. Missing you every day.",
       "author": "Ana Tudor",
       "source": "https://codepen.io/thebabydino/pen/OJvYZrx",
-      "hash": "abf0247900f6945086c1addf535d14546bdf1c1f"
+      "hash": "0af6ecb3971b34983cffae31687df62b3ea99801"
     },
     {
       "id": "animation.62.neural",
@@ -1128,7 +1128,7 @@
       "description": "Neural Glow",
       "author": "Ksenia Kondrashova",
       "source": "https://codepen.io/ksenia-k/pen/vYwgrWv",
-      "hash": "d3454b51e861772a5195f10381202bd03148f169",
+      "hash": "24b70b8dc9ab657cdbcbbc6745896593a64d3f1e",
       "tags": [
         "interactive"
       ]
@@ -1140,7 +1140,7 @@
       "description": "I'm in",
       "author": "Jared Stanley",
       "source": "https://codepen.io/ykob/pen/YewoRz",
-      "hash": "3ffadfc4369c49f418dd1d0f8b6c67bd6bd836ac",
+      "hash": "03f9fd98c9a26fc69ca08caddebfabfd26d6e667",
       "parameters": [
         {
           "name": "textColor",
@@ -1158,7 +1158,7 @@
       "description": "Howl's Moving Castle\n",
       "author": "Nathan Gordon",
       "source": "https://codepen.io/gordonnl/pen/RwOYEQ",
-      "hash": "b2f2e3eab1cb0ec6db1dd5ed0f10d8d3383eb098",
+      "hash": "6bd62f220e8b536d584b3807cef56a6129fa6f62",
       "tags": [
         "interactive"
       ]
@@ -1170,7 +1170,7 @@
       "description": "Cristal Lands",
       "author": "nskrgv",
       "source": "https://codepen.io/nskrgv/pen/PQzpKb",
-      "hash": "41cc63d8578e73477000458606fd03193228de1c",
+      "hash": "baf93be3d7424f9f849b18315f8f5443e9740c79",
       "tags": [
         "interactive"
       ]
@@ -1182,7 +1182,7 @@
       "description": "WebGL Fog",
       "author": "yoichi kobayashi",
       "source": "https://codepen.io/ykob/pen/YewoRz",
-      "hash": "eaa5d763ff85b90fef50f0d8768b97101dcd8952"
+      "hash": "88c7122e0572037bf6b676a896867a9fa7400eca"
     },
     {
       "id": "animation.67.fly-particle",
@@ -1191,7 +1191,7 @@
       "description": "Interactive particle animation",
       "author": "Yoichi Kobayashi",
       "source": "https://codepen.io/ykob",
-      "hash": "77270ad24ebe13c064ff5991fb969130240ca662",
+      "hash": "ac378206469ecbc78c4ea9573b64a0777b514ab8",
       "tags": [
         "interactive"
       ]
@@ -1203,7 +1203,7 @@
       "description": "RGB Wave",
       "author": "Yuki",
       "source": "https://codepen.io/Web_yuki1027/pen/yLgYpWM",
-      "hash": "01fde4d5e8328ed33b70c971a2bad096c1640802"
+      "hash": "0c4a16db0727ee525c225ad4d40bfff475a6933a"
     },
     {
       "id": "animation.69.bit-ocean",
@@ -1212,7 +1212,7 @@
       "description": "Bit Ocean",
       "author": "Griffin Moyer",
       "source": "https://codepen.io/gmoyer/pen/OxaObd",
-      "hash": "b5e8a2e8e556ba515589b6d98df1716ccde2d490"
+      "hash": "bdec103b425e2709f6ee1e22486445a981ccc6a1"
     },
     {
       "id": "animation.70.blur",
@@ -1221,7 +1221,7 @@
       "description": "Shift",
       "author": "tympanus",
       "source": "https://tympanus.net/Development/AmbientCanvasBackgrounds/index3.html",
-      "hash": "b222714fb09291a8200937b5e011ea280b7dd2c5",
+      "hash": "35637c9ac6f351a45f107bb1cf4ff7da42e95b61",
       "parameters": [
         {
           "name": "opacity",
@@ -1239,7 +1239,7 @@
       "description": "Interactive gradient",
       "author": "Ray Victor PRO",
       "source": "https://codepen.io/ray7551/pen/EbVmZd",
-      "hash": "dcfffe14989e0d3a59c68677a7f4ffdca1d40842",
+      "hash": "d0288e903837466a9969a4215cdff2d089c229de",
       "tags": [
         "interactive"
       ]
@@ -1251,7 +1251,7 @@
       "description": "RetroArch Menu Ribbon",
       "author": "Boris Šehovac",
       "source": "https://codepen.io/bsehovac/pen/jdawXK",
-      "hash": "ee7a4b286d3f206ba03fdb564818771652f16a2a",
+      "hash": "3ffd45ad16ce5c6e8a564c25cfea9a9ffed54836",
       "parameters": [
         {
           "name": "waveColor",
@@ -1269,7 +1269,7 @@
       "description": "Made with React and WebGL",
       "author": "Boris Šehovac",
       "source": "https://codepen.io/bsehovac/pen/MNOEVe",
-      "hash": "32db727ba1b0588cc06c1975a0eb3a650574ee90",
+      "hash": "bdddd592847159a9437f7e048e22e19e70a5a2da",
       "tags": [
         "interactive"
       ]
@@ -1281,7 +1281,7 @@
       "description": "Simple DVD screensaver implementation with requestAnimationFrame",
       "author": "Karl Saunders",
       "source": "https://codepen.io/Mobius1/pen/wGVveZ",
-      "hash": "425122bcb1060c7975e3bb20f4d1b731c4daa7af"
+      "hash": "183e4b5b0b16b8ccf4cf531a203d9359daf1d276"
     },
     {
       "id": "animation.75.hexagonal-truchet-10-print",
@@ -1290,7 +1290,7 @@
       "description": "Inspired by [Ben Matthews]",
       "author": "Dillon",
       "source": "https://codepen.io/Dillo/pen/qEWQgXW",
-      "hash": "2f8a9b15fbf71c1f31b00f8879ce7ce971ba639a",
+      "hash": "cb15295d6d6e0f9f62b7265803315298e9480b91",
       "parameters": [
         {
           "name": "screen_duration",
@@ -1311,7 +1311,7 @@
       "description": "Mouse vertical position controls pattern size when you click.",
       "author": "Dillon",
       "source": "https://codepen.io/Dillo/pen/LYvowrg",
-      "hash": "f9e850f6167e6eaf5a6e79495f26ac3152a3665b",
+      "hash": "3d5552b52fafa3aa1d6787c33907eff97f7842f3",
       "tags": [
         "interactive"
       ]
@@ -1323,7 +1323,7 @@
       "description": "Mouse vertical position controls pattern size when you click.  ",
       "author": "Dillon",
       "source": "https://codepen.io/Dillo/pen/poBXvgg",
-      "hash": "c7a2716cbb2c8453f7778d1366abd091e26ce5ac",
+      "hash": "63683ad66a9fa3970a96c2c43b18e17bcb9dc71c",
       "tags": [
         "interactive"
       ]
@@ -1335,7 +1335,7 @@
       "description": "Text animation with a shader in the background.",
       "author": "Matthias Hurrle",
       "source": "https://codepen.io/atzedent/pen/PwobBLM",
-      "hash": "10c1fbddc627ffe07fdfa7975cf946330954dd04",
+      "hash": "116fcde7b59d63de7503fda9fbf27c58069c2243",
       "tags": [
         "interactive"
       ]
@@ -1347,7 +1347,7 @@
       "description": "Flowing coloured ribbons on a canvas",
       "author": "Boris Šehovac",
       "source": "https://codepen.io/bsehovac/pen/LQVzxJ",
-      "hash": "70b9996fac5c2680f4a89d1b796b69db5c0d209a"
+      "hash": "ce35f3201a68d97158e95f2bed874dbe91c77b42"
     },
     {
       "id": "generator.79.more-columns",
@@ -1356,7 +1356,7 @@
       "description": "Randomly generated columns",
       "author": "Dillon",
       "source": "https://codepen.io/Dillo/pen/NPWbdMP",
-      "hash": "48ef3d8915603080bf54856ce2e84d70cab32591",
+      "hash": "0da582e85df7743cbacc67f721ccc0aec7777600",
       "tags": [
         "interactive",
         "columns",
@@ -1372,7 +1372,7 @@
       "description": "Particle Waves made with native WebGL shader",
       "author": "Boris Šehovac",
       "source": "https://codepen.io/bsehovac/pen/GPweQe",
-      "hash": "b81758159305e70a1b838193dc12933b026bc0fd",
+      "hash": "524666ffd51b54a6fe40f989633dc2d0673b5b80",
       "tags": [
         "interactive"
       ]
@@ -1384,7 +1384,7 @@
       "description": "The old Windows screensaver.",
       "author": "Lanny",
       "source": "https://codepen.io/lannymcnie/pen/PRZJab",
-      "hash": "9112b004f3b2d2fdd8846d49253345463c29ddf2",
+      "hash": "3541e16db4aac921814f9b37693b86c2b67756be",
       "tags": []
     },
     {
@@ -1394,7 +1394,7 @@
       "description": "Storm approaches",
       "author": "Liam Egan",
       "source": "https://codepen.io/shubniggurath/pen/BVKgJK",
-      "hash": "080bc67fd16374b728a3609c8506e597de4fdf5e",
+      "hash": "ed7163a51945de5cad7e81de86ce1c58dd4112fc",
       "tags": [
         "interactive"
       ]
@@ -1406,7 +1406,7 @@
       "description": "Tubes, again...",
       "author": "Kevin Levron",
       "source": "https://codepen.io/soju22/pen/JzzvbR",
-      "hash": "7ab037d0c364e455be827dcd1f37a05151e9e946",
+      "hash": "3562fba124a63eb1c9d5176f7193888a7e736692",
       "tags": [
         "interactive"
       ]
@@ -1418,7 +1418,7 @@
       "description": "Made with TroisJS",
       "author": "Kevin Levron",
       "source": "https://codepen.io/soju22/pen/JjEqebK",
-      "hash": "cec2714066ca9ee0b83f8000ff21858376e44e83",
+      "hash": "822f2314acdc3f2d32cb7c5f5cde3e547fdba226",
       "parameters": [
         {
           "name": "POINTS_COUNT",
@@ -1435,7 +1435,7 @@
       "description": "Inspired by [Ben Matthews]",
       "author": "Dillon",
       "source": "https://codepen.io/Dillo/pen/raBqEZy",
-      "hash": "df94d3917bf9ab3946dad5decff4144d82d3bf83",
+      "hash": "a383c5d872e558fe80641b1ac07c1a7816596444",
       "tags": [
         "interactive"
       ]
@@ -1447,7 +1447,7 @@
       "description": "Simulating noise variance",
       "author": "Sarah Drasner",
       "source": "https://codepen.io/sdras/pen/EgmOKV",
-      "hash": "bf06bb7c60767daece875b0da6a5c933e9bbe2c5"
+      "hash": "e6dc7cb48baaf6d8032da5d3f6c55f1e94e80e80"
     },
     {
       "id": "animation.87.point-sprites",
@@ -1456,7 +1456,7 @@
       "description": "WebGL randomly generated starfield",
       "author": "AzazelN28",
       "source": "https://codepen.io/AzazelN28/pen/zvXZQw",
-      "hash": "6fef2800f86fef1f9655307333574287899655ab",
+      "hash": "46d155d17ef71472282766b6214a9d0607c82900",
       "tags": [
         "interactive"
       ]
@@ -1468,7 +1468,7 @@
       "description": "Somethings fishy here! A fish tank animation with a variety of fish species and swimming speeds.",
       "author": "Scott Weaver",
       "source": "https://codepen.io/sweaver2112/pen/qBdZLMQ",
-      "hash": "17169fe1cf86ffc137ed76ea59557a9d2ea97538",
+      "hash": "217294ca9c87212be378b7885702734cc9020b52",
       "parameters": [
         {
           "name": "Presets",
@@ -1552,7 +1552,7 @@
       "description": "A shamrock of flowers, a celebration of the Irish spirit, history and spring.",
       "author": "Scott Weaver",
       "source": "https://codepen.io/sweaver2112/pen/MWyNYoq",
-      "hash": "6bd343c0dbdcb9f49cf01d3b1588f3bb36068ce5",
+      "hash": "55c13356cfd087c84df77f6e103f007f002d707b",
       "tags": [
         "interactive"
       ]
@@ -1564,7 +1564,7 @@
       "description": "Watch the aurora borealis dance across your screen.",
       "author": "Ibz",
       "source": "https://github.com/ibz0q/lovelace-bg-animation",
-      "hash": "4fb6e98e2f5c94bcd06a210d8a768ba8b56ddb8b",
+      "hash": "c8c05fc5d71a2a035adeab617ab5097a74c7be78",
       "parameters": [
         {
           "name": "speed",
@@ -1629,7 +1629,7 @@
       "description": "Dimensional blob slicing (Modified from Neuro by senia Kondrashova",
       "author": "Ibz",
       "source": "https://codepen.io/ksenia-k/pen/vYwgrWv",
-      "hash": "2663e5dcabd5c445dc50a0a9b487d7e1d662d362",
+      "hash": "e6711d60f5c7ae98c3e6a24b7bb39434ba60f569",
       "tags": [
         "interactive"
       ]
@@ -1641,7 +1641,7 @@
       "description": "Watch the aurora borealis dance across your screen. (Improved performance)",
       "author": "Ibz",
       "source": "https://github.com/ibz0q/lovelace-bg-animation",
-      "hash": "c2ecd6dff9ee379b19a2b782ec6cf0aa6fa3564b",
+      "hash": "d1f6dbe4f244fcc6304422cd2c64dfca58d9c5fb",
       "parameters": [
         {
           "name": "speed",
@@ -1691,7 +1691,7 @@
       "name": "Flow Gradient",
       "description": "Animated gradient blobs with Perlin flow field distortion, Voronoi displacement, Gaussian blur and film grain. Extracted from apollostudio.design.\n",
       "author": "Apollo Studio",
-      "hash": "5cf6def5d945213b867d2a94730086cec241fa23",
+      "hash": "440e18d8c5e0a52884a3ffba119e87cdb658ca12",
       "parameters": [
         {
           "name": "gradientColors",
@@ -1783,7 +1783,7 @@
       "name": "Flow Gradient (Focused)",
       "description": "Animated gradient orb concentrated in the top-right corner with Perlin flow field distortion, subtle Voronoi warping, Gaussian blur and film grain. Faithful recreation of apollostudio.design canvas effect.\n",
       "author": "Apollo Studio",
-      "hash": "5ee133465f8a6b646d214ceefc8ec8533b3a7626",
+      "hash": "62e00b66d8e90570706973469b9690408a673a82",
       "parameters": [
         {
           "name": "gradientColors",
@@ -1896,7 +1896,7 @@
       "name": "Digital Fabric",
       "description": "Slow drifting green wireframe waves",
       "author": "Pasithea0",
-      "hash": "2263fe41d3c954d7f32cc4c95219dc451ce1669f",
+      "hash": "2c73ac57630becf27b3955a11d12f72c7cbbd21e",
       "parameters": [
         {
           "name": "waveStrength",
@@ -2008,7 +2008,7 @@
       "name": "Sleep Waves",
       "description": "A Unicorn Studio ripple scene",
       "author": "Pasithea0",
-      "hash": "fdf8ec2a597b3f948727e0ad344bd85583384b05",
+      "hash": "49a59c8cba4c4c85d9a15bef7252811f31d3e3d8",
       "parameters": [
         {
           "name": "scale",
@@ -2069,7 +2069,7 @@
       "description": "Glowing particle DNA helix with bloom, from the DNA Capital website home scene.",
       "author": "DNA Capital",
       "source": "https://dnacapital.com/",
-      "hash": "f35c33e2f02b9a75a8f6dc1910a0cdca65f300aa",
+      "hash": "aa9154f1144e1de983ad45d0735c43951727eb13",
       "parameters": [
         {
           "name": "backgroundColor",
@@ -2148,7 +2148,7 @@
       "description": "Two to six colours that bleed into each other and slowly flow: across, diagonally, round or in rings. Optional smoke overlay that can fill the screen or fade in from a side, a corner or a drawn line.",
       "author": "DJSubterrain",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.100.colour-flow",
-      "hash": "37de29499c0d215dc260bde838d7dc6e566b6a13",
+      "hash": "6099146b215b87c1e8292e74bb4d7aca00cfe70b",
       "parameters": [
         {
           "name": "colours",

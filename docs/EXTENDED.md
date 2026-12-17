@@ -112,6 +112,21 @@ Supported params:
 `- id: animation.94.flow-gradient-focused`
 
 
+Supported params:
+- `gradientColors` - Array of gradient colors (2–8 colors). (defaults: `["#8BFFFF","#D9FF43","#EB73A0","#320072","#0156B9"]`)
+- `gradientSpeed` - Speed of the gradient scroll animation. (defaults: `0.16`)
+- `blobColor1` - Color of the first blob (ADD blend). (defaults: `#4AAEFF`)
+- `blobColor2` - Color of the second blob (OVERLAY blend). (defaults: `#FF2EBE`)
+- `focusX` - Horizontal center of the effect (0 = left, 1 = right). (defaults: `0.72`)
+- `focusY` - Vertical center of the effect (0 = top, 1 = bottom). (defaults: `0.38`)
+- `focusRadius` - Spread radius of the effect (0 = tiny, 1 = full canvas). (defaults: `0.55`)
+- `flowSpeed` - Speed of the Perlin flow field animation. (defaults: `0.25`)
+- `flowStrength` - Strength of the flow field distortion. (defaults: `1.81`)
+- `blurAmount` - Gaussian blur radius. (defaults: `3.62`)
+- `voronoiStrength` - Voronoi displacement strength (keep low for subtle warping). (defaults: `0.18`)
+- `grainAmount` - Film grain intensity (0–1). (defaults: `0.36`)
+- `backgroundColor` - Background color shown outside the effect. (defaults: `#0a0a14`)
+
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.94.flow-gradient-focused/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.94.flow-gradient-focused) - *Author: Apollo Studio* - Offline support? **Yes**
@@ -121,6 +136,18 @@ Supported params:
 
 `- id: animation.93.flow-gradient`
 
+
+Supported params:
+- `gradientColors` - Array of gradient colors (2–8 colors). (defaults: `["#8BFFFF","#D9FF43","#EB73A0","#320072","#0156B9"]`)
+- `gradientSpeed` - Speed of the gradient scroll animation. Higher = faster. (defaults: `0.16`)
+- `blobColor1` - Color of the first blob (blended with ADD). (defaults: `#4AAEFF`)
+- `blobColor2` - Color of the second blob (blended with OVERLAY). (defaults: `#FF2EBE`)
+- `flowSpeed` - Speed of the Perlin flow field animation. (defaults: `0.25`)
+- `flowStrength` - Strength of the flow field distortion (0 = no distortion). (defaults: `1.81`)
+- `blurAmount` - Gaussian blur radius. Higher = softer, dreamier look. (defaults: `3.62`)
+- `voronoiStrength` - Voronoi displacement strength. Higher = more cell-like warping. (defaults: `0.91`)
+- `grainAmount` - Film grain intensity (0–1). (defaults: `0.36`)
+- `backgroundColor` - Background color shown behind the effect. (defaults: `#000000`)
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.93.flow-gradient/screenshot.png)
@@ -265,7 +292,7 @@ Supported params:
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.80.particle-waves/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.80.particle-waves) - *Author: Boris Šehovac* - Offline support? **Yes**
 
-###  > animation.79.canvas-ribbons (Canvas Ribbons - )
+###  > animation.79.canvas-ribbons (Canvas Ribbons - Flowing coloured ribbons on a canvas)
 
 `- id: animation.79.canvas-ribbons`
 
@@ -389,7 +416,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.67.fly-particle/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.67.fly-particle) - *Author: Original Author* - Offline support? **Yes**
+[Live Preview](https://live-bg-animations.pages.dev/#animation.67.fly-particle) - *Author: Yoichi Kobayashi* - Offline support? **Yes**
 
 ###  > animation.66.fog-of-war (Fog of War - WebGL Fog)
 
@@ -486,7 +513,7 @@ Then I applied it to attractors, and each attractor is followed by its own baby 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.57.browniandrix-noise/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.57.browniandrix-noise) - *Author: Alex Andrix* - Offline support? **Yes**
 
-###  > animation.56.azimuthal-viscosity (Azimuthal Viscosity 3 - )
+###  > animation.56.azimuthal-viscosity (Azimuthal Viscosity 3 - Particles swirling in a viscous circular flow)
 
 `- id: animation.56.azimuthal-viscosity`
 
@@ -551,7 +578,7 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.48.colorful-wanderers/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.48.colorful-wanderers) - *Author: Jack Rugile* - Offline support? **Yes**
 
-###  > animation.47.color-trails (Color Trails - )
+###  > animation.47.color-trails (Color Trails - Colourful trails drawn across the screen)
 
 `- id: animation.47.color-trails`
 
@@ -587,7 +614,7 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.35.canvas-light-explosion/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.35.canvas-light-explosion) - *Author: Jack Rugile* - Offline support? **Yes**
 
-###  > animation.34.canvas-color-teams (Canvas Color Teams - )
+###  > animation.34.canvas-color-teams (Canvas Color Teams - Teams of coloured particles moving on a canvas)
 
 `- id: animation.34.canvas-color-teams`
 
@@ -605,7 +632,7 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.33.canvas-bokeh/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.33.canvas-bokeh) - *Author: Jack Rugile* - Offline support? **Yes**
 
-###  > animation.32.canvas-blending-gradient-circles (Canvas Blending Gradient Circles - )
+###  > animation.32.canvas-blending-gradient-circles (Canvas Blending Gradient Circles - Gradient circles blending into each other on a canvas)
 
 `- id: animation.32.canvas-blending-gradient-circles`
 
@@ -614,7 +641,7 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.32.canvas-blending-gradient-circles/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.32.canvas-blending-gradient-circles) - *Author: Jack Rugile* - Offline support? **Yes**
 
-###  > animation.31.blooming-flower (Blooming Flower - )
+###  > animation.31.blooming-flower (Blooming Flower - A flower that slowly blooms and unfolds)
 
 `- id: animation.31.blooming-flower`
 
@@ -623,7 +650,7 @@ Forked from [satchmorun](http://codepen.io/satchmorun/)'s Pen [Colorful Wanderer
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.31.blooming-flower/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#animation.31.blooming-flower) - *Author: Jack Rugile* - Offline support? **Yes**
 
-###  > animation.28.black-sand-flow-field-v2 (Black Sand Flow Field v2 - )
+###  > animation.28.black-sand-flow-field-v2 (Black Sand Flow Field v2 - Particles streaming through a noise flow field)
 
 `- id: animation.28.black-sand-flow-field-v2`
 

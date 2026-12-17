@@ -70,7 +70,7 @@ Replace Home Assistant's background with an animation! Preview all: [here](https
  - tympanus (1)
  - Griffin Moyer (1)
  - Yuki (1)
- - Original Author (1)
+ - Yoichi Kobayashi (1)
  - yoichi kobayashi (1)
  - nskrgv (1)
  - Nathan Gordon (1)
