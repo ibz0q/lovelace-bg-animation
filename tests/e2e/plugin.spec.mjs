@@ -130,6 +130,50 @@ test('clicking empty dashboard space switches the background, clicking a card do
   await expect(page.locator('#bg-animation-container iframe.lovelace-bg-animation')).toHaveCount(1, { timeout: 10_000 });
 });
 
+test('long sessions do not pile up frames, documents or listeners', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openDashboard(page);
+  await expect(page.locator(activeIframe)).toHaveCSS('opacity', '1');
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Performance.enable');
+  const metrics = async () => {
+    await cdp.send('HeapProfiler.collectGarbage');
+    const { metrics: m } = await cdp.send('Performance.getMetrics');
+    return Object.fromEntries(m.map((x) => [x.name, x.value]));
+  };
+  const tickerListeners = async () => {
+    const { result } = await cdp.send('Runtime.evaluate', { expression: 'document' });
+    const { listeners } = await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId });
+    return listeners.filter((l) => l.type === 'mediaTickerUpdate').length;
+  };
+  const before = await metrics();
+  const listenersBefore = await tickerListeners();
+
+  // 8 switches fired at once run one after another and end with a single iframe.
+  const startDraw = Number(await page.locator(activeFrame).getAttribute('data-draw-id'));
+  await page.evaluate(() => { for (let i = 0; i < 8; i++) window.bgMediaGovernor('forward'); });
+  await expect
+    .poll(async () => Number(await page.locator(activeFrame).getAttribute('data-draw-id')), { timeout: 90_000 })
+    .toBe(startDraw + 8);
+  await expect(page.locator('#bg-animation-container iframe.lovelace-bg-animation')).toHaveCount(1, { timeout: 10_000 });
+
+  // Home Assistant rebuilds cards on view changes; removed cards must drop their listener.
+  await page.evaluate(() => {
+    for (let i = 0; i < 20; i++) {
+      const card = document.createElement('lovelace-bg-animation');
+      card.setConfig({ type: 'custom:lovelace-bg-animation' });
+      document.body.appendChild(card);
+      card.hass = {};
+      card.remove();
+    }
+  });
+  expect(await tickerListeners()).toBe(listenersBefore);
+
+  const after = await metrics();
+  expect(after.Frames, 'removed background frames should be freed').toBeLessThanOrEqual(before.Frames + 1);
+  expect(after.Documents, 'removed background documents should be freed').toBeLessThanOrEqual(before.Documents + 2);
+});
+
 test('relays hover and scroll input into the background', async ({ page }) => {
   await openDashboard(page);
   const iframe = page.locator(activeIframe);

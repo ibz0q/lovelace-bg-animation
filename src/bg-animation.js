@@ -378,8 +378,18 @@ function toggleLovelaceStyle(state) {
   togglePanelBackground(state);
 }
 
-async function processBackgroundFrame(packageConfig, packageManifest) {
+// One swap at a time: overlapping swaps (quick clicks, redraw timers) could leave extra iframes behind.
+let frameSwapChain = Promise.resolve(), frameSwapsPending = 0, frameDrawSeq = 0;
+function processBackgroundFrame(packageConfig, packageManifest) {
+  frameSwapsPending++;
+  const run = frameSwapChain.then(() => swapBackgroundFrame(packageConfig, packageManifest)).finally(() => frameSwapsPending--);
+  frameSwapChain = run.catch(() => { });
+  return run;
+}
+
+async function swapBackgroundFrame(packageConfig, packageManifest) {
   isDebug ? console.log("processBackgroundFrame: Called") : null;
+  const drawId = String(++frameDrawSeq);
   const createIframe = (containerElement) => {
     const iframeElement = document.createElement('iframe');
     iframeElement.frameborder = "0";
@@ -435,6 +445,7 @@ async function processBackgroundFrame(packageConfig, packageManifest) {
     inactiveFrame.setAttribute('data-frame-active', 'true');
     // could go further, check if data-frame-id exist and new param for redraw - check if matches and break
     inactiveFrame.setAttribute('data-package-id', packageConfig.id);
+    inactiveFrame.dataset.drawId = drawId;
     iframeElm.style.opacity = '1';
     if (activeFrame) {
       isDebug ? console.log("processBackgroundFrame: Found active frame") : null;
@@ -457,7 +468,8 @@ async function processBackgroundFrame(packageConfig, packageManifest) {
   if (packageConfig?.redraw !== false && packageConfig.redraw > 500) {
     isDebug ? console.log("processBackgroundFrame: Setting up redraw for " + packageConfig.id + " ms") : null;
     setTimeout(() => {
-      let currentFrame = Array.from(lovelaceUI.frameContainers).find(frame => frame.getAttribute('data-frame-active') == 'true' && frame.getAttribute('data-package-id') == packageConfig.id);
+      // Only the latest draw redraws, so coming back to this background can't start a second timer chain.
+      let currentFrame = Array.from(lovelaceUI.frameContainers).find(frame => frame.getAttribute('data-frame-active') == 'true' && frame.dataset.drawId == drawId);
       if (currentFrame) {
         processBackgroundFrame(packageConfig, packageManifest);
       }
@@ -550,7 +562,7 @@ function installClickSwitch() {
   clickSwitchInstalled = true;
   window.addEventListener('click', (event) => {
     const mode = rootPluginConfig?.interaction?.click;
-    if (!mode || !event.isTrusted || event.button !== 0 || !isBackgroundClick(event)) return;
+    if (!mode || !event.isTrusted || event.button !== 0 || frameSwapsPending > 0 || !isBackgroundClick(event)) return;
     isDebug ? console.log("click switch: " + mode) : null;
     window.bgMediaGovernor(mode === 'random' ? 'random' : 'forward');
   }, { capture: true, passive: true });
@@ -1091,6 +1103,7 @@ class LovelaceBgAnimation extends HTMLElement {
   }
 
   connectedCallback() {
+    if (this._onTicker) document.addEventListener('mediaTickerUpdate', this._onTicker);
     const styleElement = document.getElementById('lovelace-bg-animation-rootStyle');
     if (!styleElement) {
       const newStyleElement = document.createElement('style');
@@ -1098,6 +1111,10 @@ class LovelaceBgAnimation extends HTMLElement {
       newStyleElement.textContent = this.styles;
       document.head.appendChild(newStyleElement);
     }
+  }
+  disconnectedCallback() {
+    // Home Assistant rebuilds cards on view changes and edits; a listener left on document keeps every old card alive.
+    if (this._onTicker) document.removeEventListener('mediaTickerUpdate', this._onTicker);
   }
   getCardConfig() {
     return {
@@ -1129,7 +1146,7 @@ class LovelaceBgAnimation extends HTMLElement {
           });
         });
 
-        document.addEventListener('mediaTickerUpdate', (e) => {
+        this._onTicker = (e) => {
           let packageConfig = e.detail.message.packageConfig;
           let packageManifest = e.detail.message.packageManifest;
           let cardConfig = this.getCardConfig();
@@ -1152,7 +1169,8 @@ class LovelaceBgAnimation extends HTMLElement {
           var tickerLength = tickerSelector.offsetWidth;
           var timeTaken = tickerLength / cardConfig?.ticker?.speed ?? 60;
           tickerSelector.style.animationDuration = timeTaken + "s";
-        });
+        };
+        if (this.isConnected) document.addEventListener('mediaTickerUpdate', this._onTicker);
 
       }
     }
