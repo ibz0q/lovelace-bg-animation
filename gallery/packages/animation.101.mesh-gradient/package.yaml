@@ -188,7 +188,7 @@ template: |
     vec3 lab = acc / wsum;
     // mixing opposite hues shrinks saturation; restore the blended colours' own saturation so the middle stays vivid
     float c = length(lab.yz);
-    if (c > 1e-4) lab.yz *= (chroma / wsum) / c;
+    lab.yz *= min((chroma / wsum) / max(c, 1e-4), 1.8);
 
     // soft light folds, like layered silk catching the light
     float f = sin((w.x * 1.3 + w.y * 2.1) * 3.0 + fbm(w * 1.6 + t * 0.05) * 6.0 - t * 0.25);
