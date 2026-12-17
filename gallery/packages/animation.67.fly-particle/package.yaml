@@ -2,8 +2,8 @@ version: v1
 metadata:
   name: Fly Particle
   description: Interactive particle animation
-  author: Original Author
-  source: Original Source
+  author: Yoichi Kobayashi
+  source: https://codepen.io/ykob
   tags:
     - interactive
 helpers:
@@ -253,7 +253,7 @@ template: >
           gl_FragColor = vec4(color, 0.4 * start);
         }
       </script>
-      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/84/three.min.js}}"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js}}"></script>
       <script id="rendered-js">
         class PhysicsRenderer {
           constructor(

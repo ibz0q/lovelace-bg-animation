@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Canvas Ribbons
-  description: ""
+  description: Flowing coloured ribbons on a canvas
   author: Boris Šehovac
   source: https://codepen.io/bsehovac/pen/LQVzxJ
 helpers:

@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Canvas Color Teams
-  description: ""
+  description: Teams of coloured particles moving on a canvas
   author: Jack Rugile
   source: https://codepen.io/jackrugile/pen/DdyGPB
 helpers:

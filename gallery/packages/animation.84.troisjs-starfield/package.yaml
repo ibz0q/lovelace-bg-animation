@@ -8,7 +8,7 @@ parameters:
   - name: POINTS_COUNT
     default: 30000
     description: Number of points
-    type: string
+    type: number
 helpers:
   insert_baseurl: true
 template: >

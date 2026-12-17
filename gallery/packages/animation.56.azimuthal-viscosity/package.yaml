@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Azimuthal Viscosity 3
-  description: ""
+  description: Particles swirling in a viscous circular flow
   author: Alex Andrix
   source: https://codepen.io/alexandrix/pen/ZVewby
 helpers:

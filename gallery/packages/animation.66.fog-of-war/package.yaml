@@ -37,7 +37,7 @@ template: >
     </head>
     <body>
       <canvas class="p-canvas-webgl" id="canvas-webgl"></canvas>
-      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/86/three.min.js}}"></script>
+      <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js}}"></script>
       <script>
         const debounce = (callback, duration) => {
           var timer;

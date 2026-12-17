@@ -25,7 +25,7 @@ parameters:
     description: Number of fish groups
     type: string
   - name: SingleFishOnly
-    default: "false"
+    default: false
     description: Only single fish
     type: boolean
   - name: MaxPerSchool
