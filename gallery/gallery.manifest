@@ -468,6 +468,241 @@
       ]
     },
     {
+      "id": "application.2.apple-tv-screensavers",
+      "version": "v1",
+      "name": "Apple TV Screensavers",
+      "description": "Apple's Aerial screensaver videos (landscapes, cities, underwater, Earth from space) streamed live from Apple's own feed through HomieProxy, with location captions and category filters",
+      "author": "Ibz",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation",
+      "hash": "a9fe51d27898e16082ebf0a689d217858abacc10",
+      "parameters": [
+        {
+          "name": "proxyUrl",
+          "default": "",
+          "description": "Your HomieProxy endpoint, e.g. /api/homie_proxy/apple-tv (same Home Assistant) or a full URL to a standalone HomieProxy. Leave empty to load everything directly from Apple - that only works on devices that trust Apple's certificate authority (Apple devices, or ones where you installed Apple's root certificate).",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "proxyToken",
+          "default": "",
+          "description": "Access token of that HomieProxy endpoint (not needed when proxyUrl is empty).",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "signUrls",
+          "default": "auto",
+          "description": "Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin.",
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "feed",
+          "default": "tvos",
+          "description": "Which Apple feed to use. 'tvos' = newest tvOS feed (1080p H.264, plays in every browser), discovered from the community feed list with a pinned tvOS 26 fallback. 'macos' = newest macOS feed, discovered from Apple's own configuration file (4K HEVC, needs a device that can decode HEVC). 'custom' = the URL in feedUrl.",
+          "type": "string",
+          "enum": [
+            "tvos",
+            "macos",
+            "custom"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "feedUrl",
+          "default": "",
+          "description": "Only for feed 'custom' - URL of an Apple resources .tar or entries.json.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "quality",
+          "default": "1080-H264",
+          "description": "Preferred video variant. Falls back to the closest available one. 1080-H264 is the most compatible; the HEVC (SDR/HDR/4K) variants need hardware HEVC support.",
+          "type": "string",
+          "enum": [
+            "1080-H264",
+            "1080-SDR",
+            "1080-HDR",
+            "4K-SDR",
+            "4K-HDR",
+            "4K-SDR-240FPS"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "categories",
+          "default": [],
+          "description": "Only play these categories, e.g. [Landscape, Underwater]. Names as Apple shows them (Landscape, Cityscape, Underwater, Earth) in English or in the chosen language. Empty = all.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "subcategories",
+          "default": [],
+          "description": "Only play these places, e.g. [Hawaii, Iceland, London]. Empty = all.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "include",
+          "default": [],
+          "description": "Only play videos whose name contains one of these words, e.g. [Night, Aurora]. Empty = all.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "exclude",
+          "default": [],
+          "description": "Never play videos whose name, place or category contains one of these words.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "appleShuffleOnly",
+          "default": true,
+          "description": "Only use the videos Apple includes in its own shuffle (about 100 of 139 on tvOS). Videos outside it are still played when you name them in subcategories or include. Set false to use every video.",
+          "type": "boolean",
+          "behavior": "environment"
+        },
+        {
+          "name": "order",
+          "default": "shuffle",
+          "description": "Play order.",
+          "type": "string",
+          "enum": [
+            "shuffle",
+            "sequence"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "clipDuration",
+          "default": 0,
+          "description": "Seconds to show each video before moving on. 0 = play each video to the end.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "randomStart",
+          "default": false,
+          "description": "Start each video at a random point instead of the beginning.",
+          "type": "boolean",
+          "behavior": "environment"
+        },
+        {
+          "name": "transitionDuration",
+          "default": 2000,
+          "description": "Crossfade between videos in milliseconds.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "playbackRate",
+          "default": 1,
+          "description": "Playback speed (0.25 - 2).",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "fit",
+          "default": "cover",
+          "description": "How the video fills the screen.",
+          "type": "string",
+          "enum": [
+            "cover",
+            "contain",
+            "fill"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "showTitle",
+          "default": true,
+          "description": "Show the video's name and place.",
+          "type": "boolean",
+          "behavior": "environment"
+        },
+        {
+          "name": "showCaptions",
+          "default": true,
+          "description": "Show Apple's location captions (e.g. 'Over Mongolia traveling toward China') as the video plays.",
+          "type": "boolean",
+          "behavior": "environment"
+        },
+        {
+          "name": "textPosition",
+          "default": "bottom-left",
+          "description": "Where the title and captions appear.",
+          "type": "string",
+          "enum": [
+            "bottom-left",
+            "bottom-right",
+            "top-left",
+            "top-right"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "textColor",
+          "default": "#ffffff",
+          "description": "Colour of the title and captions.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "textScale",
+          "default": 1,
+          "description": "Size multiplier for the title and captions.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "language",
+          "default": "en",
+          "description": "Language for names and captions (Apple's codes, e.g. en, en_GB, de, fr, es, it, ja, zh_CN, nl, pt_BR). Falls back to English.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "refreshHours",
+          "default": 24,
+          "description": "How often to re-check Apple's feed for new videos. The video list is cached in the browser in between.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "skipTlsChecks",
+          "default": "cert_authority",
+          "description": "Passed to HomieProxy as skip_tls_checks. Apple's video host uses Apple's own certificate authority, so 'cert_authority' is needed.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "backgroundColor",
+          "default": "#000000",
+          "description": "Colour shown while the first video loads.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "video",
+        "aerial",
+        "apple",
+        "screensaver",
+        "homie-proxy"
+      ]
+    },
+    {
       "id": "generator.2.knots",
       "version": "v1",
       "name": "Knots",

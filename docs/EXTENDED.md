@@ -4,7 +4,7 @@
 
 This file is generated through an Github Action, if any of the image previews do not load. There is an issue with the action.  
 
-## All backgrounds (89 total) - Newest first
+## All backgrounds (90 total) - Newest first
 
 
 
@@ -981,6 +981,43 @@ Supported params:
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/generator.1.svg-wave/screenshot.png)
 [Live Preview](https://live-bg-animations.pages.dev/#generator.1.svg-wave) - *Author: Fabio Ottaviani* - Offline support? **Yes**
+
+###  > application.2.apple-tv-screensavers (Apple TV Screensavers - Apple's Aerial screensaver videos (landscapes, cities, underwater, Earth from space) streamed live from Apple's own feed through HomieProxy, with location captions and category filters)
+
+`- id: application.2.apple-tv-screensavers`
+
+
+Supported params:
+- `proxyUrl` - Your HomieProxy endpoint, e.g. /api/homie_proxy/apple-tv (same Home Assistant) or a full URL to a standalone HomieProxy. Leave empty to load everything directly from Apple - that only works on devices that trust Apple's certificate authority (Apple devices, or ones where you installed Apple's root certificate). (defaults: ``)
+- `proxyToken` - Access token of that HomieProxy endpoint (not needed when proxyUrl is empty). (defaults: ``)
+- `signUrls` - Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin. (defaults: `auto`)
+- `feed` - Which Apple feed to use. 'tvos' = newest tvOS feed (1080p H.264, plays in every browser), discovered from the community feed list with a pinned tvOS 26 fallback. 'macos' = newest macOS feed, discovered from Apple's own configuration file (4K HEVC, needs a device that can decode HEVC). 'custom' = the URL in feedUrl. (defaults: `tvos`)
+- `feedUrl` - Only for feed 'custom' - URL of an Apple resources .tar or entries.json. (defaults: ``)
+- `quality` - Preferred video variant. Falls back to the closest available one. 1080-H264 is the most compatible; the HEVC (SDR/HDR/4K) variants need hardware HEVC support. (defaults: `1080-H264`)
+- `categories` - Only play these categories, e.g. [Landscape, Underwater]. Names as Apple shows them (Landscape, Cityscape, Underwater, Earth) in English or in the chosen language. Empty = all. (defaults: `[]`)
+- `subcategories` - Only play these places, e.g. [Hawaii, Iceland, London]. Empty = all. (defaults: `[]`)
+- `include` - Only play videos whose name contains one of these words, e.g. [Night, Aurora]. Empty = all. (defaults: `[]`)
+- `exclude` - Never play videos whose name, place or category contains one of these words. (defaults: `[]`)
+- `appleShuffleOnly` - Only use the videos Apple includes in its own shuffle (about 100 of 139 on tvOS). Videos outside it are still played when you name them in subcategories or include. Set false to use every video. (defaults: `true`)
+- `order` - Play order. (defaults: `shuffle`)
+- `clipDuration` - Seconds to show each video before moving on. 0 = play each video to the end. (defaults: `0`)
+- `randomStart` - Start each video at a random point instead of the beginning. (defaults: `false`)
+- `transitionDuration` - Crossfade between videos in milliseconds. (defaults: `2000`)
+- `playbackRate` - Playback speed (0.25 - 2). (defaults: `1`)
+- `fit` - How the video fills the screen. (defaults: `cover`)
+- `showTitle` - Show the video's name and place. (defaults: `true`)
+- `showCaptions` - Show Apple's location captions (e.g. 'Over Mongolia traveling toward China') as the video plays. (defaults: `true`)
+- `textPosition` - Where the title and captions appear. (defaults: `bottom-left`)
+- `textColor` - Colour of the title and captions. (defaults: `#ffffff`)
+- `textScale` - Size multiplier for the title and captions. (defaults: `1`)
+- `language` - Language for names and captions (Apple's codes, e.g. en, en_GB, de, fr, es, it, ja, zh_CN, nl, pt_BR). Falls back to English. (defaults: `en`)
+- `refreshHours` - How often to re-check Apple's feed for new videos. The video list is cached in the browser in between. (defaults: `24`)
+- `skipTlsChecks` - Passed to HomieProxy as skip_tls_checks. Apple's video host uses Apple's own certificate authority, so 'cert_authority' is needed. (defaults: `cert_authority`)
+- `backgroundColor` - Colour shown while the first video loads. (defaults: `#000000`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/application.2.apple-tv-screensavers/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#application.2.apple-tv-screensavers) - *Author: Ibz* - Offline support? **Yes**
 
 ###  > application.1.media-background (Media Background - Media slideshow with various transition effects (Supports images and videos))
 

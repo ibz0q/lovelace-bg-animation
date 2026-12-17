@@ -40,7 +40,7 @@ Replace Home Assistant's background with an animation! Preview all: [here](https
 </tr>
 </table>
 
-[See all 89 backgrounds with previews](docs/EXTENDED.md)
+[See all 90 backgrounds with previews](docs/EXTENDED.md)
 <!-- latest-backgrounds:end -->
 
  
@@ -49,10 +49,10 @@ Replace Home Assistant's background with an animation! Preview all: [here](https
  - Jack Rugile (13)
  - Ben Matthews (8)
  - Dillon (6)
+ - Ibz (5)
  - Alex Andrix (5)
  - Bas Groothedde (5)
  - Matei Copot (5)
- - Ibz (4)
  - Boris Šehovac (4)
  - Pasithea0 (2)
  - Apollo Studio (2)
