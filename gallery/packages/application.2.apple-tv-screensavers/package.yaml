@@ -23,15 +23,6 @@ parameters:
     description: Access token of that HomieProxy endpoint (not needed when proxyUrl is empty).
     type: string
     behavior: environment
-  - name: signUrls
-    default: auto
-    description: Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin or is a Home Assistant HomieProxy path (/api/homie_proxy/...) at another address of it.
-    type: string
-    enum:
-      - auto
-      - always
-      - never
-    behavior: environment
   - name: feed
     default: tvos
     description: Which Apple feed to use. 'tvos' = newest tvOS feed (1080p H.264, plays in every browser), discovered from the community feed list with a pinned tvOS 26 fallback. 'macos' = newest macOS feed, discovered from Apple's own configuration file (4K HEVC, needs a device that can decode HEVC). 'custom' = the URL in feedUrl.
@@ -130,6 +121,16 @@ parameters:
     description: Show Apple's location captions (e.g. 'Over Mongolia traveling toward China') as the video plays.
     type: boolean
     behavior: environment
+  - name: textFadeAfter
+    default: 0
+    description: Fade the title and each caption out after this many seconds. 0 keeps them on screen.
+    type: number
+    behavior: environment
+  - name: textFadeDuration
+    default: 1200
+    description: How long the title and captions take to fade in and out, in milliseconds.
+    type: number
+    behavior: environment
   - name: textPosition
     default: bottom-left
     description: Where the title and captions appear.
@@ -204,6 +205,8 @@ template: |
     #status h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
     #status code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
     #status .muted { opacity: .7; font-size: 13px; }
+    #status .howto { position: static; opacity: 1; transition: none; object-fit: contain; height: auto; display: block; width: min(480px, 80vw); aspect-ratio: 4 / 3; margin: 12px auto; border-radius: 10px; background: #111418; }
+    #status details { margin-top: 8px; } #status summary { cursor: pointer; font-weight: 600; opacity: .9; }
     #status .spin { width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%;
       animation: r 1s linear infinite; display: inline-block; vertical-align: -5px; margin-right: 10px; }
     @keyframes r { to { transform: rotate(360deg); } }
@@ -231,7 +234,6 @@ template: |
     const cfg = {
       proxyUrl: String(P("proxyUrl", "")).trim(),
       proxyToken: String(P("proxyToken", "")).trim(),
-      signUrls: String(P("signUrls", "auto")),
       feed: String(P("feed", "tvos")),
       feedUrl: String(P("feedUrl", "")).trim(),
       quality: String(P("quality", "1080-H264")),
@@ -249,6 +251,8 @@ template: |
       showTitle: P("showTitle", true) !== false && P("showTitle", true) !== "false",
       showCaptions: P("showCaptions", true) !== false && P("showCaptions", true) !== "false",
       textPosition: String(P("textPosition", "bottom-left")),
+      textFadeAfter: Math.max(0, Number(P("textFadeAfter", 0)) || 0),
+      textFade: Math.max(0, Number(P("textFadeDuration", 1200)) || 0),
       textColor: String(P("textColor", "#ffffff")),
       textScale: Number(P("textScale", 1)) || 1,
       language: String(P("language", "en")),
@@ -272,6 +276,16 @@ template: |
       status.classList.add("show");
     };
     const hideStatus = () => status.classList.remove("show");
+    // A short screen recording of creating a HomieProxy endpoint, shipped with this package.
+    const HOWTO_VIDEO = "{{ env: basePath }}homieproxy-setup.webm";
+    const sayWithHowTo = (summary, body) => {
+      if (HOWTO_VIDEO.includes("{{")) return say(summary, body);   // template not processed: no package path
+      card.innerHTML = `<h1>Set up HomieProxy</h1>` +
+        `<video class="howto" src="${HOWTO_VIDEO}" autoplay muted loop playsinline></video>` +
+        `<details><summary>${esc(summary)}</summary>${body || ""}</details>`;
+      card.querySelector("video").addEventListener("error", (e) => e.target.remove());
+      status.classList.add("show");
+    };
 
     // ── Direct or proxied ─────────────────────────────────────────────────
     // No proxyUrl → talk to Apple directly. Apple's video host sends CORS
@@ -306,13 +320,7 @@ template: |
     // <video> and fetch() requests don't carry Home Assistant's login token.
     const canSign = !!(hass && typeof hass.callWS === "function" &&
       (proxyBase.origin === origin || proxyBase.pathname.startsWith("/api/homie_proxy/")));
-    const wantSign = !direct && (cfg.signUrls === "always" || (cfg.signUrls === "auto" && canSign));
-    if (!direct && cfg.signUrls === "always" && !canSign) {
-      say("Can't sign proxy URLs", `<p><code>signUrls: always</code> is set, but no Home Assistant session is available ` +
-        `here or the proxy is on another origin. Use <code>signUrls: auto</code> or turn off ` +
-        `<i>Require Home Assistant authentication</i> on the HomieProxy endpoint.</p>`);
-      return;
-    }
+    const wantSign = !direct && canSign;
 
     const proxied = async (target, extra = {}, expires = 86400) => {
       if (direct) return target;
@@ -533,11 +541,13 @@ template: |
         if (err && (err.network || err.decode === false)) return `<p>Couldn't reach Apple directly from this browser.</p>` + SETUP_ADVICE;
       }
       if (s === 401) return `<p>HomieProxy rejected the request (<b>401</b>). Check <code>proxyToken</code>. ` +
-        `If the endpoint has <i>Require Home Assistant authentication</i> on, leave <code>signUrls: auto</code>, open this dashboard in Home Assistant, and make sure <code>proxyUrl</code> points at this same Home Assistant (<code>/api/homie_proxy/your-endpoint</code> is simplest).</p>`;
+        `If the endpoint has <i>Require Home Assistant authentication</i> on, open this dashboard in Home Assistant and make sure <code>proxyUrl</code> points at this same Home Assistant (<code>/api/homie_proxy/your-endpoint</code> is simplest).</p>`;
       if (s === 403) return `<p>HomieProxy blocked the request (<b>403</b>). Add these to the endpoint's <i>Allowed hostnames</i>: ` +
         `<code>sylvan.apple.com</code>, <code>configuration.apple.com</code>, <code>gist.githubusercontent.com</code>, and check its outbound mode is <code>external</code> or <code>any</code>.</p>`;
       if (s === 404) return `<p>No HomieProxy endpoint at <code>${esc(proxyBase.pathname)}</code> (<b>404</b>). Check <code>proxyUrl</code>.</p>`;
       if (s === 502 || s === 504) return `<p>HomieProxy could not reach Apple (<b>${s}</b>). Check the Home Assistant host has internet access.</p>`;
+      if (err && err.network) return `<p>Couldn't reach HomieProxy at <code>${esc(proxyBase.origin + proxyBase.pathname)}</code>. ` +
+        `Check <code>proxyUrl</code>, and that this device can reach that address.</p>`;
       return `<p>${esc(err && err.message || err)}</p>`;
     }
 
@@ -562,16 +572,25 @@ template: |
     // ── Player: two <video> elements, crossfading ─────────────────────────
     let idx = -1, active = 0, failures = 0, advanceTimer = null, captionTimer = null, lastCaption = "";
     const titleEl = $("title"), captionEl = $("caption");
+    for (const el of [titleEl, captionEl]) el.style.transitionDuration = cfg.textFade + "ms";
+    // textFadeAfter: each time the title or a caption appears, fade it out again after that many seconds.
+    const fadeTimers = new Map();
+    const showText = (el) => {
+      el.classList.add("on");
+      clearTimeout(fadeTimers.get(el));
+      if (cfg.textFadeAfter > 0) fadeTimers.set(el, setTimeout(() => el.classList.remove("on"), cfg.textFadeAfter * 1000));
+    };
+    const hideText = (el) => { clearTimeout(fadeTimers.get(el)); el.classList.remove("on"); };
 
     function showTitle(v) {
-      titleEl.classList.remove("on");
-      captionEl.classList.remove("on");
+      hideText(titleEl);
+      hideText(captionEl);
       lastCaption = "";
       if (!cfg.showTitle) return;
       setTimeout(() => {
         titleEl.querySelector("b").textContent = v.name;
         titleEl.querySelector("span").textContent = [v.subs[0]?.name, v.cats[0]?.name].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(" · ");
-        titleEl.classList.add("on");
+        showText(titleEl);
       }, Math.min(1200, cfg.transition));
     }
 
@@ -583,8 +602,8 @@ template: |
         for (const [t, txt] of v.pois) if (el.currentTime >= t) cur = txt;
         if (cur !== lastCaption) {
           lastCaption = cur;
-          captionEl.classList.remove("on");
-          setTimeout(() => { captionEl.textContent = cur; if (cur) captionEl.classList.add("on"); }, 600);
+          hideText(captionEl);
+          setTimeout(() => { captionEl.textContent = cur; if (cur) showText(captionEl); }, Math.min(600, cfg.textFade / 2));
         }
       }, 500);
     }
@@ -596,7 +615,9 @@ template: |
         try { r = await fetch(url, { headers: { Range: "bytes=0-1" }, cache: "no-store" }); }
         catch (e) { const n = new Error(e.message || "network error"); n.network = true; n.target = url; return n; }
         if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; return e; }
-        return new Error(`${direct ? "Apple's server is reachable" : "The proxy works"}, but this browser can't decode the video. Try quality: 1080-H264.`);
+        const d = new Error(`${direct ? "Apple's server is reachable" : "The proxy works"}, but this browser can't decode the video. Try quality: 1080-H264.`);
+        d.decode = true;
+        return d;
       } catch (e) { return e; }
     }
 
@@ -621,7 +642,9 @@ template: |
         failures++;
         console.warn("[apple-tv] could not play", v.name, e);
         if (failures >= Math.min(3, playlist.length)) {
-          say("Videos won't play", explain(await diagnose(v)));
+          const why = await diagnose(v);
+          // A decoding problem isn't fixed by HomieProxy, so that one keeps the plain card.
+          (why && why.decode ? say : sayWithHowTo)("Videos won't play", explain(why));
           return;
         }
         return playNext();
