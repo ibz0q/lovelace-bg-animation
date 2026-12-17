@@ -1,0 +1,624 @@
+version: v1
+metadata:
+  name: Apple TV Screensavers
+  description: Apple's Aerial screensaver videos (landscapes, cities, underwater, Earth from space) streamed live from Apple's own feed through HomieProxy, with location captions and category filters
+  author: Ibz
+  source: https://github.com/ibz0q/lovelace-bg-animation
+  tags:
+    - video
+    - aerial
+    - apple
+    - screensaver
+    - homie-proxy
+helpers:
+  insert_baseurl: false
+parameters:
+  - name: proxyUrl
+    default: ""
+    description: Your HomieProxy endpoint, e.g. /api/homie_proxy/apple-tv (same Home Assistant) or a full URL to a standalone HomieProxy. Required - Apple serves these videos with a certificate browsers do not trust, so they must go through the proxy.
+    type: string
+    behavior: environment
+  - name: proxyToken
+    default: ""
+    description: Access token of that HomieProxy endpoint.
+    type: string
+    behavior: environment
+  - name: signUrls
+    default: auto
+    description: Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin.
+    type: string
+    enum:
+      - auto
+      - always
+      - never
+    behavior: environment
+  - name: feed
+    default: tvos
+    description: Which Apple feed to use. 'tvos' = newest tvOS feed (1080p H.264, plays in every browser), discovered from the community feed list with a pinned tvOS 26 fallback. 'macos' = newest macOS feed, discovered from Apple's own configuration file (4K HEVC, needs a device that can decode HEVC). 'custom' = the URL in feedUrl.
+    type: string
+    enum:
+      - tvos
+      - macos
+      - custom
+    behavior: environment
+  - name: feedUrl
+    default: ""
+    description: Only for feed 'custom' - URL of an Apple resources .tar or entries.json.
+    type: string
+    behavior: environment
+  - name: quality
+    default: 1080-H264
+    description: Preferred video variant. Falls back to the closest available one. 1080-H264 is the most compatible; the HEVC (SDR/HDR/4K) variants need hardware HEVC support.
+    type: string
+    enum:
+      - 1080-H264
+      - 1080-SDR
+      - 1080-HDR
+      - 4K-SDR
+      - 4K-HDR
+      - 4K-SDR-240FPS
+    behavior: environment
+  - name: categories
+    default: []
+    description: Only play these categories, e.g. [Landscape, Underwater]. Names as Apple shows them (Landscape, Cityscape, Underwater, Earth) in English or in the chosen language. Empty = all.
+    type: array
+    behavior: environment
+  - name: subcategories
+    default: []
+    description: Only play these places, e.g. [Hawaii, Iceland, London]. Empty = all.
+    type: array
+    behavior: environment
+  - name: include
+    default: []
+    description: Only play videos whose name contains one of these words, e.g. [Night, Aurora]. Empty = all.
+    type: array
+    behavior: environment
+  - name: exclude
+    default: []
+    description: Never play videos whose name, place or category contains one of these words.
+    type: array
+    behavior: environment
+  - name: appleShuffleOnly
+    default: true
+    description: Only use the videos Apple includes in its own shuffle (about 100 of 139 on tvOS). Videos outside it are still played when you name them in subcategories or include. Set false to use every video.
+    type: boolean
+    behavior: environment
+  - name: order
+    default: shuffle
+    description: Play order.
+    type: string
+    enum:
+      - shuffle
+      - sequence
+    behavior: environment
+  - name: clipDuration
+    default: 0
+    description: Seconds to show each video before moving on. 0 = play each video to the end.
+    type: number
+    behavior: environment
+  - name: randomStart
+    default: false
+    description: Start each video at a random point instead of the beginning.
+    type: boolean
+    behavior: environment
+  - name: transitionDuration
+    default: 2000
+    description: Crossfade between videos in milliseconds.
+    type: number
+    behavior: environment
+  - name: playbackRate
+    default: 1
+    description: Playback speed (0.25 - 2).
+    type: number
+    behavior: environment
+  - name: fit
+    default: cover
+    description: How the video fills the screen.
+    type: string
+    enum:
+      - cover
+      - contain
+      - fill
+    behavior: environment
+  - name: showTitle
+    default: true
+    description: Show the video's name and place.
+    type: boolean
+    behavior: environment
+  - name: showCaptions
+    default: true
+    description: Show Apple's location captions (e.g. 'Over Mongolia traveling toward China') as the video plays.
+    type: boolean
+    behavior: environment
+  - name: textPosition
+    default: bottom-left
+    description: Where the title and captions appear.
+    type: string
+    enum:
+      - bottom-left
+      - bottom-right
+      - top-left
+      - top-right
+    behavior: environment
+  - name: textColor
+    default: "#ffffff"
+    description: Colour of the title and captions.
+    type: string
+    helper: color
+    behavior: environment
+  - name: textScale
+    default: 1
+    description: Size multiplier for the title and captions.
+    type: number
+    behavior: environment
+  - name: language
+    default: en
+    description: Language for names and captions (Apple's codes, e.g. en, en_GB, de, fr, es, it, ja, zh_CN, nl, pt_BR). Falls back to English.
+    type: string
+    behavior: environment
+  - name: refreshHours
+    default: 24
+    description: How often to re-check Apple's feed for new videos. The video list is cached in the browser in between.
+    type: number
+    behavior: environment
+  - name: skipTlsChecks
+    default: cert_authority
+    description: Passed to HomieProxy as skip_tls_checks. Apple's video host uses Apple's own certificate authority, so 'cert_authority' is needed.
+    type: string
+    behavior: environment
+  - name: backgroundColor
+    default: "#000000"
+    description: Colour shown while the first video loads.
+    type: string
+    helper: color
+    behavior: environment
+template: |
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2s ease-in-out; }
+    video.on { opacity: 1; }
+    #text { position: absolute; z-index: 3; max-width: min(46vw, 640px); color: #fff; pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 0 18px rgba(0,0,0,.35); }
+    #text.bottom-left { left: 4vmin; bottom: 4vmin; }
+    #text.bottom-right { right: 4vmin; bottom: 4vmin; text-align: right; }
+    /* top positions clear Home Assistant's 56px toolbar */
+    #text.top-left { left: 4vmin; top: calc(56px + 3vmin); }
+    #text.top-right { right: 4vmin; top: calc(56px + 3vmin); text-align: right; }
+    #title, #caption { opacity: 0; transition: opacity 1.2s ease; }
+    #title.on, #caption.on { opacity: 1; }
+    #title b { display: block; font-size: calc(2.1vmin * var(--s, 1)); font-weight: 600; letter-spacing: .02em; }
+    #title span { display: block; font-size: calc(1.5vmin * var(--s, 1)); opacity: .8; margin-top: .25em; text-transform: uppercase; letter-spacing: .12em; }
+    #caption { font-size: calc(1.6vmin * var(--s, 1)); margin-top: .7em; opacity: 0; }
+    #caption.on { opacity: .92; }
+    #status { position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #e8e8ee;
+      background: radial-gradient(ellipse at 30% 20%, #1d2b4a 0%, #0b0f1a 55%, #05070c 100%); }
+    #status.show { display: flex; }
+    #status .card { max-width: 620px; padding: 28px 32px; border-radius: 16px; background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(6px); line-height: 1.5; font-size: 15px; }
+    #status h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+    #status code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+    #status .muted { opacity: .7; font-size: 13px; }
+    #status .spin { width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%;
+      animation: r 1s linear infinite; display: inline-block; vertical-align: -5px; margin-right: 10px; }
+    @keyframes r { to { transform: rotate(360deg); } }
+  </style>
+  </head>
+  <body>
+  <video id="v0" muted playsinline preload="auto"></video>
+  <video id="v1" muted playsinline preload="auto"></video>
+  <div id="text"><div id="title"><b></b><span></span></div><div id="caption"></div></div>
+  <div id="status"><div class="card"></div></div>
+  <script>
+  (async () => {
+    "use strict";
+    const TVOS_PINNED = "https://sylvan.apple.com/itunes-assets/Aerials126/v4/c0/45/d9/c045d9d0-9606-1535-62fe-189edb4f79eb/resources-atv-23J-2.tar";
+    const FEED_LIST = "https://gist.githubusercontent.com/theothernt/57a51cade0c12c407f48a5121e0939d5/raw";
+    const MACOS_CONFIG = v => `https://configuration.apple.com/configurations/internetservices/aerials/resources-config-${v}.plist`;
+    const QUALITY_ORDER = ["1080-H264", "1080-SDR", "1080-HDR", "4K-SDR", "4K-HDR", "4K-SDR-240FPS", "4K-SDR-120FPS"];
+    const CACHE_KEY = "bg-animation.apple-tv-screensavers.v2";
+
+    // env is injected by the plugin just after the frame is created.
+    for (let i = 0; i < 40 && !window.env; i++) await new Promise(r => setTimeout(r, 50));
+    const env = window.env || {};
+    const P = (k, d) => (env[k] === undefined || env[k] === null || env[k] === "") ? d : env[k];
+    const asList = v => Array.isArray(v) ? v.map(String) : (typeof v === "string" && v.trim() ? v.split(",").map(s => s.trim()) : []);
+    const cfg = {
+      proxyUrl: String(P("proxyUrl", "")).trim(),
+      proxyToken: String(P("proxyToken", "")).trim(),
+      signUrls: String(P("signUrls", "auto")),
+      feed: String(P("feed", "tvos")),
+      feedUrl: String(P("feedUrl", "")).trim(),
+      quality: String(P("quality", "1080-H264")),
+      categories: asList(P("categories", [])),
+      subcategories: asList(P("subcategories", [])),
+      include: asList(P("include", [])),
+      exclude: asList(P("exclude", [])),
+      appleShuffleOnly: P("appleShuffleOnly", true) !== false && P("appleShuffleOnly", true) !== "false",
+      order: String(P("order", "shuffle")),
+      clipDuration: Number(P("clipDuration", 0)) || 0,
+      randomStart: P("randomStart", false) === true || P("randomStart", false) === "true",
+      transition: Math.max(0, Number(P("transitionDuration", 2000)) || 0),
+      rate: Math.min(2, Math.max(0.25, Number(P("playbackRate", 1)) || 1)),
+      fit: String(P("fit", "cover")),
+      showTitle: P("showTitle", true) !== false && P("showTitle", true) !== "false",
+      showCaptions: P("showCaptions", true) !== false && P("showCaptions", true) !== "false",
+      textPosition: String(P("textPosition", "bottom-left")),
+      textColor: String(P("textColor", "#ffffff")),
+      textScale: Number(P("textScale", 1)) || 1,
+      language: String(P("language", "en")),
+      refreshHours: Math.max(0.1, Number(P("refreshHours", 24)) || 24),
+      skipTls: String(P("skipTlsChecks", "cert_authority")),
+      background: String(P("backgroundColor", "#000000")),
+    };
+
+    const $ = id => document.getElementById(id);
+    const vids = [$("v0"), $("v1")];
+    const status = $("status"), card = status.querySelector(".card");
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    document.body.style.background = cfg.background;
+    vids.forEach(v => { v.style.objectFit = cfg.fit; v.style.transitionDuration = cfg.transition + "ms"; });
+    const text = $("text");
+    text.className = cfg.textPosition;
+    text.style.color = cfg.textColor;
+    text.style.setProperty("--s", cfg.textScale);
+    const say = (title, body, spinner) => {
+      card.innerHTML = `<h1>${spinner ? '<span class="spin"></span>' : ""}${esc(title)}</h1>${body || ""}`;
+      status.classList.add("show");
+    };
+    const hideStatus = () => status.classList.remove("show");
+
+    // ── Setup check ───────────────────────────────────────────────────────
+    if (!cfg.proxyUrl || !cfg.proxyToken) {
+      say("Apple TV Screensavers needs HomieProxy",
+        `<p>Apple serves these videos with a certificate from its own certificate authority, which browsers refuse. ` +
+        `They play through <b>HomieProxy</b>, a small Home Assistant integration.</p>` +
+        `<p>Install HomieProxy, add an endpoint (for example <code>apple-tv</code>), then set ` +
+        `<code>proxyUrl: /api/homie_proxy/apple-tv</code> and <code>proxyToken</code> on this background.</p>` +
+        `<p class="muted">Setup guide: github.com/ibz0q/lovelace-bg-animation - Apple TV Screensavers</p>`);
+      return;
+    }
+
+    // ── HomieProxy URLs (optionally signed by Home Assistant) ─────────────
+    const origin = (() => { try { return window.parent.location.origin; } catch (e) { return self.origin; } })();
+    const proxyBase = new URL(cfg.proxyUrl, origin);
+    const hass = (() => {
+      try {
+        return env.lovelaceUI?.haMainElement?.host?.hass
+          || window.parent.document.querySelector("home-assistant")?.hass || null;
+      } catch (e) { return null; }
+    })();
+    const canSign = !!(hass && typeof hass.callWS === "function" && proxyBase.origin === origin);
+    const wantSign = cfg.signUrls === "always" || (cfg.signUrls === "auto" && canSign);
+    if (cfg.signUrls === "always" && !canSign) {
+      say("Can't sign proxy URLs", `<p><code>signUrls: always</code> is set, but no Home Assistant session is available ` +
+        `here or the proxy is on another origin. Use <code>signUrls: auto</code> or turn off ` +
+        `<i>Require Home Assistant authentication</i> on the HomieProxy endpoint.</p>`);
+      return;
+    }
+
+    const proxied = async (target, extra = {}, expires = 86400) => {
+      const u = new URL(proxyBase.href);
+      u.searchParams.set("token", cfg.proxyToken);
+      u.searchParams.set("url", target);
+      if (cfg.skipTls && /sylvan\.apple\.com/i.test(target)) u.searchParams.set("skip_tls_checks", cfg.skipTls);
+      for (const [k, v] of Object.entries(extra)) u.searchParams.set(k, v);
+      if (!wantSign) return u.href;
+      const path = u.pathname + u.search;
+      const res = await hass.callWS({ type: "auth/sign_path", path, expires });
+      return new URL(res.path, u.origin).href;
+    };
+
+    // A standalone HomieProxy on another origin must send CORS headers for
+    // fetch() to read the reply (video elements don't need them).
+    const corsExtra = proxyBase.origin === origin ? {} : { "response_header[Access-Control-Allow-Origin]": "*" };
+    const fetchProxied = async (target, as = "arrayBuffer") => {
+      const url = await proxied(target, corsExtra, 600);
+      const r = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+      if (!r.ok) {
+        let detail = "";
+        try { detail = (await r.clone().json()).error || ""; } catch (e) { }
+        const err = new Error(`HTTP ${r.status}${detail ? " - " + detail : ""}`);
+        err.status = r.status;
+        throw err;
+      }
+      return r[as]();
+    };
+
+    // ── Archive / plist parsing (Apple ships the feed as a .tar) ──────────
+    function parseTar(buf) {
+      const u8 = new Uint8Array(buf), files = {}, dec = new TextDecoder();
+      let off = 0, longName = null;
+      const str = (o, n) => dec.decode(u8.subarray(o, o + n)).replace(/\0.*$/s, "");
+      while (off + 512 <= u8.length) {
+        const name0 = str(off, 100);
+        if (!name0) break;
+        const size = parseInt(str(off + 124, 12).trim() || "0", 8);
+        const type = String.fromCharCode(u8[off + 156] || 48);
+        const prefix = str(off + 345, 155);
+        let name = longName || (prefix ? prefix + "/" + name0 : name0);
+        longName = null;
+        const data = u8.subarray(off + 512, off + 512 + size);
+        if (type === "x") { const m = dec.decode(data).match(/\d+ path=([^\n]*)\n/); if (m) longName = m[1]; }
+        else if (type === "L") longName = dec.decode(data).replace(/\0.*$/s, "");
+        else if (type === "0" || type === "\0") {
+          name = name.replace(/^\.\//, "");
+          if (!/(^|\/)\._/.test(name)) files[name] = data;
+        }
+        off += 512 + Math.ceil(size / 512) * 512;
+      }
+      return files;
+    }
+
+    function parseBplist(u8) {
+      const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      const t = u8.length - 32, offSize = u8[t + 6], refSize = u8[t + 7];
+      const top = Number(dv.getBigUint64(t + 16)), tableOff = Number(dv.getBigUint64(t + 24));
+      const readN = (o, n) => { let v = 0; for (let i = 0; i < n; i++) v = v * 256 + u8[o + i]; return v; };
+      const lenAt = (o, info) => info !== 0xF ? [info, o + 1] : (n => [readN(o + 2, n), o + 2 + n])(1 << (u8[o + 1] & 0xF));
+      const parse = idx => {
+        const o = readN(tableOff + idx * offSize, offSize), m = u8[o] >> 4, info = u8[o] & 0xF;
+        if (m === 0x0) return info === 9 ? true : info === 8 ? false : null;
+        if (m === 0x1) return readN(o + 1, 1 << info);
+        if (m === 0x5) { const [n, s] = lenAt(o, info); return new TextDecoder("latin1").decode(u8.subarray(s, s + n)); }
+        if (m === 0x6) { const [n, s] = lenAt(o, info); let r = ""; for (let i = 0; i < n; i++) r += String.fromCharCode(dv.getUint16(s + i * 2)); return r; }
+        if (m === 0xA) { const [n, s] = lenAt(o, info); return Array.from({ length: n }, (_, i) => parse(readN(s + i * refSize, refSize))); }
+        if (m === 0xD) {
+          const [n, s] = lenAt(o, info), out = {};
+          for (let i = 0; i < n; i++) out[parse(readN(s + i * refSize, refSize))] = parse(readN(s + (n + i) * refSize, refSize));
+          return out;
+        }
+        return null;
+      };
+      return parse(top);
+    }
+
+    const prettyKey = (k, prefix) => String(k || "").replace(prefix, "").replace(/^Cities/, "")
+      .replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Za-z])and([A-Z])/g, "$1 and $2").replace(/([A-Za-z])to([A-Z])/g, "$1 to $2").trim();
+
+    // ── Feed discovery ────────────────────────────────────────────────────
+    async function discoverFeedUrl() {
+      if (cfg.feed === "custom") {
+        if (!cfg.feedUrl) throw new Error("feed is 'custom' but feedUrl is empty");
+        return cfg.feedUrl;
+      }
+      if (cfg.feed === "macos") {
+        // Apple's own pointer file; newer macOS versions get newer files.
+        const year = new Date().getFullYear();
+        const versions = [];
+        for (let v = Math.max(27, year - 1999); v >= 26; v--) versions.push(`${v}-0`);
+        for (const v of versions) {
+          try {
+            const xml = await fetchProxied(MACOS_CONFIG(v), "text");
+            const m = xml.match(/<key>resources-url<\/key>\s*<string>([^<]+)<\/string>/);
+            if (m) return m[1];
+          } catch (e) { if (e.status === 401 || e.status === 403) throw e; }
+        }
+        throw new Error("Apple's macOS feed pointer could not be read");
+      }
+      // tvOS: the community-maintained feed list names Apple's newest tvOS
+      // resources archive; fall back to the pinned tvOS 26 archive.
+      try {
+        const list = await fetchProxied(FEED_LIST, "text");
+        let best = null;
+        for (const block of list.split(/\n\s*\n/)) {
+          const head = block.match(/^\s*tvOS\s+(\d+)/i);
+          const url = block.match(/https:\/\/sylvan\.apple\.com\/\S+\.tar/);
+          if (head && url && (!best || +head[1] >= best.v)) best = { v: +head[1], url: url[0] };
+        }
+        if (best) return best.url;
+      } catch (e) { console.info("[apple-tv] feed list unavailable, using pinned tvOS feed:", e.message); }
+      return TVOS_PINNED;
+    }
+
+    async function loadFeed() {
+      const feedUrl = await discoverFeedUrl();
+      const buf = await fetchProxied(feedUrl, "arrayBuffer");
+      let entries, strings = {}, fallback = {};
+      if (/\.json(\?|$)/i.test(feedUrl)) {
+        entries = JSON.parse(new TextDecoder().decode(buf));
+      } else {
+        const files = parseTar(buf);
+        if (!files["entries.json"]) throw new Error("feed archive has no entries.json");
+        entries = JSON.parse(new TextDecoder().decode(files["entries.json"]));
+        const lproj = l => files[`TVIdleScreenStrings.bundle/${l}.lproj/Localizable.nocache.strings`];
+        try { if (lproj("en")) fallback = parseBplist(lproj("en")); } catch (e) { }
+        const lang = cfg.language.replace("-", "_");
+        const pick = lproj(lang) || lproj(lang.split("_")[0]);
+        try { strings = pick ? parseBplist(pick) : fallback; } catch (e) { strings = fallback; }
+      }
+      const tr = (k, prefix) => strings[k] || fallback[k] || prettyKey(k, prefix);
+      const cats = {}, subs = {};
+      for (const c of entries.categories || []) {
+        cats[c.id] = { name: tr(c.localizedNameKey, "AerialCategory"), en: fallback[c.localizedNameKey] || prettyKey(c.localizedNameKey, "AerialCategory") };
+        for (const s of c.subcategories || []) subs[s.id] = { name: tr(s.localizedNameKey, "AerialSubcategory"), en: fallback[s.localizedNameKey] || prettyKey(s.localizedNameKey, "AerialSubcategory") };
+      }
+      const videos = [];
+      for (const a of entries.assets || []) {
+        const urls = {};
+        for (const [k, v] of Object.entries(a)) if (k.startsWith("url-") && v) urls[k.slice(4)] = v;
+        if (!Object.keys(urls).length) continue;
+        const pois = Object.entries(a.pointsOfInterest || {})
+          .map(([t, k]) => [Number(t), strings[k] || fallback[k] || ""]).filter(p => p[1]).sort((x, y) => x[0] - y[0]);
+        videos.push({
+          id: a.id,
+          name: strings[a.localizedNameKey] || a.accessibilityLabel || fallback[a.localizedNameKey] || prettyKey(a.shotID, ""),
+          nameEn: a.accessibilityLabel || fallback[a.localizedNameKey] || "",
+          cats: (a.categories || []).map(id => cats[id]).filter(Boolean),
+          subs: (a.subcategories || []).map(id => subs[id]).filter(Boolean),
+          urls, pois, shuffle: a.includeInShuffle !== false,
+        });
+      }
+      if (!videos.length) throw new Error("the feed contained no playable videos");
+      return { feedUrl, fetched: Date.now(), language: cfg.language, videos };
+    }
+
+    async function getFeed() {
+      const sig = JSON.stringify([cfg.feed, cfg.feedUrl, cfg.language]);
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { }
+      if (cached && cached.sig === sig && Date.now() - cached.feed.fetched < cfg.refreshHours * 3600e3) return cached.feed;
+      try {
+        const feed = await loadFeed();
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ sig, feed })); } catch (e) { }
+        return feed;
+      } catch (e) {
+        if (cached && cached.sig === sig) { console.warn("[apple-tv] feed refresh failed, using cached list:", e); return cached.feed; }
+        throw e;
+      }
+    }
+
+    // ── Playlist ──────────────────────────────────────────────────────────
+    const norm = s => String(s).toLowerCase().replace(/[^a-z0-9À-￿]+/g, "");
+    const matchAny = (needles, hay) => needles.some(n => hay.some(h => norm(h).includes(norm(n)) || norm(n).includes(norm(h)) && norm(h).length > 3));
+    function buildPlaylist(videos) {
+      const named = cfg.subcategories.length || cfg.include.length;
+      let list = videos.filter(v => {
+        if (cfg.appleShuffleOnly && !named && v.shuffle === false) return false;
+        const catNames = v.cats.flatMap(c => [c.name, c.en]);
+        const subNames = v.subs.flatMap(s => [s.name, s.en]);
+        if (cfg.categories.length && !matchAny(cfg.categories, catNames)) return false;
+        if (cfg.subcategories.length && !matchAny(cfg.subcategories, subNames)) return false;
+        if (cfg.include.length && !cfg.include.some(w => norm(v.name + v.nameEn + v.id).includes(norm(w)))) return false;
+        if (cfg.exclude.length && cfg.exclude.some(w => norm([v.name, v.nameEn, v.id, ...catNames, ...subNames].join(" ")).includes(norm(w)))) return false;
+        return true;
+      });
+      if (cfg.order === "shuffle") {
+        for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+      }
+      return list;
+    }
+    const pickUrl = v => {
+      const start = Math.max(0, QUALITY_ORDER.indexOf(cfg.quality));
+      const order = [...QUALITY_ORDER.slice(start), ...QUALITY_ORDER.slice(0, start).reverse()];
+      for (const q of order) if (v.urls[q]) return v.urls[q];
+      return Object.values(v.urls)[0];
+    };
+
+    // ── Diagnostics ───────────────────────────────────────────────────────
+    function explain(err) {
+      const s = err && err.status;
+      if (s === 401) return `<p>HomieProxy rejected the request (<b>401</b>). Check <code>proxyToken</code>. ` +
+        `If the endpoint has <i>Require Home Assistant authentication</i> on, leave <code>signUrls: auto</code> and make sure the proxy is on the same Home Assistant.</p>`;
+      if (s === 403) return `<p>HomieProxy blocked the request (<b>403</b>). Add these to the endpoint's <i>Allowed hostnames</i>: ` +
+        `<code>sylvan.apple.com</code>, <code>configuration.apple.com</code>, <code>gist.githubusercontent.com</code>, and check its outbound mode is <code>external</code> or <code>any</code>.</p>`;
+      if (s === 404) return `<p>No HomieProxy endpoint at <code>${esc(proxyBase.pathname)}</code> (<b>404</b>). Check <code>proxyUrl</code>.</p>`;
+      if (s === 502 || s === 504) return `<p>HomieProxy could not reach Apple (<b>${s}</b>). Check the Home Assistant host has internet access.</p>`;
+      return `<p>${esc(err && err.message || err)}</p>`;
+    }
+
+    say("Loading Apple TV screensavers", `<p class="muted">Fetching Apple's video list…</p>`, true);
+    let feed;
+    try { feed = await getFeed(); }
+    catch (e) { console.error("[apple-tv]", e); say("Couldn't load Apple's video list", explain(e)); return; }
+
+    let playlist = buildPlaylist(feed.videos);
+    if (!playlist.length) {
+      say("No videos match your filters", `<p>${feed.videos.length} videos are available, but none match ` +
+        `<code>categories</code> / <code>subcategories</code> / <code>include</code> / <code>exclude</code>.</p>` +
+        `<p class="muted">Categories: ${esc([...new Set(feed.videos.flatMap(v => v.cats.map(c => c.name)))].join(", "))}</p>`);
+      return;
+    }
+    console.info(`[apple-tv] ${playlist.length}/${feed.videos.length} videos from ${feed.feedUrl}`);
+
+    // ── Player: two <video> elements, crossfading ─────────────────────────
+    let idx = -1, active = 0, failures = 0, advanceTimer = null, captionTimer = null, lastCaption = "";
+    const titleEl = $("title"), captionEl = $("caption");
+
+    function showTitle(v) {
+      titleEl.classList.remove("on");
+      captionEl.classList.remove("on");
+      lastCaption = "";
+      if (!cfg.showTitle) return;
+      setTimeout(() => {
+        titleEl.querySelector("b").textContent = v.name;
+        titleEl.querySelector("span").textContent = [v.subs[0]?.name, v.cats[0]?.name].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(" · ");
+        titleEl.classList.add("on");
+      }, Math.min(1200, cfg.transition));
+    }
+
+    function trackCaptions(el, v) {
+      clearInterval(captionTimer);
+      if (!cfg.showCaptions || !v.pois.length) return;
+      captionTimer = setInterval(() => {
+        let cur = "";
+        for (const [t, txt] of v.pois) if (el.currentTime >= t) cur = txt;
+        if (cur !== lastCaption) {
+          lastCaption = cur;
+          captionEl.classList.remove("on");
+          setTimeout(() => { captionEl.textContent = cur; if (cur) captionEl.classList.add("on"); }, 600);
+        }
+      }, 500);
+    }
+
+    async function diagnose(v) {
+      try {
+        const url = await proxied(pickUrl(v), corsExtra, 600);
+        const r = await fetch(url, { headers: { Range: "bytes=0-1" }, cache: "no-store" });
+        if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; return e; }
+        return new Error("The proxy works, but this browser can't decode the video. Try quality: 1080-H264.");
+      } catch (e) { return e; }
+    }
+
+    async function playNext() {
+      clearTimeout(advanceTimer);
+      idx = (idx + 1) % playlist.length;
+      if (idx === 0 && cfg.order === "shuffle" && playlist.length > 2) playlist = buildPlaylist(feed.videos);
+      const v = playlist[idx];
+      const next = vids[1 - active], cur = vids[active];
+      next.src = await proxied(pickUrl(v), { "response_header[Content-Type]": "video/mp4", "response_header[Cache-Control]": "max-age=86400" });
+      next.playbackRate = cfg.rate;
+      try {
+        await new Promise((res, rej) => {
+          const ok = () => { cleanup(); res(); }, bad = () => { cleanup(); rej(next.error || new Error("video error")); };
+          const cleanup = () => { next.removeEventListener("canplay", ok); next.removeEventListener("error", bad); };
+          next.addEventListener("canplay", ok); next.addEventListener("error", bad);
+          next.load();
+        });
+        if (cfg.randomStart && next.duration > 60) next.currentTime = Math.random() * (next.duration - 45);
+        await next.play();
+      } catch (e) {
+        failures++;
+        console.warn("[apple-tv] could not play", v.name, e);
+        if (failures >= Math.min(3, playlist.length)) {
+          say("Videos won't play", explain(await diagnose(v)));
+          return;
+        }
+        return playNext();
+      }
+      failures = 0;
+      hideStatus();
+      next.classList.add("on");
+      cur.classList.remove("on");
+      setTimeout(() => { if (!cur.classList.contains("on")) { cur.pause(); cur.removeAttribute("src"); cur.load(); } }, cfg.transition + 200);
+      active = 1 - active;
+      showTitle(v);
+      trackCaptions(next, v);
+      const remaining = cfg.clipDuration > 0
+        ? cfg.clipDuration * 1000
+        : Math.max(5000, ((next.duration || 300) - next.currentTime) * 1000 / cfg.rate - cfg.transition);
+      advanceTimer = setTimeout(playNext, remaining);
+      next.onended = () => { clearTimeout(advanceTimer); playNext(); };
+    }
+
+    // Pause when the dashboard tab is hidden - no point streaming 1080p to nobody.
+    document.addEventListener("visibilitychange", () => {
+      const v = vids[active];
+      if (document.hidden) { v.pause(); clearTimeout(advanceTimer); }
+      else if (v.src) {
+        v.play().catch(() => { });
+        const rem = cfg.clipDuration > 0 ? cfg.clipDuration * 1000 : Math.max(5000, ((v.duration || 300) - v.currentTime) * 1000 / cfg.rate - cfg.transition);
+        advanceTimer = setTimeout(playNext, rem);
+      }
+    });
+
+    playNext();
+  })();
+  </script>
+  </body>
+  </html>
