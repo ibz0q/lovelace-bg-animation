@@ -25,7 +25,7 @@ parameters:
     behavior: environment
   - name: signUrls
     default: auto
-    description: Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin.
+    description: Ask Home Assistant to sign every proxy URL (auth/sign_path), so the endpoint can keep 'Require Home Assistant authentication' turned on. 'auto' signs whenever the dashboard has a Home Assistant session and the proxy URL is on the same origin or is a Home Assistant HomieProxy path (/api/homie_proxy/...) at another address of it.
     type: string
     enum:
       - auto
@@ -300,7 +300,12 @@ template: |
           || window.parent.document.querySelector("home-assistant")?.hass || null;
       } catch (e) { return null; }
     })();
-    const canSign = !!(hass && typeof hass.callWS === "function" && proxyBase.origin === origin);
+    // Signatures cover the path only, so a HomieProxy path signed here is valid at any
+    // address of this Home Assistant (e.g. proxyUrl https://ha.example while the dashboard
+    // is open at http://homeassistant.local:8123). Being logged in isn't enough on its own:
+    // <video> and fetch() requests don't carry Home Assistant's login token.
+    const canSign = !!(hass && typeof hass.callWS === "function" &&
+      (proxyBase.origin === origin || proxyBase.pathname.startsWith("/api/homie_proxy/")));
     const wantSign = !direct && (cfg.signUrls === "always" || (cfg.signUrls === "auto" && canSign));
     if (!direct && cfg.signUrls === "always" && !canSign) {
       say("Can't sign proxy URLs", `<p><code>signUrls: always</code> is set, but no Home Assistant session is available ` +
@@ -528,7 +533,7 @@ template: |
         if (err && (err.network || err.decode === false)) return `<p>Couldn't reach Apple directly from this browser.</p>` + SETUP_ADVICE;
       }
       if (s === 401) return `<p>HomieProxy rejected the request (<b>401</b>). Check <code>proxyToken</code>. ` +
-        `If the endpoint has <i>Require Home Assistant authentication</i> on, leave <code>signUrls: auto</code> and make sure the proxy is on the same Home Assistant.</p>`;
+        `If the endpoint has <i>Require Home Assistant authentication</i> on, leave <code>signUrls: auto</code>, open this dashboard in Home Assistant, and make sure <code>proxyUrl</code> points at this same Home Assistant (<code>/api/homie_proxy/your-endpoint</code> is simplest).</p>`;
       if (s === 403) return `<p>HomieProxy blocked the request (<b>403</b>). Add these to the endpoint's <i>Allowed hostnames</i>: ` +
         `<code>sylvan.apple.com</code>, <code>configuration.apple.com</code>, <code>gist.githubusercontent.com</code>, and check its outbound mode is <code>external</code> or <code>any</code>.</p>`;
       if (s === 404) return `<p>No HomieProxy endpoint at <code>${esc(proxyBase.pathname)}</code> (<b>404</b>). Check <code>proxyUrl</code>.</p>`;
