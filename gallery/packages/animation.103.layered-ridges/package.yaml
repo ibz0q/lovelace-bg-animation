@@ -55,7 +55,7 @@ parameters:
     behavior: environment
   - name: speed
     default: 20
-    description: How fast it moves, 0 (still) to 100.
+    description: How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.
     type: number
     helper: number(0-100)
     behavior: environment
@@ -252,7 +252,7 @@ template: |
       }
 
       const S = {
-        speed: num(env.speed, 20, 0, 100) / 100 * 1.6,
+        speed: Math.pow(num(env.speed, 20, 0, 100) / 100, 1.5) * 3.2,   // finer steps at the slow end
         grain: num(env.grain, 30, 0, 100) / 100,
         seed: num(env.seed, 0, -1e6, 1e6) % 1000,
         fps: num(env.frameRate, 30, 5, 60),
@@ -297,12 +297,14 @@ template: |
       f1("u_angle", num(env.angle, -22, -60, 60) * Math.PI / 180);
 
       const uRes = U("u_res"), uTime = U("u_time");
+      gl.uniform1f(uTime, 0);
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * S.scale));
         canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * S.scale));
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(uRes, canvas.width, canvas.height);
+        if (S.speed === 0) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);   // still mode redraws only when the size changes
       }
       window.addEventListener("resize", resize);
       resize();
@@ -318,7 +320,7 @@ template: |
         gl.uniform1f(uTime, t);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
-      requestAnimationFrame(frame);
+      if (S.speed > 0) requestAnimationFrame(frame);   // speed 0 is a still image: no animation loop at all
     })();
   </script>
   </body>

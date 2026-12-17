@@ -32,7 +32,7 @@ parameters:
     behavior: environment
   - name: speed
     default: 25
-    description: How fast the colours drift, 0 (still) to 100.
+    description: How fast the colours drift, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.
     type: number
     helper: number(0-100)
     behavior: environment
@@ -236,7 +236,7 @@ template: |
     }
 
     const S = {
-      speed: num(env.speed, 25, 0, 100) / 100 * 1.6,
+      speed: Math.pow(num(env.speed, 25, 0, 100) / 100, 1.5) * 3.2,   // finer steps at the slow end
       soft: 0.08 + num(env.softness, 55, 0, 100) / 100 * 0.5,
       warp: num(env.warp, 45, 0, 100) / 100,
       folds: num(env.folds, 35, 0, 100) / 100,
@@ -287,7 +287,9 @@ template: |
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * S.scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uRes, canvas.width, canvas.height);
+      if (S.speed === 0) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);   // still mode redraws only when the size changes
     }
+    gl.uniform1f(uTime, 0);
     window.addEventListener("resize", resize);
     resize();
 
@@ -302,7 +304,7 @@ template: |
       gl.uniform1f(uTime, t);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
-    requestAnimationFrame(frame);
+    if (S.speed > 0) requestAnimationFrame(frame);   // speed 0 is a still image: no animation loop at all
   })();
   </script>
   </body>
