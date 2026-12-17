@@ -11,7 +11,7 @@ metadata:
     - shader
 parameters:
   - name: waveStrength
-    default: 0.14
+    default: 0.2
     description: Wave height
     type: number
   - name: waveScaleX
@@ -23,7 +23,7 @@ parameters:
     description: Vertical wave size (lower = broad swells, higher = choppy)
     type: number
   - name: drift
-    default: 0.24
+    default: 1.24
     description: How fast the waves travel across the surface
     type: number
   - name: waveSpeed
@@ -72,7 +72,7 @@ parameters:
     description: Overall speed of everything, waves and colours (multiplier)
     type: number
   - name: blur
-    default: 4px
+    default: 3px
     description: CSS blur applied to the waves (site uses 4px)
     type: string
 helpers:

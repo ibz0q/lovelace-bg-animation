@@ -40,7 +40,6 @@ template: >
       <!-- partial -->
       <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/three.js/r124/three.min.js}}"></script>
       <script src="{{common: https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js}}"></script>
-      <script src="./script.js"></script>
       <script>
         class Stage {
           constructor() {
