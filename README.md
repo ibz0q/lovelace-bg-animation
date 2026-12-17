@@ -2,7 +2,7 @@
 
 Replace Home Assistant's background with an animation! Preview all: [here](https://live-bg-animations.pages.dev/)
 
-**Current Release: v1.2.1**
+**Current Release: v1.2.2**
 
 <!-- latest-backgrounds:start -->
 ### Latest backgrounds
