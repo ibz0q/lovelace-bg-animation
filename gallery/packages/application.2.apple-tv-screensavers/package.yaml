@@ -205,8 +205,25 @@ template: |
     #status h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
     #status code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
     #status .muted { opacity: .7; font-size: 13px; }
-    #status .howto { position: static; opacity: 1; transition: none; object-fit: contain; height: auto; display: block; width: min(480px, 80vw); aspect-ratio: 4 / 3; margin: 12px auto; border-radius: 10px; background: #111418; }
-    #status details { margin-top: 8px; } #status summary { cursor: pointer; font-weight: 600; opacity: .9; }
+    #status a { color: #7cc4ff; }
+    #status .card.setup { max-width: 880px; max-height: calc(100vh - 32px); overflow: auto; }
+    #status .lead { margin: 0 0 14px; opacity: .85; }
+    #status .links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    #status .btn { display: inline-block; padding: 8px 14px; border-radius: 9px; background: #18bcf2; color: #04121c; font-weight: 600; text-decoration: none; font-size: 14px; }
+    #status .btn.ghost { background: rgba(255,255,255,.1); color: #e8e8ee; }
+    #status .cols { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 22px; align-items: start; }
+    #status .howto { position: static; opacity: 1; transition: none; object-fit: contain; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 10px; background: #111418; display: block; }
+    #status ol.steps { margin: 0; padding-left: 20px; } #status ol.steps > li { margin-bottom: 14px; }
+    #status .field { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 6px; font-size: 13px; }
+    #status .field > span { opacity: .7; }
+    #status .val, #status pre { margin: 0; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); border-radius: 7px; padding: 5px 9px;
+      font: 13px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; overflow-x: auto; user-select: all; }
+    #status .snippet { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; margin-top: 6px; }
+    #status button.copy { font: inherit; font-size: 12px; font-weight: 600; line-height: 1; padding: 6px 10px; border-radius: 7px; border: 0; background: rgba(255,255,255,.14); color: #e8e8ee; cursor: pointer; }
+    #status button.copy:hover { background: rgba(255,255,255,.24); }
+    @media (max-width: 760px) { #status .cols { grid-template-columns: 1fr; } #status .field { grid-template-columns: minmax(0, 1fr) max-content; } #status .field > span:first-child { grid-column: 1 / -1; } #status .field > span:empty { display: none; } }
+    #status .alt { margin: 16px 0 4px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; }
+    #status details { margin-top: 6px; font-size: 14px; } #status summary { cursor: pointer; font-weight: 600; opacity: .85; }
     #status .spin { width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%;
       animation: r 1s linear infinite; display: inline-block; vertical-align: -5px; margin-right: 10px; }
     @keyframes r { to { transform: rotate(360deg); } }
@@ -272,6 +289,7 @@ template: |
     text.style.color = cfg.textColor;
     text.style.setProperty("--s", cfg.textScale);
     const say = (title, body, spinner) => {
+      card.className = "card";
       card.innerHTML = `<h1>${spinner ? '<span class="spin"></span>' : ""}${esc(title)}</h1>${body || ""}`;
       status.classList.add("show");
     };
@@ -280,12 +298,66 @@ template: |
     // The plugin and the previewer both put this package's folder URL in window.env.basePath.
     // (Not the env template tag: the web previewer can't fill that in and fails to load the package.)
     const HOWTO_VIDEO = window.env && window.env.basePath ? window.env.basePath + "homieproxy-setup.webm" : "";
-    const sayWithHowTo = (summary, body) => {
-      if (!HOWTO_VIDEO) return say(summary, body);   // no package folder known
-      card.innerHTML = `<h1>Set up HomieProxy</h1>` +
-        `<video class="howto" src="${HOWTO_VIDEO}" autoplay muted loop playsinline></video>` +
-        `<details><summary>${esc(summary)}</summary>${body || ""}</details>`;
-      card.querySelector("video").addEventListener("error", (e) => e.target.remove());
+    const HOMIEPROXY = {
+      install: "https://my.home-assistant.io/redirect/marketplace_repository/?owner=ibz0q&repository=homie-proxy&category=integration",
+      add: "https://my.home-assistant.io/redirect/config_flow_start/?domain=homie_proxy",
+      github: "https://github.com/ibz0q/homie-proxy",
+      hosts: "sylvan.apple.com\nconfiguration.apple.com\ngist.githubusercontent.com",
+    };
+    const copyBtn = (text) => `<button class="copy" data-copy="${esc(text)}">Copy</button>`;
+    const link = (href, text, cls) => `<a ${cls ? `class="${cls}" ` : ""}href="${href}" target="_blank" rel="noopener">${text}</a>`;
+    card.addEventListener("click", async (e) => {
+      const b = e.target.closest("button.copy");
+      if (!b) return;
+      const text = b.dataset.copy;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; }
+      catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e2) { }
+        ta.remove();
+      }
+      if (!ok) {   // couldn't copy: select the value so Ctrl+C works
+        const sel = getSelection(), range = document.createRange();
+        range.selectNodeContents(b.previousElementSibling); sel.removeAllRanges(); sel.addRange(range);
+      }
+      b.textContent = ok ? "Copied" : "Press Ctrl+C"; setTimeout(() => (b.textContent = "Copy"), 2000);
+    });
+    // Step-by-step HomieProxy setup with the exact values to paste. `reason` (HTML) says what went wrong.
+    const saySetup = (reason, openReason) => {
+      const name = (/\/api\/homie_proxy\/([\w.-]+)/.exec(cfg.proxyUrl || "") || [])[1] || "apple-tv";
+      const yaml = [
+        "- id: application.2.apple-tv-screensavers",
+        "  parameters:",
+        `    proxyUrl: /api/homie_proxy/${name}`,
+        "    proxyToken: PASTE-YOUR-TOKEN-HERE",
+      ].join("\n");
+      card.className = "card setup";
+      card.innerHTML =
+        `<h1>This background needs HomieProxy or trusting Apple's CA</h1>` +
+        `<p class="lead">Apple's video server uses a certificate from Apple's own certificate authority, which most browsers don't trust. HomieProxy was written to fix issues such as these: a Home Assistant integration that fetches the videos for your browser.</p>` +
+        `<div class="links">${link(HOMIEPROXY.install, "Install HomieProxy (HACS)", "btn")}${link(HOMIEPROXY.github, "HomieProxy on GitHub", "btn ghost")}</div>` +
+        `<div class="cols">` +
+          (HOWTO_VIDEO ? `<video class="howto" src="${HOWTO_VIDEO}" autoplay muted loop playsinline></video>` : `<div></div>`) +
+          `<ol class="steps">` +
+            `<li>Install HomieProxy, then restart Home Assistant.</li>` +
+            `<li>${link(HOMIEPROXY.add, "Add a HomieProxy endpoint")} with these values:` +
+              `<div class="field"><span>Endpoint name</span><code class="val">${esc(name)}</code>${copyBtn(name)}</div>` +
+              `<div class="field"><span>Outbound networks</span><code class="val">External</code><span></span></div>` +
+              `<div class="field"><span>Allowed hostnames</span><pre>${esc(HOMIEPROXY.hosts)}</pre>${copyBtn(HOMIEPROXY.hosts)}</div>` +
+              `<div class="field"><span>Require HA auth</span><code class="val">On</code><span></span></div>` +
+            `</li>` +
+            `<li>Copy the access token it shows, put it in this snippet and paste it into your dashboard's <code>bg-animation</code> backgrounds:` +
+              `<div class="snippet"><pre>${esc(yaml)}</pre>${copyBtn(yaml)}</div>` +
+            `</li>` +
+          `</ol>` +
+        `</div>` +
+        `<p class="alt"><b>Or trust Apple's CA</b> on a device you control: install <i>Apple Root CA - G3</i> and <i>Apple Server Authentication CA</i> from ` +
+          `${link("https://www.apple.com/certificateauthority/", "apple.com/certificateauthority")} as trusted roots, then reload. No HomieProxy needed.</p>` +
+        `<details${openReason ? " open" : ""}><summary>Why am I seeing this?</summary>${reason || ""}</details>`;
+      const vid = card.querySelector("video");
+      if (vid) vid.addEventListener("error", () => vid.remove());
       status.classList.add("show");
     };
 
@@ -293,15 +365,6 @@ template: |
     // No proxyUrl → talk to Apple directly. Apple's video host sends CORS
     // headers, so this works wherever the browser trusts Apple's CA.
     const direct = !cfg.proxyUrl;
-    const SETUP_ADVICE =
-      `<p>Apple serves these videos with a certificate from its own certificate authority (<i>Apple Server Authentication CA</i>), ` +
-      `which most browsers don't trust. Either:</p><ol>` +
-      `<li><b>Install HomieProxy</b> (recommended): a small Home Assistant integration that fetches the videos for the browser. ` +
-      `Add an endpoint (for example <code>apple-tv</code>), then set <code>proxyUrl: /api/homie_proxy/apple-tv</code> and ` +
-      `<code>proxyToken</code> on this background.</li>` +
-      `<li><b>Or trust Apple's certificate on this device:</b> install <i>Apple Root CA - G3</i> and <i>Apple Server Authentication CA</i> ` +
-      `from <code>apple.com/certificateauthority</code> into the device's trusted root store, then reload.</li></ol>` +
-      `<p class="muted">Setup guide: github.com/ibz0q/lovelace-bg-animation → docs/APPLE_TV_SCREENSAVERS.md</p>`;
     if (!direct && !cfg.proxyToken) {
       say("HomieProxy token missing", `<p><code>proxyUrl</code> is set but <code>proxyToken</code> is empty. Copy the token from the HomieProxy endpoint's <i>Manage access tokens</i>.</p>`);
       return;
@@ -540,7 +603,7 @@ template: |
         if (err && err.network && /configuration\.apple\.com/.test(err.target || ""))
           return `<p>The <code>macos</code> feed needs HomieProxy: Apple's configuration server doesn't allow browsers to read it directly. ` +
             `Use <code>feed: tvos</code>, set <code>feedUrl</code> with <code>feed: custom</code>, or set up HomieProxy.</p>`;
-        if (err && (err.network || err.decode === false)) return `<p>Couldn't reach Apple directly from this browser.</p>` + SETUP_ADVICE;
+        if (err && (err.network || err.decode === false)) return `<p>This browser couldn't load Apple's videos directly (no <code>proxyUrl</code> is set), most likely because it doesn't trust Apple's certificate.</p>`;
       }
       if (s === 401) return `<p>HomieProxy rejected the request (<b>401</b>). Check <code>proxyToken</code>. ` +
         `If the endpoint has <i>Require Home Assistant authentication</i> on, open this dashboard in Home Assistant and make sure <code>proxyUrl</code> points at this same Home Assistant (<code>/api/homie_proxy/your-endpoint</code> is simplest).</p>`;
@@ -558,7 +621,8 @@ template: |
     try { feed = await getFeed(); }
     catch (e) {
       console.error("[apple-tv]", e);
-      say(direct && e.network ? "Apple TV Screensavers can't reach Apple" : "Couldn't load Apple's video list", explain(e));
+      if (direct && e.network && !/configuration\.apple\.com/.test(e.target || "")) saySetup(explain(e));
+      else say("Couldn't load Apple's video list", explain(e));
       return;
     }
 
@@ -653,7 +717,8 @@ template: |
         if (failures >= Math.min(3, playlist.length)) {
           const why = await diagnose(v);
           // A decoding problem isn't fixed by HomieProxy, so that one keeps the plain card.
-          (why && why.decode ? say : sayWithHowTo)("Videos won't play", explain(why));
+          if (why && why.decode) say("Videos won't play", explain(why));
+          else saySetup(explain(why), !direct);   // with a proxy set, the specific error matters most
           return;
         }
         return playNext();
