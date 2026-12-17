@@ -277,9 +277,11 @@ template: |
     };
     const hideStatus = () => status.classList.remove("show");
     // A short screen recording of creating a HomieProxy endpoint, shipped with this package.
-    const HOWTO_VIDEO = "{{ env: basePath }}homieproxy-setup.webm";
+    // The plugin and the previewer both put this package's folder URL in window.env.basePath.
+    // (Not the env template tag: the web previewer can't fill that in and fails to load the package.)
+    const HOWTO_VIDEO = window.env && window.env.basePath ? window.env.basePath + "homieproxy-setup.webm" : "";
     const sayWithHowTo = (summary, body) => {
-      if (HOWTO_VIDEO.includes("{{")) return say(summary, body);   // template not processed: no package path
+      if (!HOWTO_VIDEO) return say(summary, body);   // no package folder known
       card.innerHTML = `<h1>Set up HomieProxy</h1>` +
         `<video class="howto" src="${HOWTO_VIDEO}" autoplay muted loop playsinline></video>` +
         `<details><summary>${esc(summary)}</summary>${body || ""}</details>`;

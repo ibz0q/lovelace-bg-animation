@@ -47,7 +47,7 @@ function describe(error) {
 const escape = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
 
 const fresh = newPackages();
-let checked = 0, invalid = 0;
+let checked = 0, invalid = 0, breaksPreviewer = 0;
 for (const id of fs.readdirSync(packagesDir).sort()) {
   const file = path.join(packagesDir, id, 'package.yaml');
   if (!fs.existsSync(file)) continue;
@@ -65,7 +65,12 @@ for (const id of fs.readdirSync(packagesDir).sort()) {
   text.split('\n').forEach((line, i) => {
     const bad = line.match(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x84\x86-\x9F\uD800-\uDFFF￾￿]/u);
     if (bad) problems.push(`line ${i + 1}: non-printable character U+${bad[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} (the web previewer can't load the package); write it as an escape`);
+    // The previewer throws on {{ env: }} and fails to load the package.
+    // Read window.env (set by the plugin and the previewer) from the template's script instead.
+    const tag = line.match(/\{\{\s*(env|environment)\s*:[^}]*\}\}/);
+    if (tag) problems.push(`line ${i + 1}: ${tag[0]} (the web previewer can't load the package); read window.env in the script instead`);
   });
+  if (problems.some(p => p.includes("web previewer can't load"))) breaksPreviewer++;
   if (!problems.length) continue;
   invalid++;
   const isNew = fresh.has(id);
@@ -76,6 +81,10 @@ for (const id of fs.readdirSync(packagesDir).sort()) {
       console.log(`::warning file=gallery/packages/${id}/package.yaml,title=Package schema::${escape(problem)}`);
     }
   }
+}
+if (breaksPreviewer) {
+  console.log(`\n${breaksPreviewer} package(s) would fail to load in the web previewer.`);
+  process.exitCode = 1;
 }
 console.log(`\nChecked ${checked} packages against schema/v1_package.yaml: ${checked - invalid} OK, ${invalid} with problems` +
   (base ? ` (${fresh.size} new since ${base})` : '') + '. This check only warns.');
