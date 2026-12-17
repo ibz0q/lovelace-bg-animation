@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Black Sand Flow Field v2
-  description: ""
+  description: Particles streaming through a noise flow field
   author: Jack Rugile
   source: https://codepen.io/jackrugile/pen/wvPvjLX
 helpers:

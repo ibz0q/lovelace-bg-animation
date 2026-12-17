@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Color Trails
-  description: ""
+  description: Colourful trails drawn across the screen
   author: Jack Rugile
   source: https://codepen.io/jackrugile/pen/GprWyw
   tags:

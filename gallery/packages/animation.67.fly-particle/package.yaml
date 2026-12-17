@@ -2,8 +2,8 @@ version: v1
 metadata:
   name: Fly Particle
   description: Interactive particle animation
-  author: Original Author
-  source: Original Source
+  author: Yoichi Kobayashi
+  source: https://codepen.io/ykob
   tags:
     - interactive
 helpers:
