@@ -492,7 +492,7 @@ template: |
     }
 
     // ── Playlist ──────────────────────────────────────────────────────────
-    const norm = s => String(s).toLowerCase().replace(/[^a-z0-9À-￿]+/g, "");
+    const norm = s => String(s).toLowerCase().replace(/[^a-z0-9\u00C0-\uFFFF]+/g, "");
     const matchAny = (needles, hay) => needles.some(n => hay.some(h => norm(h).includes(norm(n)) || norm(n).includes(norm(h)) && norm(h).length > 3));
     function buildPlaylist(videos) {
       const named = cfg.subcategories.length || cfg.include.length;

@@ -53,12 +53,19 @@ for (const id of fs.readdirSync(packagesDir).sort()) {
   if (!fs.existsSync(file)) continue;
   checked++;
   let problems;
+  const text = fs.readFileSync(file, 'utf8');
   try {
-    const manifest = YAML.parse(fs.readFileSync(file, 'utf8'));
+    const manifest = YAML.parse(text);
     problems = validate(manifest) ? [] : [...new Set(validate.errors.map(describe).filter(Boolean))];
   } catch (error) {
     problems = [`not valid YAML: ${error.message.split('\n')[0]}`];
   }
+  // The web previewer parses packages with js-yaml, which rejects characters YAML calls
+  // non-printable (here 'yaml' accepts them). Write them as escapes such as ￿ instead.
+  text.split('\n').forEach((line, i) => {
+    const bad = line.match(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x84\x86-\x9F\uD800-\uDFFF￾￿]/u);
+    if (bad) problems.push(`line ${i + 1}: non-printable character U+${bad[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} (the web previewer can't load the package); write it as an escape`);
+  });
   if (!problems.length) continue;
   invalid++;
   const isNew = fresh.has(id);
