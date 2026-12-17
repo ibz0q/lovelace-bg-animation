@@ -474,7 +474,7 @@
       "description": "Apple's Aerial screensaver videos (landscapes, cities, underwater, Earth from space) streamed live from Apple's own feed through HomieProxy, with location captions and category filters",
       "author": "Ibz",
       "source": "https://github.com/ibz0q/lovelace-bg-animation",
-      "hash": "d80cdec523709b5d6cab4969755b04243ee16c8a",
+      "hash": "6e5c15a287d86f2b4ba34edcb0dc49f8c6d1e358",
       "parameters": [
         {
           "name": "proxyUrl",
