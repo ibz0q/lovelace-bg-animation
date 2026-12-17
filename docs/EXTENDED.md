@@ -206,24 +206,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.87.point-sprites/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.87.point-sprites) - *Author: AzazelN28* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.87.point-sprites/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.3.1/gl-matrix-min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.87.point-sprites) - *Author: AzazelN28* - Offline support? **Yes**
 
 ###  > animation.85.truchet-10-print-imitation (Truchet 10 Print (imitation) - Inspired by [Ben Matthews])
 
@@ -253,24 +236,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.83.strange-tubes/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.83.strange-tubes) - *Author: Kevin Levron* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.83.strange-tubes/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/100/three.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.83.strange-tubes) - *Author: Kevin Levron* - Offline support? **Yes**
 
 ###  > animation.82.storm (Storm - Storm approaches)
 
@@ -279,24 +245,7 @@ Found these dependencies in (../gallery/packages/animation.83.strange-tubes/pack
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.82.storm/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.82.storm) - *Author: Liam Egan* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.82.storm/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/88/three.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.82.storm) - *Author: Liam Egan* - Offline support? **Yes**
 
 ###  > animation.81.remember-windows (Remember Windows? - The old Windows screensaver.)
 
@@ -305,24 +254,7 @@ Found these dependencies in (../gallery/packages/animation.82.storm/package.yaml
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.81.remember-windows/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.81.remember-windows) - *Author: Lanny* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.81.remember-windows/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdn.jsdelivr.net/gh/CreateJS/EaselJS@ff1048658c9e5f19dacc020e4f3fc6c43a7b2a10/extras/PerlinNoise/PerlinNoiseMachine.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.81.remember-windows) - *Author: Lanny* - Offline support? **Yes**
 
 ###  > animation.80.particle-waves (Particle Waves WebGL Shader - Particle Waves made with native WebGL shader)
 
@@ -397,24 +329,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.73.alien-blackout-intro-scene-react-webgl/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.73.alien-blackout-intro-scene-react-webgl) - *Author: Boris Šehovac* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.73.alien-blackout-intro-scene-react-webgl/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/16.8.6/umd/react.production.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.73.alien-blackout-intro-scene-react-webgl) - *Author: Boris Šehovac* - Offline support? **Yes**
 
 ###  > animation.72.playstation-3-bg-style (Playstation 3 - RetroArch Menu Ribbon)
 
@@ -456,24 +371,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.69.bit-ocean/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.69.bit-ocean) - *Author: Griffin Moyer* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.69.bit-ocean/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r79/three.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.69.bit-ocean) - *Author: Griffin Moyer* - Offline support? **Yes**
 
 ###  > animation.68.rgb-wave (RGB Wave - RGB Wave)
 
@@ -482,24 +380,7 @@ Found these dependencies in (../gallery/packages/animation.69.bit-ocean/package.
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.68.rgb-wave/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.68.rgb-wave) - *Author: Yuki* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.68.rgb-wave/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r124/three.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.68.rgb-wave) - *Author: Yuki* - Offline support? **Yes**
 
 ###  > animation.67.fly-particle (Fly Particle - Interactive particle animation)
 
@@ -774,24 +655,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.26.gpu-particles/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.26.gpu-particles) - *Author: Tim Severien* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.26.gpu-particles/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/87/three.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.26.gpu-particles) - *Author: Tim Severien* - Offline support? **Yes**
 
 ###  > animation.25.galactic-swimmers (Galactic Swimmers - A sea of particles swimming in the galaxy)
 
@@ -809,24 +673,7 @@ Found these dependencies in (../gallery/packages/animation.26.gpu-particles/pack
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.24.trapped-gradient/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.24.trapped-gradient) - *Author: Bas Groothedde* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.24.trapped-gradient/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/188512/MousePositionMonitor.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.24.trapped-gradient) - *Author: Bas Groothedde* - Offline support? **Yes**
 
 ###  > animation.23.ribbons-four (Ribbons Four - It looks like Windows Vista)
 
@@ -843,24 +690,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.23.ribbons-four/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.23.ribbons-four) - *Author: Ben Matthews* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.23.ribbons-four/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.23.ribbons-four) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.22.cloth-ribbons (Cloth Ribbons - It Colorful Cloth Ribbons)
 
@@ -869,24 +699,7 @@ Found these dependencies in (../gallery/packages/animation.23.ribbons-four/packa
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.22.cloth-ribbons/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.22.cloth-ribbons) - *Author: Bas Groothedde* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.22.cloth-ribbons/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://github.com/processing/p5.js/releases/download/0.6.0/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.22.cloth-ribbons) - *Author: Bas Groothedde* - Offline support? **Yes**
 
 ###  > animation.21.noise-abstraction (Noise Abstraction - Noise Abstraction)
 
@@ -895,24 +708,7 @@ Found these dependencies in (../gallery/packages/animation.22.cloth-ribbons/pack
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.21.noise-abstraction/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.21.noise-abstraction) - *Author: Akimitsu Hamamuro* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.21.noise-abstraction/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://rawgit.com/akm2/simplex-noise.js/master/simplex-noise.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.21.noise-abstraction) - *Author: Akimitsu Hamamuro* - Offline support? **Yes**
 
 ###  > animation.20.manifold (Manifold - Enter into the fold)
 
@@ -921,24 +717,7 @@ Found these dependencies in (../gallery/packages/animation.21.noise-abstraction/
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.20.manifold/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.20.manifold) - *Author: Ben Matthews* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.20.manifold/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.20.manifold) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.19.trapped-particles (Trapped particles - Trapped particles with shocking connections)
 
@@ -952,24 +731,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.19.trapped-particles/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.19.trapped-particles) - *Author: Bas Groothedde* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.19.trapped-particles/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/188512/MousePositionMonitor.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.19.trapped-particles) - *Author: Bas Groothedde* - Offline support? **Yes**
 
 ###  > animation.18.particle-cube (3D particle Cube - Pure JS 3D particle Cube - 1000 particles)
 
@@ -978,24 +740,7 @@ Found these dependencies in (../gallery/packages/animation.19.trapped-particles/
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.18.particle-cube/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.18.particle-cube) - *Author: Bas Groothedde* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.18.particle-cube/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/188512/codepen-utilities.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.18.particle-cube) - *Author: Bas Groothedde* - Offline support? **Yes**
 
 ###  > animation.17.ribbons (Ribbons - So many layers of ribbons)
 
@@ -1012,24 +757,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.17.ribbons/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.17.ribbons) - *Author: Ben Matthews* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.17.ribbons/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.17.ribbons) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.16.veil (Veil - Slithers   of   color   veil   the   screen)
 
@@ -1038,24 +766,7 @@ Found these dependencies in (../gallery/packages/animation.17.ribbons/package.ya
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.16.veil/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.16.veil) - *Author: Ben Matthews* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.16.veil/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://github.com/processing/p5.js/releases/download/0.6.0/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.16.veil) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.15.sound (Sound - Vibes)
 
@@ -1064,24 +775,7 @@ Found these dependencies in (../gallery/packages/animation.16.veil/package.yaml)
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.15.sound/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.15.sound) - *Author: Ben Matthews* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.15.sound/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.10.2/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.15.sound) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.14.ribbons-two (Ribbons Two - It looks like Windows Vista)
 
@@ -1090,24 +784,7 @@ Found these dependencies in (../gallery/packages/animation.15.sound/package.yaml
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.14.ribbons-two/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.14.ribbons-two) - *Author: Ben Matthews* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.14.ribbons-two/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://github.com/processing/p5.js/releases/download/0.6.0/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.14.ribbons-two) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.13.cyber-lights (Cyber Lights - Frosted type lights moving diagnolly)
 
@@ -1116,24 +793,7 @@ Found these dependencies in (../gallery/packages/animation.14.ribbons-two/packag
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.13.cyber-lights/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.13.cyber-lights) - *Author: Ben Matthews* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.13.cyber-lights/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.7.2/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.13.cyber-lights) - *Author: Ben Matthews* - Offline support? **Yes**
 
 ###  > animation.12.gradient-particles (Gradient Particles - animated-gradient-particle)
 
@@ -1220,24 +880,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.4.colored-swipe/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#animation.4.colored-swipe) - *Author: Andreas Wilcox* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/animation.4.colored-swipe/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.7/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#animation.4.colored-swipe) - *Author: Andreas Wilcox* - Offline support? **Yes**
 
 ###  > animation.3.spipa-circle (Spipa circle - A cool electro field circle)
 
@@ -1283,24 +926,7 @@ Supported params:
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/generator.86.silky-carpet/screenshot.png)
-[Live Preview](https://live-bg-animations.pages.dev/#generator.86.silky-carpet) - *Author: Sarah Drasner* - Offline support? No
-<details>
-    <summary>(external dependencies detected, need inlining)</summary>
-    <br />
-
-Found these dependencies in (../gallery/packages/generator.86.silky-carpet/package.yaml) that need to be inlined for offline mode. Please help inline them and submit a PR.
-
-```HTML
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.5.2/p5.min.js"></script>
-```
-
----
-
-</details>
-
-
-<br />
-
+[Live Preview](https://live-bg-animations.pages.dev/#generator.86.silky-carpet) - *Author: Sarah Drasner* - Offline support? **Yes**
 
 ###  > generator.79.more-columns (More columns - Randomly generated columns)
 
