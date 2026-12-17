@@ -4,9 +4,117 @@
 
 This file is generated through an Github Action, if any of the image previews do not load. There is an issue with the action.  
 
-## All backgrounds (90 total) - Newest first
+## All backgrounds (95 total) - Newest first
 
 
+
+###  > animation.105.prism-bloom (Prism Bloom - Soft beams of colour fanning out from a glowing centre, like light through a prism, slowly turning and swirling.)
+
+`- id: animation.105.prism-bloom`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Spectrum`)
+- `colours` - 2 to 6 colours (#RRGGBB), in order around the centre, to use instead of a preset. (defaults: `null`)
+- `twist` - How much the beams swirl, 0 (straight) to 100. (defaults: `40`)
+- `glow` - Brightness of the glowing centre, 0 to 100. (defaults: `45`)
+- `blend` - How softly neighbouring beams blend, 0 (crisp) to 100. (defaults: `50`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.105.prism-bloom/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.105.prism-bloom) - *Author: ibz0q* - Offline support? **Yes**
+
+###  > animation.104.silk-waves (Silk Waves - Glossy ribbons of colour that ripple and roll like folded silk, flowing from warm to cool.)
+
+`- id: animation.104.silk-waves`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Coral`)
+- `colours` - 2 to 6 colours (#RRGGBB), from the top ribbon to the bottom, to use instead of a preset. (defaults: `null`)
+- `ribbons` - Number of ribbons, 3 to 14. (defaults: `9`)
+- `waviness` - How much the ribbons ripple, 0 (flat) to 100. (defaults: `55`)
+- `gloss` - Shine and shading on each ribbon, 0 to 100. (defaults: `55`)
+- `angle` - Tilt of the ribbons in degrees. (defaults: `-14`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `25`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.104.silk-waves/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.104.silk-waves) - *Author: ibz0q* - Offline support? **Yes**
+
+###  > animation.103.layered-ridges (Layered Ridges - Overlapping layers of soft, hill-like ridges that cast gentle shadows on each other and slowly shift, lit by a warm glow from behind.)
+
+`- id: animation.103.layered-ridges`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Plum`)
+- `colours` - 2 to 6 colours (#RRGGBB), from the back layer to the front layer, to use instead of a preset. (defaults: `null`)
+- `layers` - Number of ridge layers, 3 to 12. (defaults: `7`)
+- `shadow` - Depth of the shadow each ridge casts, 0 to 100. (defaults: `60`)
+- `glow` - Brightness of the glow behind the ridges, 0 to 100. (defaults: `50`)
+- `angle` - Tilt of the ridges in degrees. (defaults: `-22`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.103.layered-ridges/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.103.layered-ridges) - *Author: ibz0q* - Offline support? **Yes**
+
+###  > animation.102.fluted-glass (Fluted Glass - A soft, drifting colour gradient seen through a pane of ribbed (fluted) glass. Each rib bends the colours behind it and catches a thin line of light.)
+
+`- id: animation.102.fluted-glass`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Sky`)
+- `colours` - 2 to 6 colours (#RRGGBB) to use instead of a preset. (defaults: `null`)
+- `ribs` - Number of glass ribs across the screen, 8 to 120. (defaults: `42`)
+- `refraction` - How strongly each rib bends the colours behind it, 0 to 100. (defaults: `55`)
+- `sheen` - Strength of the light and shade on each rib, 0 to 100. (defaults: `55`)
+- `angle` - Rib direction in degrees; 0 is vertical. (defaults: `0`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.102.fluted-glass/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.102.fluted-glass) - *Author: ibz0q* - Offline support? **Yes**
+
+###  > animation.101.mesh-gradient (Mesh Gradient - Soft, glowing colour fields that slowly drift, fold and blend into each other, like a modern desktop wallpaper. Pick a preset or your own colours.)
+
+`- id: animation.101.mesh-gradient`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Dusk`)
+- `colours` - 2 to 6 colours (#RRGGBB) to use instead of a preset. (defaults: `null`)
+- `speed` - How fast the colours drift, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `25`)
+- `softness` - How wide and soft each colour field is, 0 to 100. (defaults: `55`)
+- `warp` - How much the fields bend and swirl, 0 to 100. (defaults: `45`)
+- `folds` - Strength of the soft, silk-like light folds, 0 (off) to 100. (defaults: `35`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - Any number; changes where the colours start. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. A soft gradient looks the same at 50 and costs a quarter of the work. (defaults: `50`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.101.mesh-gradient/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.101.mesh-gradient) - *Author: ibz0q* - Offline support? **Yes**
 
 ###  > animation.100.colour-flow (Colour Flow - Two to six colours that bleed into each other and slowly flow: across, diagonally, round or in rings. Optional smoke overlay that can fill the screen or fade in from a side, a corner or a drawn line.)
 

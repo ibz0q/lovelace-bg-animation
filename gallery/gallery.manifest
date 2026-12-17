@@ -2556,6 +2556,551 @@
         "slow",
         "offline"
       ]
+    },
+    {
+      "id": "animation.101.mesh-gradient",
+      "version": "v1",
+      "name": "Mesh Gradient",
+      "description": "Soft, glowing colour fields that slowly drift, fold and blend into each other, like a modern desktop wallpaper. Pick a preset or your own colours.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.101.mesh-gradient",
+      "hash": "5dbfb9f4bf7733f10885eadd23e981eaea4adec7",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Dusk",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Dusk",
+            "Peach",
+            "Ocean",
+            "Aurora",
+            "Lagoon",
+            "Bloom",
+            "Ember",
+            "Graphite"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB) to use instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 25,
+          "description": "How fast the colours drift, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "softness",
+          "default": 55,
+          "description": "How wide and soft each colour field is, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "warp",
+          "default": 45,
+          "description": "How much the fields bend and swirl, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "folds",
+          "default": 35,
+          "description": "Strength of the soft, silk-like light folds, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "Any number; changes where the colours start.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 60.",
+          "type": "number",
+          "helper": "number(5-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 50,
+          "description": "Render resolution in percent, 25 to 100. A soft gradient looks the same at 50 and costs a quarter of the work.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.102.fluted-glass",
+      "version": "v1",
+      "name": "Fluted Glass",
+      "description": "A soft, drifting colour gradient seen through a pane of ribbed (fluted) glass. Each rib bends the colours behind it and catches a thin line of light.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.102.fluted-glass",
+      "hash": "4c472e0b90cc1a0c301fb99592e73396594ebb60",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Sky",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Sky",
+            "Spectrum",
+            "Sorbet",
+            "Mint",
+            "Midnight",
+            "Ember"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB) to use instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "ribs",
+          "default": 42,
+          "description": "Number of glass ribs across the screen, 8 to 120.",
+          "type": "number",
+          "helper": "number(8-120)",
+          "behavior": "environment"
+        },
+        {
+          "name": "refraction",
+          "default": 55,
+          "description": "How strongly each rib bends the colours behind it, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "sheen",
+          "default": 55,
+          "description": "Strength of the light and shade on each rib, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "angle",
+          "default": 0,
+          "description": "Rib direction in degrees; 0 is vertical.",
+          "type": "number",
+          "helper": "number(-90-90)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 20,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "Any number; changes the starting shapes.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 60.",
+          "type": "number",
+          "helper": "number(5-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 60,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "glass",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.103.layered-ridges",
+      "version": "v1",
+      "name": "Layered Ridges",
+      "description": "Overlapping layers of soft, hill-like ridges that cast gentle shadows on each other and slowly shift, lit by a warm glow from behind.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.103.layered-ridges",
+      "hash": "0c8fadc2c6f187096003606141bd69dcb3094ae0",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Plum",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Plum",
+            "Forest",
+            "Ocean",
+            "Sunrise",
+            "Sand",
+            "Slate"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB), from the back layer to the front layer, to use instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "layers",
+          "default": 7,
+          "description": "Number of ridge layers, 3 to 12.",
+          "type": "number",
+          "helper": "number(3-12)",
+          "behavior": "environment"
+        },
+        {
+          "name": "shadow",
+          "default": 60,
+          "description": "Depth of the shadow each ridge casts, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "glow",
+          "default": 50,
+          "description": "Brightness of the glow behind the ridges, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "angle",
+          "default": -22,
+          "description": "Tilt of the ridges in degrees.",
+          "type": "number",
+          "helper": "number(-60-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 20,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "Any number; changes the starting shapes.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 60.",
+          "type": "number",
+          "helper": "number(5-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 60,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "layers",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.104.silk-waves",
+      "version": "v1",
+      "name": "Silk Waves",
+      "description": "Glossy ribbons of colour that ripple and roll like folded silk, flowing from warm to cool.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.104.silk-waves",
+      "hash": "601fb069f217bce053b5b41fb2c7a07544c50ec9",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Coral",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Coral",
+            "Lagoon",
+            "Berry",
+            "Citrus",
+            "Arctic",
+            "Noir"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB), from the top ribbon to the bottom, to use instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "ribbons",
+          "default": 9,
+          "description": "Number of ribbons, 3 to 14.",
+          "type": "number",
+          "helper": "number(3-14)",
+          "behavior": "environment"
+        },
+        {
+          "name": "waviness",
+          "default": 55,
+          "description": "How much the ribbons ripple, 0 (flat) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "gloss",
+          "default": 55,
+          "description": "Shine and shading on each ribbon, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "angle",
+          "default": -14,
+          "description": "Tilt of the ribbons in degrees.",
+          "type": "number",
+          "helper": "number(-60-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 25,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "Any number; changes the starting shapes.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 60.",
+          "type": "number",
+          "helper": "number(5-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 60,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "waves",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.105.prism-bloom",
+      "version": "v1",
+      "name": "Prism Bloom",
+      "description": "Soft beams of colour fanning out from a glowing centre, like light through a prism, slowly turning and swirling.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.105.prism-bloom",
+      "hash": "c4ed1ccc35802a0abdc8b760b723850f0094bc1d",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Spectrum",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Spectrum",
+            "Pastel",
+            "Sunset",
+            "Neon",
+            "Ice",
+            "Rose"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB), in order around the centre, to use instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "twist",
+          "default": 40,
+          "description": "How much the beams swirl, 0 (straight) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "glow",
+          "default": 45,
+          "description": "Brightness of the glowing centre, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "blend",
+          "default": 50,
+          "description": "How softly neighbouring beams blend, 0 (crisp) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 20,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "Any number; changes the starting shapes.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 60.",
+          "type": "number",
+          "helper": "number(5-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 50,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "spectrum",
+        "ambient",
+        "slow",
+        "offline"
+      ]
     }
   ],
   "common": {
