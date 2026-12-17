@@ -126,33 +126,73 @@ function startServer(rootDir) {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-async function openPreview(browser, url, deviceScaleFactor = 1) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor });
+// Packages that need more than the default preview setup.
+// - ignoreHTTPSErrors: Apple serves the screensaver videos with a certificate from its own
+//   authority, which browsers don't trust. Only these preview pages skip certificate checks,
+//   so the package loads Apple's feed directly (its "direct" mode) instead of showing its setup card.
+// - waitForVideo: screenshot once a video is actually playing, not after the fixed wait. If none
+//   plays, the preview is still published but not cached, so the next run tries again.
+// - channel: render in this installed browser. Playwright's own Chromium can't play H.264 on Linux;
+//   Google Chrome (preinstalled on GitHub's Ubuntu runners) can. Falls back to Chromium if missing.
+const PACKAGE_OPTIONS = {
+  'application.2.apple-tv-screensavers': { ignoreHTTPSErrors: true, waitForVideo: true, channel: 'chrome' },
+};
+const VIDEO_TIMEOUT = 60000;
+
+// Wait until some frame has a <video> past its first second, then a little longer for the fade-in.
+async function waitForPlayingVideo(page) {
+  const deadline = Date.now() + VIDEO_TIMEOUT;
+  while (Date.now() < deadline) {
+    for (const frame of page.frames()) {
+      const playing = await frame.evaluate(() => [...document.querySelectorAll('video')]
+        .some((v) => v.readyState >= 3 && v.currentTime > 1)).catch(() => false);
+      if (playing) { await page.waitForTimeout(3000); return true; }
+    }
+    await page.waitForTimeout(1000);
+  }
+  console.log(`No video started playing within ${VIDEO_TIMEOUT / 1000}s: ${page.url()}`);
+  return false;
+}
+
+async function openPreview(browser, url, deviceScaleFactor = 1, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor, ignoreHTTPSErrors: !!options.ignoreHTTPSErrors });
   const page = await context.newPage();
   page.setDefaultTimeout(PAGE_TIMEOUT);
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForTimeout(6000);
+  if (options.waitForVideo && !(await waitForPlayingVideo(page))) context.incomplete = true;
   // Freeze the animation: a page that keeps drawing can starve the screenshot (and the other
   // workers) of CPU on the runners' software GPU.
   await page.evaluate(VIRTUAL_TIME);
   return context;
 }
 
-async function takeScreenshot(browser, baseUrl, filePath) {
+// Returns true when the outputs are good enough to cache.
+async function takeScreenshot(workerBrowser, baseUrl, filePath) {
   const packageName = path.basename(path.dirname(filePath));
   const url = `${baseUrl}/${packageName}/preview.html`;
   // Clear outputs from earlier runs so a failed render is never cached as a success.
   for (const f of ['screenshot.png', 'preview.gif']) fs.rmSync(path.join(path.dirname(filePath), f), { force: true });
 
-  let context;
+  const options = PACKAGE_OPTIONS[packageName] || {};
+  let browser = workerBrowser, ownBrowser = null;
+  if (options.channel) {
+    try {
+      browser = ownBrowser = await chromium.launch({ channel: options.channel });
+    } catch (error) {
+      console.log(`${options.channel} not available for ${packageName}, using Chromium: ${error.message.split('\n')[0]}`);
+    }
+  }
+  let context, cacheable = false;
   try {
-    context = await openPreview(browser, url);
+    context = await openPreview(browser, url, 1, options);
     await context.pages()[0].screenshot({ path: path.join(path.dirname(filePath), 'screenshot.png') });
+    cacheable = !context.incomplete;
     await context.close();
 
     if (latestPackages.includes(packageName)) {
       try {
-        context = await openPreview(browser, url, GIF_PIXEL_RATIO);
+        context = await openPreview(browser, url, GIF_PIXEL_RATIO, options);
         const frameCount = await captureAnimatedPreview(context.pages()[0], path.join(path.dirname(filePath), 'preview.gif'));
         console.log(`Animated preview done: ${packageName} (${frameCount} frames)`);
       } catch (error) {
@@ -164,7 +204,9 @@ async function takeScreenshot(browser, baseUrl, filePath) {
     console.log(`Screenshot failed for ${packageName}: ${error.message}`);
   } finally {
     await context?.close().catch(() => {});
+    await ownBrowser?.close().catch(() => {});
   }
+  return cacheable;
 }
 
 // Previews are cached between runs (actions/cache in the Pages workflow) and reused when the
@@ -189,8 +231,11 @@ function outputsFor(packageName) {
   return latestPackages.includes(packageName) ? ['screenshot.png', 'preview.gif'] : ['screenshot.png'];
 }
 
-function cacheKey(hash) {
-  return hash ? `v${PREVIEW_VERSION}:${hash}` : null;
+// Packages with special options get them in the key, so changing the options re-renders them.
+function cacheKey(packageName, hash) {
+  if (!hash) return null;
+  const options = PACKAGE_OPTIONS[packageName];
+  return `v${PREVIEW_VERSION}:${hash}` + (options ? `:${JSON.stringify(options)}` : '');
 }
 
 // Copy cached outputs into the metadata folder; true when everything needed was there.
@@ -227,7 +272,7 @@ async function processPaths(paths) {
   let reused = 0;
   for (const p of paths) {
     const name = path.basename(path.dirname(p));
-    if (restoreFromCache(name, cacheKey(hashes[name]))) reused++;
+    if (restoreFromCache(name, cacheKey(name, hashes[name]))) reused++;
     else todo.push(p);
   }
   console.log(`Previews: ${reused} reused from cache, ${todo.length} to render`);
@@ -246,8 +291,7 @@ async function processPaths(paths) {
         while (next < todo.length) {
           const p = todo[next++];
           const name = path.basename(path.dirname(p));
-          await takeScreenshot(browser, baseUrl, p);
-          saveToCache(name, cacheKey(hashes[name]));
+          if (await takeScreenshot(browser, baseUrl, p)) saveToCache(name, cacheKey(name, hashes[name]));
         }
       } finally {
         await browser.close();
