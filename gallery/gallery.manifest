@@ -1119,7 +1119,7 @@
       "description": "[Inspiration](https://twitter.com/beesandbombs/status/1562937289784844288). Dedicated to the memory of someone dear who passed away in January 2019. Missing you every day.",
       "author": "Ana Tudor",
       "source": "https://codepen.io/thebabydino/pen/OJvYZrx",
-      "hash": "0af6ecb3971b34983cffae31687df62b3ea99801"
+      "hash": "41f8a1021f8870fe54ddc76adf77a89752f106b0"
     },
     {
       "id": "animation.62.neural",
@@ -1203,7 +1203,7 @@
       "description": "RGB Wave",
       "author": "Yuki",
       "source": "https://codepen.io/Web_yuki1027/pen/yLgYpWM",
-      "hash": "0c4a16db0727ee525c225ad4d40bfff475a6933a"
+      "hash": "e700c1b3533fada9ac24340948916ec66a6c3ec7"
     },
     {
       "id": "animation.69.bit-ocean",
@@ -1896,11 +1896,11 @@
       "name": "Digital Fabric",
       "description": "Slow drifting green wireframe waves",
       "author": "Pasithea0",
-      "hash": "2c73ac57630becf27b3955a11d12f72c7cbbd21e",
+      "hash": "dc89fd63dae5168c30ff176b7d40a5f836784e25",
       "parameters": [
         {
           "name": "waveStrength",
-          "default": 0.14,
+          "default": 0.2,
           "description": "Wave height",
           "type": "number"
         },
@@ -1918,7 +1918,7 @@
         },
         {
           "name": "drift",
-          "default": 0.24,
+          "default": 1.24,
           "description": "How fast the waves travel across the surface",
           "type": "number"
         },
@@ -1989,7 +1989,7 @@
         },
         {
           "name": "blur",
-          "default": "4px",
+          "default": "3px",
           "description": "CSS blur applied to the waves (site uses 4px)",
           "type": "string"
         }
@@ -2069,7 +2069,7 @@
       "description": "Glowing particle DNA helix with bloom, from the DNA Capital website home scene.",
       "author": "DNA Capital",
       "source": "https://dnacapital.com/",
-      "hash": "aa9154f1144e1de983ad45d0735c43951727eb13",
+      "hash": "e1f50556e594f1d04441626d686fe6fb15ec0a8b",
       "parameters": [
         {
           "name": "backgroundColor",

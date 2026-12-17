@@ -86,10 +86,10 @@ Supported params:
 
 
 Supported params:
-- `waveStrength` - Wave height (defaults: `0.14`)
+- `waveStrength` - Wave height (defaults: `0.2`)
 - `waveScaleX` - Horizontal wave size (lower = broad swells, higher = choppy) (defaults: `2.58`)
 - `waveScaleY` - Vertical wave size (lower = broad swells, higher = choppy) (defaults: `2.3200000000000003`)
-- `drift` - How fast the waves travel across the surface (defaults: `0.24`)
+- `drift` - How fast the waves travel across the surface (defaults: `1.24`)
 - `waveSpeed` - How fast the fabric ripples and changes shape in place (0 = original, try 0.5) (defaults: `0`)
 - `colorScale` - How patchy the colour bands are (defaults: `4.9`)
 - `wireframe` - Draw as a wire mesh (false for a solid surface) (defaults: `true`)
@@ -100,7 +100,7 @@ Supported params:
 - `color4` - Gradient color stop 4 (brightest) (defaults: `#2fef70`)
 - `backgroundColor` - Page background behind the waves (defaults: `#000000`)
 - `speed` - Overall speed of everything, waves and colours (multiplier) (defaults: `1`)
-- `blur` - CSS blur applied to the waves (site uses 4px) (defaults: `4px`)
+- `blur` - CSS blur applied to the waves (site uses 4px) (defaults: `3px`)
 
 
 ![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.97.digital-fabric/screenshot.png)
