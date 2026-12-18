@@ -2564,7 +2564,7 @@
       "description": "Soft, glowing colour fields that slowly drift, fold and blend into each other, like a modern desktop wallpaper. Pick a preset or your own colours.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.101.mesh-gradient",
-      "hash": "5dbfb9f4bf7733f10885eadd23e981eaea4adec7",
+      "hash": "06d6c45d8099755995204a492538892b060d9d2b",
       "parameters": [
         {
           "name": "preset",
@@ -2640,9 +2640,9 @@
         {
           "name": "frameRate",
           "default": 30,
-          "description": "Frames per second, 5 to 60.",
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
           "type": "number",
-          "helper": "number(5-60)",
+          "helper": "number(5-120)",
           "behavior": "environment"
         },
         {
@@ -2669,7 +2669,7 @@
       "description": "A soft, drifting colour gradient seen through a pane of ribbed (fluted) glass. Each rib bends the colours behind it and catches a thin line of light.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.102.fluted-glass",
-      "hash": "4c472e0b90cc1a0c301fb99592e73396594ebb60",
+      "hash": "806781519cca9551fd8fb64c2a12f82a6393a33e",
       "parameters": [
         {
           "name": "preset",
@@ -2751,9 +2751,9 @@
         {
           "name": "frameRate",
           "default": 30,
-          "description": "Frames per second, 5 to 60.",
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
           "type": "number",
-          "helper": "number(5-60)",
+          "helper": "number(5-120)",
           "behavior": "environment"
         },
         {
@@ -2781,7 +2781,7 @@
       "description": "Overlapping layers of soft, hill-like ridges that cast gentle shadows on each other and slowly shift, lit by a warm glow from behind.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.103.layered-ridges",
-      "hash": "0c8fadc2c6f187096003606141bd69dcb3094ae0",
+      "hash": "4d4adbebf4ded0754a5774ca90d0566269789477",
       "parameters": [
         {
           "name": "preset",
@@ -2863,9 +2863,9 @@
         {
           "name": "frameRate",
           "default": 30,
-          "description": "Frames per second, 5 to 60.",
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
           "type": "number",
-          "helper": "number(5-60)",
+          "helper": "number(5-120)",
           "behavior": "environment"
         },
         {
@@ -2893,7 +2893,7 @@
       "description": "Glossy ribbons of colour that ripple and roll like folded silk, flowing from warm to cool.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.104.silk-waves",
-      "hash": "601fb069f217bce053b5b41fb2c7a07544c50ec9",
+      "hash": "81de27cc387383495005a9754517861734820892",
       "parameters": [
         {
           "name": "preset",
@@ -2975,9 +2975,9 @@
         {
           "name": "frameRate",
           "default": 30,
-          "description": "Frames per second, 5 to 60.",
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
           "type": "number",
-          "helper": "number(5-60)",
+          "helper": "number(5-120)",
           "behavior": "environment"
         },
         {
@@ -3005,7 +3005,7 @@
       "description": "Soft beams of colour fanning out from a glowing centre, like light through a prism, slowly turning and swirling.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.105.prism-bloom",
-      "hash": "c4ed1ccc35802a0abdc8b760b723850f0094bc1d",
+      "hash": "6dda9b2f8195b5989a3962f2cc1c0d6bbc104800",
       "parameters": [
         {
           "name": "preset",
@@ -3079,9 +3079,9 @@
         {
           "name": "frameRate",
           "default": 30,
-          "description": "Frames per second, 5 to 60.",
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
           "type": "number",
-          "helper": "number(5-60)",
+          "helper": "number(5-120)",
           "behavior": "environment"
         },
         {

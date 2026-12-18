@@ -22,7 +22,7 @@ Supported params:
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
 - `seed` - Any number; changes the starting shapes. (defaults: `0`)
-- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
 
 
@@ -44,7 +44,7 @@ Supported params:
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `25`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
 - `seed` - Any number; changes the starting shapes. (defaults: `0`)
-- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
 
@@ -66,7 +66,7 @@ Supported params:
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
 - `seed` - Any number; changes the starting shapes. (defaults: `0`)
-- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
 
@@ -88,7 +88,7 @@ Supported params:
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
 - `seed` - Any number; changes the starting shapes. (defaults: `0`)
-- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
 
@@ -109,7 +109,7 @@ Supported params:
 - `folds` - Strength of the soft, silk-like light folds, 0 (off) to 100. (defaults: `35`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
 - `seed` - Any number; changes where the colours start. (defaults: `0`)
-- `frameRate` - Frames per second, 5 to 60. (defaults: `30`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. A soft gradient looks the same at 50 and costs a quarter of the work. (defaults: `50`)
 
 
