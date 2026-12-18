@@ -29,6 +29,11 @@ parameters:
     description: 2 to 6 colours (#RRGGBB) to use instead of a preset.
     type: array
     behavior: environment
+  - name: dark
+    default: false
+    description: "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens."
+    type: boolean
+    behavior: environment
   - name: ribs
     default: 42
     description: Number of glass ribs across the screen, 8 to 120.
@@ -67,7 +72,7 @@ parameters:
     behavior: environment
   - name: seed
     default: 0
-    description: 0 starts somewhere different every time it loads. Any other number always starts the same way.
+    description: 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.
     type: number
     behavior: environment
   - name: frameRate
@@ -292,10 +297,24 @@ template: |
       const U = n => gl.getUniformLocation(prog, n);
       const f1 = (n, v) => gl.uniform1f(U(n), v);
 
+      // dark mode: the palette starts from black. Colours early in the list sink towards black and later ones stay bright,
+      // so the gradient flows out of dark sections into colour.
+      let labs = list.map(toLab);
+      if (env.dark === true || env.dark === "true") {
+        const darkest = labs.reduce((a, c) => (c[0] < a[0] ? c : a));
+        const black = [0.08, darkest[1] * 0.3, darkest[2] * 0.3];
+        if (labs.length < 6) labs.unshift(black); else labs[0] = black;
+        const n = labs.length - 1;
+        labs = labs.map(([L, A, B], i) => {
+          if (i === 0) return [L, A, B];
+          const k = 0.3 + 0.62 * Math.pow(i / n, 0.8);   // 0.3 near the start of the list, about 0.9 at the end
+          return [Math.min(L * k, 0.7), A * (0.55 + 0.45 * k), B * (0.55 + 0.45 * k)];   // capped, so pale pastels become rich mid-tones
+        });
+      }
       const lab = new Float32Array(18);
-      list.forEach((c, i) => lab.set(toLab(c), i * 3));
+      labs.forEach((c, i) => lab.set(c, i * 3));
       gl.uniform3fv(U("u_lab"), lab);
-      f1("u_count", list.length);
+      f1("u_count", labs.length);
       f1("u_grain", S.grain);
       f1("u_seed", S.seed);
 
@@ -329,6 +348,16 @@ template: |
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
       if (S.speed > 0) requestAnimationFrame(frame);   // speed 0 is a still image: no animation loop at all
+
+      // a click or tap starts somewhere new, unless a fixed seed is set
+      window.addEventListener("pointerdown", () => {
+        if (fixedSeed) return;
+        S.seed = Math.random() * 1000;
+        t = Math.random() * 600;
+        gl.uniform1f(U("u_seed"), S.seed);
+        gl.uniform1f(uTime, t);
+        if (S.speed === 0) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      });
     })();
   </script>
   </body>
