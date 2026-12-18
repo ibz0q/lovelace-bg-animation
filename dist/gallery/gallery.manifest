@@ -2564,7 +2564,7 @@
       "description": "Soft, glowing colour fields that slowly drift, fold and blend into each other, like a modern desktop wallpaper. Pick a preset or your own colours.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.101.mesh-gradient",
-      "hash": "06d6c45d8099755995204a492538892b060d9d2b",
+      "hash": "8d15bbdeadfcaa077ca2a523646ce9ae279408d1",
       "parameters": [
         {
           "name": "preset",
@@ -2633,7 +2633,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "Any number; changes where the colours start.",
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -2669,7 +2669,7 @@
       "description": "A soft, drifting colour gradient seen through a pane of ribbed (fluted) glass. Each rib bends the colours behind it and catches a thin line of light.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.102.fluted-glass",
-      "hash": "806781519cca9551fd8fb64c2a12f82a6393a33e",
+      "hash": "93a02e06e57889fe1cec4bab21fae183a4d0d1fa",
       "parameters": [
         {
           "name": "preset",
@@ -2744,7 +2744,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "Any number; changes the starting shapes.",
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -2781,7 +2781,7 @@
       "description": "Overlapping layers of soft, hill-like ridges that cast gentle shadows on each other and slowly shift, lit by a warm glow from behind.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.103.layered-ridges",
-      "hash": "4d4adbebf4ded0754a5774ca90d0566269789477",
+      "hash": "6cc2bd99b4421b18bf6e20fa2994a0429972b96e",
       "parameters": [
         {
           "name": "preset",
@@ -2856,7 +2856,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "Any number; changes the starting shapes.",
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -2893,7 +2893,7 @@
       "description": "Glossy ribbons of colour that ripple and roll like folded silk, flowing from warm to cool.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.104.silk-waves",
-      "hash": "81de27cc387383495005a9754517861734820892",
+      "hash": "8f84f71a9865d922facf0f596569f9bd83101369",
       "parameters": [
         {
           "name": "preset",
@@ -2968,7 +2968,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "Any number; changes the starting shapes.",
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -3005,7 +3005,7 @@
       "description": "Soft beams of colour fanning out from a glowing centre, like light through a prism, slowly turning and swirling.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.105.prism-bloom",
-      "hash": "6dda9b2f8195b5989a3962f2cc1c0d6bbc104800",
+      "hash": "bd9a9d401d7a0e68ee0e4169ea448ec594015c19",
       "parameters": [
         {
           "name": "preset",
@@ -3072,7 +3072,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "Any number; changes the starting shapes.",
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -3097,6 +3097,458 @@
         "gradient",
         "webgl",
         "spectrum",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.106.petal-bloom",
+      "version": "v1",
+      "name": "Petal Bloom",
+      "description": "Large, curved petals open from the bottom of the screen like a flower in bloom, layered one behind another, softly lit and gently swaying.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.106.petal-bloom",
+      "hash": "9f2e8f506bb63fd0c862b418a1be38ed5b929d15",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Amber",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Amber",
+            "Orchid",
+            "Lagoon",
+            "Rosewood",
+            "Glacier",
+            "Graphite"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB), from the background and outer petals to the inner petals, to use instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "petals",
+          "default": 11,
+          "description": "Number of petals, 3 to 14.",
+          "type": "number",
+          "helper": "number(3-14)",
+          "behavior": "environment"
+        },
+        {
+          "name": "spread",
+          "default": 60,
+          "description": "How wide the petals fan out, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "curl",
+          "default": 50,
+          "description": "How much each petal curves outwards towards its tip, 0 (straight) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "sway",
+          "default": 50,
+          "description": "How much the petals sway and breathe, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "depth",
+          "default": 60,
+          "description": "Strength of the shadows and lit edges between petals, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 20,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
+          "type": "number",
+          "helper": "number(5-120)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 60,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "layers",
+        "flower",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.107.liquid-marble",
+      "version": "v1",
+      "name": "Liquid Marble",
+      "description": "Colours swirl and fold into each other like slowly stirred paint, with a soft, glossy sheen along the flow.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.107.liquid-marble",
+      "hash": "f02cc9a76f79a5b0bddc9c834e2fbf2884530120",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Indigo",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Indigo",
+            "Tide",
+            "Magma",
+            "Sorbet",
+            "Jade",
+            "Mercury"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB) to use instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "swirl",
+          "default": 55,
+          "description": "How strongly the colours twist into each other, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "scale",
+          "default": 40,
+          "description": "Size of the swirls, 0 (large and calm) to 100 (small and busy).",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "gloss",
+          "default": 50,
+          "description": "Strength of the sheen along the flow, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 20,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
+          "type": "number",
+          "helper": "number(5-120)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 50,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "liquid",
+        "swirl",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.108.soft-orbs",
+      "version": "v1",
+      "name": "Soft Orbs",
+      "description": "Out-of-focus discs of light drift and overlap in the dark, like city lights seen through a blurred lens.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.108.soft-orbs",
+      "hash": "7e3f72292e04a041ab57fa456e2020a43b358ae4",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Twilight",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Twilight",
+            "City",
+            "Meadow",
+            "Candy",
+            "Frost",
+            "Ember"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "2 to 6 colours (#RRGGBB). The first is the background; the rest are the lights. Used instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "orbs",
+          "default": 12,
+          "description": "Number of lights, 3 to 16.",
+          "type": "number",
+          "helper": "number(3-16)",
+          "behavior": "environment"
+        },
+        {
+          "name": "size",
+          "default": 50,
+          "description": "Size of the lights, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "blur",
+          "default": 45,
+          "description": "How soft the edge of each light is, 0 (crisp disc) to 100 (fully blurred).",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "glow",
+          "default": 70,
+          "description": "Brightness of the lights, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 20,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
+          "type": "number",
+          "helper": "number(5-120)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 50,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "bokeh",
+        "lights",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.109.light-curtains",
+      "version": "v1",
+      "name": "Light Curtains",
+      "description": "Tall, glowing curtains of light hang in a dark sky and slowly ripple, like the northern lights.",
+      "author": "ibz0q",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.109.light-curtains",
+      "hash": "998d1289b23333d4383830fad5e7c412da128611",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Polar",
+          "description": "Colour preset. Ignored when colours is set.",
+          "type": "string",
+          "enum": [
+            "Polar",
+            "Solar",
+            "Rose",
+            "Lagoon",
+            "Violet",
+            "Mono"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "3 to 6 colours (#RRGGBB). The first is the sky; the rest colour the curtains from the bottom edge upwards. Used instead of a preset.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "curtains",
+          "default": 3,
+          "description": "Number of curtain layers, 1 to 5.",
+          "type": "number",
+          "helper": "number(1-5)",
+          "behavior": "environment"
+        },
+        {
+          "name": "height",
+          "default": 55,
+          "description": "How tall the curtains reach, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "sway",
+          "default": 50,
+          "description": "How much the curtains fold and ripple, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "rays",
+          "default": 50,
+          "description": "Strength of the fine vertical rays, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 22,
+          "description": "How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "grain",
+          "default": 30,
+          "description": "Fine film grain that hides colour banding, 0 (off) to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "seed",
+          "default": 0,
+          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "type": "number",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.",
+          "type": "number",
+          "helper": "number(5-120)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 50,
+          "description": "Render resolution in percent, 25 to 100. Lower is lighter on slow devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "gradient",
+        "webgl",
+        "aurora",
+        "lights",
         "ambient",
         "slow",
         "offline"
