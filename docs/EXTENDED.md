@@ -16,13 +16,14 @@ This file is generated through an Github Action, if any of the image previews do
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Polar`)
 - `colours` - 3 to 6 colours (#RRGGBB). The first is the sky; the rest colour the curtains from the bottom edge upwards. Used instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `curtains` - Number of curtain layers, 1 to 5. (defaults: `3`)
 - `height` - How tall the curtains reach, 0 to 100. (defaults: `55`)
 - `sway` - How much the curtains fold and ripple, 0 to 100. (defaults: `50`)
 - `rays` - Strength of the fine vertical rays, 0 to 100. (defaults: `50`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `22`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
 
@@ -38,13 +39,14 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Twilight`)
 - `colours` - 2 to 6 colours (#RRGGBB). The first is the background; the rest are the lights. Used instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `orbs` - Number of lights, 3 to 16. (defaults: `12`)
 - `size` - Size of the lights, 0 to 100. (defaults: `50`)
 - `blur` - How soft the edge of each light is, 0 (crisp disc) to 100 (fully blurred). (defaults: `45`)
 - `glow` - Brightness of the lights, 0 to 100. (defaults: `70`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
 
@@ -60,12 +62,13 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Indigo`)
 - `colours` - 2 to 6 colours (#RRGGBB) to use instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `swirl` - How strongly the colours twist into each other, 0 to 100. (defaults: `55`)
 - `scale` - Size of the swirls, 0 (large and calm) to 100 (small and busy). (defaults: `40`)
 - `gloss` - Strength of the sheen along the flow, 0 to 100. (defaults: `50`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
 
@@ -81,6 +84,7 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Amber`)
 - `colours` - 2 to 6 colours (#RRGGBB), from the background and outer petals to the inner petals, to use instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `petals` - Number of petals, 3 to 14. (defaults: `11`)
 - `spread` - How wide the petals fan out, 0 to 100. (defaults: `60`)
 - `curl` - How much each petal curves outwards towards its tip, 0 (straight) to 100. (defaults: `50`)
@@ -88,7 +92,7 @@ Supported params:
 - `depth` - Strength of the shadows and lit edges between petals, 0 to 100. (defaults: `60`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
@@ -104,12 +108,14 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Spectrum`)
 - `colours` - 2 to 6 colours (#RRGGBB), in order around the centre, to use instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `twist` - How much the beams swirl, 0 (straight) to 100. (defaults: `40`)
-- `glow` - Brightness of the glowing centre, 0 to 100. (defaults: `45`)
+- `glow` - Brightness of the glowing centre, 0 to 100. (defaults: `25`)
+- `gaps` - How much darkness falls between the beams and beyond the edge of the fan, 0 (none) to 100 (black gaps). (defaults: `35`)
 - `blend` - How softly neighbouring beams blend, 0 (crisp) to 100. (defaults: `50`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
 
@@ -125,13 +131,14 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Coral`)
 - `colours` - 2 to 6 colours (#RRGGBB), from the top ribbon to the bottom, to use instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `ribbons` - Number of ribbons, 3 to 14. (defaults: `9`)
 - `waviness` - How much the ribbons ripple, 0 (flat) to 100. (defaults: `55`)
 - `gloss` - Shine and shading on each ribbon, 0 to 100. (defaults: `55`)
 - `angle` - Tilt of the ribbons in degrees. (defaults: `-14`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `25`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
@@ -147,13 +154,14 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Plum`)
 - `colours` - 2 to 6 colours (#RRGGBB), from the back layer to the front layer, to use instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `layers` - Number of ridge layers, 3 to 12. (defaults: `7`)
 - `shadow` - Depth of the shadow each ridge casts, 0 to 100. (defaults: `60`)
 - `glow` - Brightness of the glow behind the ridges, 0 to 100. (defaults: `50`)
 - `angle` - Tilt of the ridges in degrees. (defaults: `-22`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
@@ -169,13 +177,14 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Sky`)
 - `colours` - 2 to 6 colours (#RRGGBB) to use instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `ribs` - Number of glass ribs across the screen, 8 to 120. (defaults: `42`)
 - `refraction` - How strongly each rib bends the colours behind it, 0 to 100. (defaults: `55`)
 - `sheen` - Strength of the light and shade on each rib, 0 to 100. (defaults: `55`)
 - `angle` - Rib direction in degrees; 0 is vertical. (defaults: `0`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
@@ -191,12 +200,13 @@ Supported params:
 Supported params:
 - `preset` - Colour preset. Ignored when colours is set. (defaults: `Dusk`)
 - `colours` - 2 to 6 colours (#RRGGBB) to use instead of a preset. (defaults: `null`)
+- `dark` - Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens. (defaults: `false`)
 - `speed` - How fast the colours drift, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `25`)
 - `softness` - How wide and soft each colour field is, 0 to 100. (defaults: `55`)
 - `warp` - How much the fields bend and swirl, 0 to 100. (defaults: `45`)
 - `folds` - Strength of the soft, silk-like light folds, 0 (off) to 100. (defaults: `35`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. A soft gradient looks the same at 50 and costs a quarter of the work. (defaults: `50`)
 

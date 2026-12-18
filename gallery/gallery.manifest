@@ -2564,7 +2564,7 @@
       "description": "Soft, glowing colour fields that slowly drift, fold and blend into each other, like a modern desktop wallpaper. Pick a preset or your own colours.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.101.mesh-gradient",
-      "hash": "8d15bbdeadfcaa077ca2a523646ce9ae279408d1",
+      "hash": "33e30f902dc5b43a64e531cfaa67235240a33b28",
       "parameters": [
         {
           "name": "preset",
@@ -2588,6 +2588,13 @@
           "default": null,
           "description": "2 to 6 colours (#RRGGBB) to use instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -2633,7 +2640,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -2669,7 +2676,7 @@
       "description": "A soft, drifting colour gradient seen through a pane of ribbed (fluted) glass. Each rib bends the colours behind it and catches a thin line of light.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.102.fluted-glass",
-      "hash": "93a02e06e57889fe1cec4bab21fae183a4d0d1fa",
+      "hash": "84fbdd4738dc57e52b1f4a721d2fd9f0b96e903a",
       "parameters": [
         {
           "name": "preset",
@@ -2691,6 +2698,13 @@
           "default": null,
           "description": "2 to 6 colours (#RRGGBB) to use instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -2744,7 +2758,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -2781,7 +2795,7 @@
       "description": "Overlapping layers of soft, hill-like ridges that cast gentle shadows on each other and slowly shift, lit by a warm glow from behind.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.103.layered-ridges",
-      "hash": "6cc2bd99b4421b18bf6e20fa2994a0429972b96e",
+      "hash": "90a16f22849c5a561649225fef628da0dc86f27f",
       "parameters": [
         {
           "name": "preset",
@@ -2803,6 +2817,13 @@
           "default": null,
           "description": "2 to 6 colours (#RRGGBB), from the back layer to the front layer, to use instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -2856,7 +2877,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -2893,7 +2914,7 @@
       "description": "Glossy ribbons of colour that ripple and roll like folded silk, flowing from warm to cool.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.104.silk-waves",
-      "hash": "8f84f71a9865d922facf0f596569f9bd83101369",
+      "hash": "36da7d82f713547155f87fdabd457ddfbd8b5993",
       "parameters": [
         {
           "name": "preset",
@@ -2915,6 +2936,13 @@
           "default": null,
           "description": "2 to 6 colours (#RRGGBB), from the top ribbon to the bottom, to use instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -2968,7 +2996,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -3005,7 +3033,7 @@
       "description": "Soft beams of colour fanning out from a glowing centre, like light through a prism, slowly turning and swirling.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.105.prism-bloom",
-      "hash": "bd9a9d401d7a0e68ee0e4169ea448ec594015c19",
+      "hash": "d09df707dc1d05fa5f8b1c8a2bee22e22560dd8e",
       "parameters": [
         {
           "name": "preset",
@@ -3030,6 +3058,13 @@
           "behavior": "environment"
         },
         {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
+          "behavior": "environment"
+        },
+        {
           "name": "twist",
           "default": 40,
           "description": "How much the beams swirl, 0 (straight) to 100.",
@@ -3039,8 +3074,16 @@
         },
         {
           "name": "glow",
-          "default": 45,
+          "default": 25,
           "description": "Brightness of the glowing centre, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "gaps",
+          "default": 35,
+          "description": "How much darkness falls between the beams and beyond the edge of the fan, 0 (none) to 100 (black gaps).",
           "type": "number",
           "helper": "number(0-100)",
           "behavior": "environment"
@@ -3072,7 +3115,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -3109,7 +3152,7 @@
       "description": "Large, curved petals open from the bottom of the screen like a flower in bloom, layered one behind another, softly lit and gently swaying.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.106.petal-bloom",
-      "hash": "9f2e8f506bb63fd0c862b418a1be38ed5b929d15",
+      "hash": "5501284a34b9891bdc61d403e2f1eeef6fcb2413",
       "parameters": [
         {
           "name": "preset",
@@ -3131,6 +3174,13 @@
           "default": null,
           "description": "2 to 6 colours (#RRGGBB), from the background and outer petals to the inner petals, to use instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -3192,7 +3242,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -3230,7 +3280,7 @@
       "description": "Colours swirl and fold into each other like slowly stirred paint, with a soft, glossy sheen along the flow.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.107.liquid-marble",
-      "hash": "f02cc9a76f79a5b0bddc9c834e2fbf2884530120",
+      "hash": "3e39c86a123ce1536f4f00a82ab9c46487c23ac2",
       "parameters": [
         {
           "name": "preset",
@@ -3252,6 +3302,13 @@
           "default": null,
           "description": "2 to 6 colours (#RRGGBB) to use instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -3297,7 +3354,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -3335,7 +3392,7 @@
       "description": "Out-of-focus discs of light drift and overlap in the dark, like city lights seen through a blurred lens.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.108.soft-orbs",
-      "hash": "7e3f72292e04a041ab57fa456e2020a43b358ae4",
+      "hash": "d8d2dc679f81270a95a62d0a12bced6fa626992d",
       "parameters": [
         {
           "name": "preset",
@@ -3357,6 +3414,13 @@
           "default": null,
           "description": "2 to 6 colours (#RRGGBB). The first is the background; the rest are the lights. Used instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -3410,7 +3474,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
@@ -3448,7 +3512,7 @@
       "description": "Tall, glowing curtains of light hang in a dark sky and slowly ripple, like the northern lights.",
       "author": "ibz0q",
       "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.109.light-curtains",
-      "hash": "998d1289b23333d4383830fad5e7c412da128611",
+      "hash": "f2f5796bd2abfaf97c37aee270bcf26c2d808c40",
       "parameters": [
         {
           "name": "preset",
@@ -3470,6 +3534,13 @@
           "default": null,
           "description": "3 to 6 colours (#RRGGBB). The first is the sky; the rest colour the curtains from the bottom edge upwards. Used instead of a preset.",
           "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "dark",
+          "default": false,
+          "description": "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens.",
+          "type": "boolean",
           "behavior": "environment"
         },
         {
@@ -3523,7 +3594,7 @@
         {
           "name": "seed",
           "default": 0,
-          "description": "0 starts somewhere different every time it loads. Any other number always starts the same way.",
+          "description": "0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.",
           "type": "number",
           "behavior": "environment"
         },
