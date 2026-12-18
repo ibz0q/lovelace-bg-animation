@@ -1,7 +1,7 @@
 version: v1
 metadata:
   name: Petal Bloom
-  description: Large, soft petals fan out from the bottom of the screen like an opening flower, overlapping in layers and gently swaying.
+  description: Large, curved petals open from the bottom of the screen like a flower in bloom, layered one behind another, softly lit and gently swaying.
   author: ibz0q
   source: https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.106.petal-bloom
   tags:
@@ -31,7 +31,7 @@ parameters:
     type: array
     behavior: environment
   - name: petals
-    default: 9
+    default: 11
     description: Number of petals, 3 to 14.
     type: number
     helper: number(3-14)
@@ -39,6 +39,12 @@ parameters:
   - name: spread
     default: 60
     description: How wide the petals fan out, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: curl
+    default: 50
+    description: How much each petal curves outwards towards its tip, 0 (straight) to 100.
     type: number
     helper: number(0-100)
     behavior: environment
@@ -175,6 +181,7 @@ template: |
   uniform float u_spread;
   uniform float u_sway;
   uniform float u_depth;
+  uniform float u_curl;
 
   // colour at t (0 = background and outer petals, 1 = innermost petal)
   vec3 ramp(float t) {
@@ -194,41 +201,53 @@ template: |
     float t = u_time;
     float aa = 1.5 / u_res.y;
 
-    // the flower grows from just below the bottom edge
-    vec2 v = p - vec2(0.0, -0.72);
+    // the flower grows from below the bottom edge
+    vec2 v = p - vec2(0.0, -0.74);
     float r = length(v);
     float ang = atan(v.x, v.y);                      // 0 = straight up
 
-    // backdrop: the first colour, a little lighter towards the top
+    // backdrop: the first colour, with a soft halo where the flower opens
     vec3 lab = u_lab[0];
-    lab.x += 0.05 * (uv.y - 0.3);
+    lab.x += 0.07 * exp(-r * r / 0.9) - 0.03;
 
-    // petals are laid from the outside in, alternating left and right, so inner ones overlap outer ones
+    // petals are laid from the outside in, alternating left and right; inner ones are shorter, so every layer shows
     for (int i = 0; i < 14; i++) {
       float k = float(i);
       if (k >= u_petals) break;
       float f = k / max(u_petals - 1.0, 1.0);
       float side = mod(k, 2.0) < 0.5 ? -1.0 : 1.0;
+      float rnd = hash(vec2(k * 5.0 + 2.0, u_seed + 3.0));
       float dir = side * (1.0 - f) * u_spread
-                + u_sway * 0.09 * sin(t * (0.16 + 0.03 * k) + k * 1.9 + u_seed);
-      float len = (0.95 + 0.5 * f + 0.12 * sin(k * 2.4 + u_seed))
-                * (1.0 + u_sway * 0.05 * sin(t * 0.13 + k * 1.3));
-      float halfWidth = 0.42 - 0.12 * f;
-      float da = ang - dir;
-      float shape = pow(max(cos(clamp(da / halfWidth, -1.0, 1.0) * 1.5708), 0.0), 0.55);
-      float d = r - len * shape;                      // inside the petal when d < 0
+                + u_sway * 0.07 * sin(t * (0.16 + 0.03 * k) + k * 1.9 + u_seed);
+      float len = (1.60 - 0.30 * f + 0.12 * (rnd - 0.5)) * (1.0 + u_sway * 0.04 * sin(t * 0.13 + k * 1.3));
 
-      lab.x -= u_depth * 0.10 * exp(-max(d, 0.0) / 0.06);          // shadow on what lies behind
-      vec3 col = ramp(0.12 + 0.88 * f);
-      col.x += 0.10 * (r / len - 0.55);                             // lighter towards the tip
-      col.x += u_depth * 0.06 * exp(min(d, 0.0) / 0.025);          // lit edge
-      col.x -= 0.05 * side * da / halfWidth;                        // one half of each petal turns from the light
+      // each petal curls away from the centre as it grows, more so towards its tip
+      float da = ang - dir - clamp(dir / 0.5, -1.0, 1.0) * u_curl * 0.5 * (r / len) * (r / len);
+      float along = r * cos(da);
+      float across = r * sin(da);
+      float s = clamp(along / len, 0.0, 1.0);
+      // teardrop outline: narrow at the base, widest past the middle, rounded at the tip
+      float halfWidth = len * (0.21 + 0.05 * rnd) * pow(sin(3.14159 * pow(s, 1.25)), 0.7);
+      float d = max(abs(across) - halfWidth, max(along - len, -along));   // inside the petal when d < 0
+      float x = across / max(halfWidth, 1e-3);                            // -1 .. 1 across the petal
+
+      lab.x -= u_depth * 0.13 * exp(-max(d, 0.0) / 0.09);                // wide, soft shadow on what lies behind
+
+      // colour deepens towards the base and lightens towards the tip
+      vec3 col = ramp(clamp(0.10 + 0.82 * f + 0.14 * (s - 0.5), 0.0, 1.0));
+      col.x += 0.13 * (s - 0.45);
+      col.x += 0.07 * x * (dir < 0.0 ? 1.0 : -1.0);                                          // the side facing the centre catches the light
+      col.x -= 0.035 * exp(-x * x * 18.0) * smoothstep(0.05, 0.5, s);   // a faint crease down the middle
+      float rim = exp(min(d, 0.0) / 0.035);
+      col.x += u_depth * 0.09 * rim;                                      // glowing, slightly paler edge
+      col.yz *= 1.0 - 0.25 * u_depth * rim;
       lab = mix(lab, col, smoothstep(aa, -aa, d));
     }
 
     // a warm glow at the heart of the flower
-    float heart = exp(-r * r / 0.10);
-    lab.x += 0.10 * heart;
+    float heart = exp(-r * r / 0.16);
+    lab.x += 0.12 * heart;
+    lab.yz *= 1.0 - 0.3 * heart;
     lab.x -= 0.06 * dot(p, p);
     gl_FragColor = finish(lab);
   }
@@ -301,8 +320,9 @@ template: |
       f1("u_grain", S.grain);
       f1("u_seed", S.seed);
 
-      f1("u_petals", Math.round(num(env.petals, 9, 3, 14)));
-      f1("u_spread", 0.5 + num(env.spread, 60, 0, 100) / 100 * 1.1);
+      f1("u_petals", Math.round(num(env.petals, 11, 3, 14)));
+      f1("u_spread", 0.45 + num(env.spread, 60, 0, 100) / 100 * 0.95);
+      f1("u_curl", num(env.curl, 50, 0, 100) / 100);
       f1("u_sway", num(env.sway, 50, 0, 100) / 100);
       f1("u_depth", num(env.depth, 60, 0, 100) / 100);
 
