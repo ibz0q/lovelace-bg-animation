@@ -1,0 +1,329 @@
+version: v1
+metadata:
+  name: Soft Orbs
+  description: Out-of-focus discs of light drift and overlap in the dark, like city lights seen through a blurred lens.
+  author: ibz0q
+  source: https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.108.soft-orbs
+  tags:
+    - gradient
+    - webgl
+    - bokeh
+    - lights
+    - ambient
+    - slow
+    - offline
+parameters:
+  - name: preset
+    default: Twilight
+    description: Colour preset. Ignored when colours is set.
+    type: string
+    enum:
+      - Twilight
+      - City
+      - Meadow
+      - Candy
+      - Frost
+      - Ember
+    behavior: environment
+  - name: colours
+    default: null
+    description: 2 to 6 colours (#RRGGBB). The first is the background; the rest are the lights. Used instead of a preset.
+    type: array
+    behavior: environment
+  - name: orbs
+    default: 12
+    description: Number of lights, 3 to 16.
+    type: number
+    helper: number(3-16)
+    behavior: environment
+  - name: size
+    default: 50
+    description: Size of the lights, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: blur
+    default: 45
+    description: How soft the edge of each light is, 0 (crisp disc) to 100 (fully blurred).
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: glow
+    default: 70
+    description: Brightness of the lights, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: speed
+    default: 20
+    description: How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: grain
+    default: 30
+    description: Fine film grain that hides colour banding, 0 (off) to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: seed
+    default: 0
+    description: Any number; changes the starting shapes.
+    type: number
+    behavior: environment
+  - name: frameRate
+    default: 30
+    description: Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.
+    type: number
+    helper: number(5-120)
+    behavior: environment
+  - name: resolution
+    default: 50
+    description: Render resolution in percent, 25 to 100. Lower is lighter on slow devices.
+    type: number
+    helper: number(25-100)
+    behavior: environment
+template: |
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <meta charset="UTF-8" />
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+  </head>
+  <body>
+  <canvas id="c"></canvas>
+  <script id="frag" type="x-shader/x-fragment">
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+
+  uniform vec2 u_res;
+  uniform float u_time;
+  uniform float u_seed;
+  uniform float u_grain;
+
+  const float PI = 3.14159265;
+
+  // integer permutation hash: exact whole-number maths, so every GPU (including mobile ones) gives the same result
+  float permute(float x) {
+    return mod((x * 34.0 + 10.0) * x, 289.0);
+  }
+
+  float hash(vec2 p) {
+    p = mod(floor(p), 289.0);
+    return permute(permute(p.x) + p.y) / 289.0;
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p = p * 2.03 + vec2(1.7, 9.2);
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  vec2 rot(vec2 p, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return vec2(c * p.x - s * p.y, s * p.x + c * p.y);
+  }
+
+  // Colours are passed in OKLab (a perceptual colour space) so blends stay clean and vivid.
+  vec3 oklabToLinear(vec3 c) {
+    float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+    float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+    float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+    l = l * l * l;
+    m = m * m * m;
+    s = s * s * s;
+    return vec3( 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
+  }
+
+  vec3 linearToSrgb(vec3 c) {
+    c = clamp(c, 0.0, 1.0);
+    return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+  }
+
+  // Final colour: OKLab -> sRGB, plus fine grain that hides banding.
+  vec4 finish(vec3 lab) {
+    vec3 rgb = linearToSrgb(oklabToLinear(lab));
+    rgb += (hash(gl_FragCoord.xy + floor(fract(u_time * 7.0) * 97.0)) - 0.5) * u_grain * (6.0 / 255.0);
+    return vec4(rgb, 1.0);
+  }
+
+  uniform vec3 u_lab[6];
+  uniform float u_count;
+  uniform float u_orbs;
+  uniform float u_size;
+  uniform float u_blur;
+  uniform float u_glow;
+
+  // colour of light n: cycles through every colour after the first
+  vec3 lightColour(float n) {
+    float idx = 1.0 + mod(n, max(u_count - 1.0, 1.0));
+    vec3 c = u_lab[0];
+    for (int j = 1; j < 6; j++) {
+      if (abs(float(j) - idx) < 0.5) c = u_lab[j];
+    }
+    return c;
+  }
+
+  void main() {
+    vec2 uv = gl_FragCoord.xy / u_res;
+    float aspect = u_res.x / u_res.y;
+    vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+    float t = u_time;
+
+    // the dark behind the lights, with a faint lift in the middle
+    vec3 lab = u_lab[0];
+    lab.x += 0.04 - 0.10 * dot(p, p);
+
+    for (int i = 0; i < 16; i++) {
+      float k = float(i);
+      if (k >= u_orbs) break;
+      float h1 = hash(vec2(k * 7.0 + 3.0, u_seed + 11.0));
+      float h2 = hash(vec2(k * 13.0 + 5.0, u_seed + 29.0));
+      float h3 = hash(vec2(k * 3.0 + 17.0, u_seed + 47.0));
+      // each light wanders slowly around its own home
+      // homes follow a golden-ratio sequence, which spreads them evenly instead of clumping
+      vec2 home = fract(vec2(0.5 + k * 0.7548776662, 0.5 + k * 0.5698402910) + u_seed * vec2(0.37, 0.61));
+      vec2 c = vec2((home.x - 0.5) * aspect * 1.1, (home.y - 0.5) * 1.05)
+             + vec2(sin(t * (0.07 + 0.05 * h3) + k * 2.1) * 0.16 * aspect,
+                    cos(t * (0.06 + 0.04 * h1) + k * 1.3) * 0.14);
+      float radius = (0.09 + 0.22 * h3) * u_size;
+      float d = length(p - c);
+      float edge = radius * u_blur;
+      float disc = smoothstep(radius, radius - edge, d);                       // the blurred disc
+      float ring = exp(-pow((d - radius * (1.0 - 0.5 * u_blur)) / (0.012 + 0.04 * u_blur), 2.0));   // brighter rim, like a real lens
+      float pulse = 0.75 + 0.25 * sin(t * (0.25 + 0.2 * h2) + k * 4.0);
+      float a = clamp((0.72 * disc + 0.22 * ring * disc) * u_glow * pulse * (0.55 + 0.65 * h1), 0.0, 1.0);
+
+      vec3 col = lightColour(k);
+      col.x = min(col.x + 0.08, 0.97);
+      // lights add up where they overlap: blend towards the colour and lift the brightness
+      lab.yz = mix(lab.yz, col.yz, a);
+      lab.x = min(mix(lab.x, col.x, a) + 0.12 * a, 0.98);
+    }
+    gl_FragColor = finish(lab);
+  }
+  </script>
+  <script>
+    (function () {
+      // Soft Orbs: every setting comes from the package parameters; anything left out uses its default.
+      const env = window.env || {};
+      const PRESETS = {"Twilight":["#0A0B24","#5B6CFF","#B86BFF","#FF6FB5","#FFB36B","#6BE0FF"],
+        "City":["#07080D","#FFB347","#FF6B4A","#FFE08A","#5AC8FA","#FF4F8B"],
+        "Meadow":["#06180F","#5BE39B","#C8F26B","#2FB8AC","#F5F0A0","#8FE8C8"],
+        "Candy":["#2A0F3A","#FF7AC6","#FFC36B","#8A7BFF","#6BF0D0","#FF8F8F"],
+        "Frost":["#0A1626","#9CCBFF","#E6F2FF","#6B9BFF","#B8A8FF","#8FE8F0"],
+        "Ember":["#120504","#FF5A2A","#FFA23A","#FFD27A","#C4261E","#FF7A5A"]};
+      const num = (v, def, lo, hi) => { const n = Number(v); return Math.min(hi, Math.max(lo, v === null || v === undefined || v === "" || !isFinite(n) ? def : n)); };
+      const hexOk = h => /^#?[0-9a-f]{6}$/i.test(String(h).trim());
+      let list = Array.isArray(env.colours) ? env.colours.filter(hexOk).slice(0, 6) : [];
+      if (list.length < 2) list = PRESETS[env.preset] || PRESETS["Twilight"];
+
+      // sRGB hex -> OKLab (https://bottosson.github.io/posts/oklab/)
+      function toLab(hex) {
+        const n = parseInt(String(hex).trim().replace("#", ""), 16);
+        const lin = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        const [r, g, b] = lin;
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+                1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+                0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+      }
+
+      const S = {
+        speed: Math.pow(num(env.speed, 20, 0, 100) / 100, 1.5) * 3.2,   // finer steps at the slow end
+        grain: num(env.grain, 30, 0, 100) / 100,
+        seed: num(env.seed, 0, -1e6, 1e6) % 1000,
+        fps: num(env.frameRate, 30, 5, 120),
+        scale: num(env.resolution, 50, 25, 100) / 100,
+      };
+
+      const canvas = document.getElementById("c");
+      const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
+      if (!gl) {   // no WebGL: fall back to a still CSS gradient of the same colours
+        document.body.style.background = "linear-gradient(160deg, " + list.join(", ") + ")";
+        canvas.style.display = "none";
+        return;
+      }
+      function shader(type, src) {
+        const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error("Soft Orbs:", gl.getShaderInfoLog(sh));
+        return sh;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, document.getElementById("frag").textContent));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, "a");
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+      const U = n => gl.getUniformLocation(prog, n);
+      const f1 = (n, v) => gl.uniform1f(U(n), v);
+
+      const lab = new Float32Array(18);
+      list.forEach((c, i) => lab.set(toLab(c), i * 3));
+      gl.uniform3fv(U("u_lab"), lab);
+      f1("u_count", list.length);
+      f1("u_grain", S.grain);
+      f1("u_seed", S.seed);
+
+      f1("u_orbs", Math.round(num(env.orbs, 12, 3, 16)));
+      f1("u_size", 0.5 + num(env.size, 50, 0, 100) / 100);
+      f1("u_blur", 0.06 + num(env.blur, 45, 0, 100) / 100 * 0.94);
+      f1("u_glow", 0.25 + num(env.glow, 70, 0, 100) / 100 * 0.75);
+
+      const uRes = U("u_res"), uTime = U("u_time");
+      gl.uniform1f(uTime, 0);
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * S.scale));
+        canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * S.scale));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        if (S.speed === 0) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);   // still mode redraws only when the size changes
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      // the clock loops long before float precision suffers
+      let t = 0, last = 0;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (last && now - last < 1000 / S.fps - 1) return;
+        const dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
+        last = now;
+        t = (t + dt * S.speed) % 10000;
+        gl.uniform1f(uTime, t);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      if (S.speed > 0) requestAnimationFrame(frame);   // speed 0 is a still image: no animation loop at all
+    })();
+  </script>
+  </body>
+  </html>
