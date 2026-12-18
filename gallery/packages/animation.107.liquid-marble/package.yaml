@@ -62,7 +62,7 @@ parameters:
     behavior: environment
   - name: seed
     default: 0
-    description: Any number; changes the starting shapes.
+    description: 0 starts somewhere different every time it loads. Any other number always starts the same way.
     type: number
     behavior: environment
   - name: frameRate
@@ -244,10 +244,13 @@ template: |
                 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
       }
 
+      const fixedSeed = num(env.seed, 0, -1e6, 1e6);
       const S = {
         speed: Math.pow(num(env.speed, 20, 0, 100) / 100, 1.5) * 3.2,   // finer steps at the slow end
         grain: num(env.grain, 30, 0, 100) / 100,
-        seed: num(env.seed, 0, -1e6, 1e6) % 1000,
+        // seed 0 (the default) starts somewhere new on every load; any other seed always starts the same way
+        seed: fixedSeed ? fixedSeed % 1000 : Math.random() * 1000,
+        t0: fixedSeed ? 0 : Math.random() * 600,
         fps: num(env.frameRate, 30, 5, 120),
         scale: num(env.resolution, 50, 25, 100) / 100,
       };
@@ -289,7 +292,7 @@ template: |
       f1("u_gloss", num(env.gloss, 50, 0, 100) / 100);
 
       const uRes = U("u_res"), uTime = U("u_time");
-      gl.uniform1f(uTime, 0);
+      gl.uniform1f(uTime, S.t0);
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * S.scale));
@@ -302,7 +305,7 @@ template: |
       resize();
 
       // the clock loops long before float precision suffers
-      let t = 0, last = 0;
+      let t = S.t0, last = 0;
       function frame(now) {
         requestAnimationFrame(frame);
         if (last && now - last < 1000 / S.fps - 1) return;
