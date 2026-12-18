@@ -67,9 +67,9 @@ parameters:
     behavior: environment
   - name: frameRate
     default: 30
-    description: Frames per second, 5 to 60.
+    description: Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens.
     type: number
-    helper: number(5-60)
+    helper: number(5-120)
     behavior: environment
   - name: resolution
     default: 50
@@ -106,10 +106,14 @@ template: |
   uniform float u_grain;
   uniform float u_seed;
 
+  // integer permutation hash: exact whole-number maths, so every GPU (including mobile ones) gives the same result
+  float permute(float x) {
+    return mod((x * 34.0 + 10.0) * x, 289.0);
+  }
+  
   float hash(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
+    p = mod(floor(p), 289.0);
+    return permute(permute(p.x) + p.y) / 289.0;
   }
 
   float noise(vec2 p) {
@@ -199,7 +203,7 @@ template: |
     lab.x -= 0.10 * dot(p, p);                      // gentle vignette for depth
 
     vec3 rgb = linearToSrgb(oklabToLinear(lab));
-    rgb += (hash(gl_FragCoord.xy + fract(t * 7.0) * 100.0) - 0.5) * u_grain * (6.0 / 255.0);
+    rgb += (hash(gl_FragCoord.xy + floor(fract(t * 7.0) * 97.0)) - 0.5) * u_grain * (6.0 / 255.0);
     gl_FragColor = vec4(rgb, 1.0);
   }
   </script>
@@ -242,7 +246,7 @@ template: |
       folds: num(env.folds, 35, 0, 100) / 100,
       grain: num(env.grain, 30, 0, 100) / 100,
       seed: num(env.seed, 0, -1e6, 1e6) % 1000,
-      fps: num(env.frameRate, 30, 5, 60),
+      fps: num(env.frameRate, 30, 5, 120),
       scale: num(env.resolution, 50, 25, 100) / 100,
     };
 
