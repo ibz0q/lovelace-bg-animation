@@ -227,6 +227,29 @@ bg-animation:
           categories: [Landscape, Underwater]
 ```
 
+### Colour Flow
+
+`animation.100.colour-flow` blends two to six colours that slowly flow across the screen. Every setting is optional; the quickest way to pick them is the settings panel on the [live preview](https://live-bg-animations.pages.dev/#animation.100.colour-flow): change the sliders, dropdowns and colour pickers, then press **Copy HA Config** and paste the result into your dashboard.
+
+```yaml
+      - id: animation.100.colour-flow
+        duration: false
+        parameters:
+          preset: Sunset              # Original, Sunset, Ocean, Aurora, Neon, Forest or Custom
+          direction: Circular clockwise
+          speed: 20                   # 0 (still) to 100
+          overlay: Smoke              # None or Smoke
+          smokeFade: Along the bottom # where the smoke shows
+          smokeReach: 40              # how far in it comes, 0 to 100
+```
+
+- **Your own colours:** set `preset: Custom`, then `colourCount` (2 to 6) and `colour1` to `colour6`. With 4 colours they sit in the corners, starting top left and going clockwise.
+- **Movement:** `direction` (across, diagonal, circular or radial), `speed`, `detail` (how often the blend repeats) and `waviness`.
+- **Smoke:** `overlay: Smoke`, then `overlayAmount` (thickness) and `overlayOpacity`. `smokeFade` keeps it to one side or corner (`smokeReach` and `smokeSoftness` set how far and how gently), or to one side of a line set with `smokeLine`.
+- **Slower computers, tablets and phones:** lower `resolution` (for example 50) and `frameRate` (for example 20). `speed: 0` with no smoke or water light gives a still picture that uses almost no power.
+
+The full list of settings is in [EXTENDED.md](docs/EXTENDED.md).
+
 There is also an optional card that let's you control bg's:
 
 ![alt text](docs/card.png)
