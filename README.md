@@ -9,6 +9,12 @@ Replace Home Assistant's background with an animation! Preview all: [here](https
 
 <table>
 <tr>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.109.light-curtains"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.109.light-curtains/preview.gif" width="200" alt="Light Curtains"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.109.light-curtains">Light Curtains</a></sub></td>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.108.soft-orbs"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.108.soft-orbs/preview.gif" width="200" alt="Soft Orbs"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.108.soft-orbs">Soft Orbs</a></sub></td>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.107.liquid-marble"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.107.liquid-marble/preview.gif" width="200" alt="Liquid Marble"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.107.liquid-marble">Liquid Marble</a></sub></td>
+<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.106.petal-bloom"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.106.petal-bloom/preview.gif" width="200" alt="Petal Bloom"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.106.petal-bloom">Petal Bloom</a></sub></td>
+</tr>
+<tr>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.105.prism-bloom"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.105.prism-bloom/preview.gif" width="200" alt="Prism Bloom"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.105.prism-bloom">Prism Bloom</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.104.silk-waves"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.104.silk-waves/preview.gif" width="200" alt="Silk Waves"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.104.silk-waves">Silk Waves</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.103.layered-ridges"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.103.layered-ridges/preview.gif" width="200" alt="Layered Ridges"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.103.layered-ridges">Layered Ridges</a></sub></td>
@@ -32,24 +38,18 @@ Replace Home Assistant's background with an animation! Preview all: [here](https
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#application.1.media-background"><img src="https://live-bg-animations.pages.dev/gallery/metadata/application.1.media-background/preview.gif" width="200" alt="Media Background"></a><br><sub><a href="https://live-bg-animations.pages.dev/#application.1.media-background">Media Background</a></sub></td>
 <td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.90.aurora"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.90.aurora/preview.gif" width="200" alt="Icelandic Aurora"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.90.aurora">Icelandic Aurora</a></sub></td>
 </tr>
-<tr>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.89.shamrocks"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.89.shamrocks/preview.gif" width="200" alt="Shamrock"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.89.shamrocks">Shamrock</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.88.fish-tank"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.88.fish-tank/preview.gif" width="200" alt="Fish Tank"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.88.fish-tank">Fish Tank</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#animation.87.point-sprites"><img src="https://live-bg-animations.pages.dev/gallery/metadata/animation.87.point-sprites/preview.gif" width="200" alt="Point Sprites"></a><br><sub><a href="https://live-bg-animations.pages.dev/#animation.87.point-sprites">Point Sprites</a></sub></td>
-<td align="center" width="25%"><a href="https://live-bg-animations.pages.dev/#generator.86.silky-carpet"><img src="https://live-bg-animations.pages.dev/gallery/metadata/generator.86.silky-carpet/preview.gif" width="200" alt="Silky Carpet"></a><br><sub><a href="https://live-bg-animations.pages.dev/#generator.86.silky-carpet">Silky Carpet</a></sub></td>
-</tr>
 </table>
 
-[See all 95 backgrounds with previews](docs/EXTENDED.md)
+[See all 99 backgrounds with previews](docs/EXTENDED.md)
 <!-- latest-backgrounds:end -->
 
  
 ## 🎀 Tributes (Artists featured)
 
  - Jack Rugile (13)
+ - ibz0q (9)
  - Ben Matthews (8)
  - Dillon (6)
- - ibz0q (5)
  - Ibz (5)
  - Alex Andrix (5)
  - Bas Groothedde (5)

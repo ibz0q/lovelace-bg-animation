@@ -4,9 +4,97 @@
 
 This file is generated through an Github Action, if any of the image previews do not load. There is an issue with the action.  
 
-## All backgrounds (95 total) - Newest first
+## All backgrounds (99 total) - Newest first
 
 
+
+###  > animation.109.light-curtains (Light Curtains - Tall, glowing curtains of light hang in a dark sky and slowly ripple, like the northern lights.)
+
+`- id: animation.109.light-curtains`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Polar`)
+- `colours` - 3 to 6 colours (#RRGGBB). The first is the sky; the rest colour the curtains from the bottom edge upwards. Used instead of a preset. (defaults: `null`)
+- `curtains` - Number of curtain layers, 1 to 5. (defaults: `3`)
+- `height` - How tall the curtains reach, 0 to 100. (defaults: `55`)
+- `sway` - How much the curtains fold and ripple, 0 to 100. (defaults: `50`)
+- `rays` - Strength of the fine vertical rays, 0 to 100. (defaults: `50`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `22`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.109.light-curtains/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.109.light-curtains) - *Author: ibz0q* - Offline support? **Yes**
+
+###  > animation.108.soft-orbs (Soft Orbs - Out-of-focus discs of light drift and overlap in the dark, like city lights seen through a blurred lens.)
+
+`- id: animation.108.soft-orbs`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Twilight`)
+- `colours` - 2 to 6 colours (#RRGGBB). The first is the background; the rest are the lights. Used instead of a preset. (defaults: `null`)
+- `orbs` - Number of lights, 3 to 16. (defaults: `12`)
+- `size` - Size of the lights, 0 to 100. (defaults: `50`)
+- `blur` - How soft the edge of each light is, 0 (crisp disc) to 100 (fully blurred). (defaults: `45`)
+- `glow` - Brightness of the lights, 0 to 100. (defaults: `70`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.108.soft-orbs/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.108.soft-orbs) - *Author: ibz0q* - Offline support? **Yes**
+
+###  > animation.107.liquid-marble (Liquid Marble - Colours swirl and fold into each other like slowly stirred paint, with a soft, glossy sheen along the flow.)
+
+`- id: animation.107.liquid-marble`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Indigo`)
+- `colours` - 2 to 6 colours (#RRGGBB) to use instead of a preset. (defaults: `null`)
+- `swirl` - How strongly the colours twist into each other, 0 to 100. (defaults: `55`)
+- `scale` - Size of the swirls, 0 (large and calm) to 100 (small and busy). (defaults: `40`)
+- `gloss` - Strength of the sheen along the flow, 0 to 100. (defaults: `50`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.107.liquid-marble/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.107.liquid-marble) - *Author: ibz0q* - Offline support? **Yes**
+
+###  > animation.106.petal-bloom (Petal Bloom - Large, curved petals open from the bottom of the screen like a flower in bloom, layered one behind another, softly lit and gently swaying.)
+
+`- id: animation.106.petal-bloom`
+
+
+Supported params:
+- `preset` - Colour preset. Ignored when colours is set. (defaults: `Amber`)
+- `colours` - 2 to 6 colours (#RRGGBB), from the background and outer petals to the inner petals, to use instead of a preset. (defaults: `null`)
+- `petals` - Number of petals, 3 to 14. (defaults: `11`)
+- `spread` - How wide the petals fan out, 0 to 100. (defaults: `60`)
+- `curl` - How much each petal curves outwards towards its tip, 0 (straight) to 100. (defaults: `50`)
+- `sway` - How much the petals sway and breathe, 0 to 100. (defaults: `50`)
+- `depth` - Strength of the shadows and lit edges between petals, 0 to 100. (defaults: `60`)
+- `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
+- `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
+- `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
+- `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.106.petal-bloom/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.106.petal-bloom) - *Author: ibz0q* - Offline support? **Yes**
 
 ###  > animation.105.prism-bloom (Prism Bloom - Soft beams of colour fanning out from a glowing centre, like light through a prism, slowly turning and swirling.)
 
@@ -21,7 +109,7 @@ Supported params:
 - `blend` - How softly neighbouring beams blend, 0 (crisp) to 100. (defaults: `50`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `50`)
 
@@ -43,7 +131,7 @@ Supported params:
 - `angle` - Tilt of the ribbons in degrees. (defaults: `-14`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `25`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
@@ -65,7 +153,7 @@ Supported params:
 - `angle` - Tilt of the ridges in degrees. (defaults: `-22`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
@@ -87,7 +175,7 @@ Supported params:
 - `angle` - Rib direction in degrees; 0 is vertical. (defaults: `0`)
 - `speed` - How fast it moves, 0 to 100. 0 is a still image (no animation, almost no CPU); 1 to 10 drift very slowly. (defaults: `20`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - Any number; changes the starting shapes. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. Lower is lighter on slow devices. (defaults: `60`)
 
@@ -108,7 +196,7 @@ Supported params:
 - `warp` - How much the fields bend and swirl, 0 to 100. (defaults: `45`)
 - `folds` - Strength of the soft, silk-like light folds, 0 (off) to 100. (defaults: `35`)
 - `grain` - Fine film grain that hides colour banding, 0 (off) to 100. (defaults: `30`)
-- `seed` - Any number; changes where the colours start. (defaults: `0`)
+- `seed` - 0 starts somewhere different every time it loads. Any other number always starts the same way. (defaults: `0`)
 - `frameRate` - Frames per second, 5 to 120. Use 60 or more for extra smooth motion on fast screens. (defaults: `30`)
 - `resolution` - Render resolution in percent, 25 to 100. A soft gradient looks the same at 50 and costs a quarter of the work. (defaults: `50`)
 
