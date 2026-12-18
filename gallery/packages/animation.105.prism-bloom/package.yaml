@@ -46,6 +46,12 @@ parameters:
     type: number
     helper: number(0-100)
     behavior: environment
+  - name: fade
+    default: 60
+    description: How far the colours fade into darkness away from the light, 0 (no fade) to 100 (black across most of the screen).
+    type: number
+    helper: number(0-100)
+    behavior: environment
   - name: blend
     default: 50
     description: How softly neighbouring beams blend, 0 (crisp) to 100.
@@ -172,6 +178,7 @@ template: |
   uniform float u_twist;
   uniform float u_glow;
   uniform float u_blend;
+  uniform float u_fade;
 
   void main() {
     vec2 uv = gl_FragCoord.xy / u_res;
@@ -212,9 +219,11 @@ template: |
     float core = exp(-r * r / 0.16);
     lab.x = mix(lab.x, 0.95, u_glow * 0.7 * core);
     lab.yz *= 1.0 - u_glow * 0.6 * core;
-    // colours deepen with distance from the light, so the far side of the screen is rich rather than washed out
-    lab.x -= 0.05 + 0.16 * smoothstep(0.5, 2.1, r);
-    lab.yz *= 1.0 + 0.12 * smoothstep(0.5, 2.1, r);
+    // the beams fade into darkness as they travel away from the light; fade sets how soon
+    float far = smoothstep(0.35, 0.35 + 1.9 * (1.15 - min(u_fade, 1.1)), r);
+    float keep = mix(1.0, 0.06, far * min(u_fade * 1.25, 1.0));
+    lab.x *= keep;
+    lab.yz *= mix(1.0, 0.55, far * u_fade) * (1.0 + 0.15 * (1.0 - far));
     gl_FragColor = finish(lab);
   }
   </script>
@@ -305,6 +314,7 @@ template: |
 
       f1("u_twist", num(env.twist, 40, 0, 100) / 100);
       f1("u_glow", num(env.glow, 25, 0, 100) / 100);
+      f1("u_fade", num(env.fade, 60, 0, 100) / 100 * (env.dark === true || env.dark === "true" ? 1.08 : 1.0));
       f1("u_blend", 0.25 + num(env.blend, 50, 0, 100) / 100 * 0.75);
 
       const uRes = U("u_res"), uTime = U("u_time");
