@@ -29,6 +29,11 @@ parameters:
     description: 2 to 6 colours (#RRGGBB), in order around the centre, to use instead of a preset.
     type: array
     behavior: environment
+  - name: dark
+    default: false
+    description: "Dark mode: the colours start from black, so part of the background is dark. Good for dark rooms and dark screens."
+    type: boolean
+    behavior: environment
   - name: twist
     default: 40
     description: How much the beams swirl, 0 (straight) to 100.
@@ -36,8 +41,14 @@ parameters:
     helper: number(0-100)
     behavior: environment
   - name: glow
-    default: 45
+    default: 25
     description: Brightness of the glowing centre, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: gaps
+    default: 35
+    description: How much darkness falls between the beams and beyond the edge of the fan, 0 (none) to 100 (black gaps).
     type: number
     helper: number(0-100)
     behavior: environment
@@ -61,7 +72,7 @@ parameters:
     behavior: environment
   - name: seed
     default: 0
-    description: 0 starts somewhere different every time it loads. Any other number always starts the same way.
+    description: 0 starts somewhere different every time it loads, and again when the background is clicked. Any other number always starts the same way.
     type: number
     behavior: environment
   - name: frameRate
@@ -167,6 +178,7 @@ template: |
   uniform float u_twist;
   uniform float u_glow;
   uniform float u_blend;
+  uniform float u_gaps;
 
   void main() {
     vec2 uv = gl_FragCoord.xy / u_res;
@@ -174,8 +186,12 @@ template: |
     vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
     float t = u_time;
 
-    // the light source sits just past the lower-left corner and wanders a little
-    vec2 c = vec2(-0.5 * aspect - 0.12 + 0.08 * sin(t * 0.07 + u_seed), -0.62 + 0.06 * cos(t * 0.05 + u_seed));
+    // the light sits just outside the edge of the screen: the seed picks where, and it slowly travels around the edge
+    float phi = u_seed * 2.39996 + t * 0.012;
+    vec2 dir = vec2(cos(phi), sin(phi));
+    // push it along that direction until it is past the edge of the screen, so its point never shows
+    vec2 c = dir / max(abs(dir.x) / (0.5 * aspect), abs(dir.y) / 0.5) * 1.12 + dir * 0.06
+           + vec2(0.04 * sin(t * 0.07 + u_seed), 0.03 * cos(t * 0.05 + u_seed));
     vec2 v = p - c;
     float r = length(v);
     float a = atan(v.y, v.x)
@@ -202,12 +218,20 @@ template: |
     float cl = length(lab.yz);
     lab.yz *= min((chroma / wsum) / max(cl, 1e-4), 1.8);
 
-    // faint light rays, a soft white bloom from the source, and gentle falloff far from it
+    // dark gaps: black falls between neighbouring beams and beyond the edges of the fan, so the dark takes the beams' shape
+    float pos = u / spacing;
+    float gap = abs(pos - floor(pos + 0.5));                       // 0 at the centre of a beam, 0.5 midway between two
+    float outside = max(max(-u, u - 1.0), 0.0) / spacing;          // how far past the first or last beam
+    // outside the fan always falls to deep dark; between the beams, gaps sets how dark it gets
+    float dark = (u < 0.0 || u > 1.0) ? smoothstep(0.0, 0.9, outside) * max(u_gaps, 0.9) : smoothstep(0.3, 0.5, gap) * u_gaps;
+    lab.x *= mix(1.0, 0.08, dark);
+    lab.yz *= mix(1.0, 0.45, dark);
+
+    // faint light rays and a soft white bloom at the source
     lab.x += 0.035 * (noise(vec2(a * 14.0, t * 0.12)) - 0.5) * smoothstep(0.1, 0.8, r);
-    float core = exp(-r * r / 0.35);
-    lab.x = mix(lab.x, 0.98, u_glow * 0.8 * core);
-    lab.yz *= 1.0 - u_glow * 0.7 * core;
-    lab.x -= 0.08 * smoothstep(1.0, 2.2, r);
+    float core = exp(-r * r / 0.16);
+    lab.x = mix(lab.x, 0.95, u_glow * 0.7 * core);
+    lab.yz *= 1.0 - u_glow * 0.6 * core;
     gl_FragColor = finish(lab);
   }
   </script>
@@ -275,15 +299,30 @@ template: |
       const U = n => gl.getUniformLocation(prog, n);
       const f1 = (n, v) => gl.uniform1f(U(n), v);
 
+      // dark mode: the palette starts from black. Colours early in the list sink towards black and later ones stay bright,
+      // so the gradient flows out of dark sections into colour.
+      let labs = list.map(toLab);
+      if (env.dark === true || env.dark === "true") {
+        const darkest = labs.reduce((a, c) => (c[0] < a[0] ? c : a));
+        const black = [0.08, darkest[1] * 0.3, darkest[2] * 0.3];
+        if (labs.length < 6) labs.unshift(black); else labs[0] = black;
+        const n = labs.length - 1;
+        labs = labs.map(([L, A, B], i) => {
+          if (i === 0) return [L, A, B];
+          const k = 0.3 + 0.62 * Math.pow(i / n, 0.8);   // 0.3 near the start of the list, about 0.9 at the end
+          return [Math.min(L * k, 0.7), A * (0.55 + 0.45 * k), B * (0.55 + 0.45 * k)];   // capped, so pale pastels become rich mid-tones
+        });
+      }
       const lab = new Float32Array(18);
-      list.forEach((c, i) => lab.set(toLab(c), i * 3));
+      labs.forEach((c, i) => lab.set(c, i * 3));
       gl.uniform3fv(U("u_lab"), lab);
-      f1("u_count", list.length);
+      f1("u_count", labs.length);
       f1("u_grain", S.grain);
       f1("u_seed", S.seed);
 
       f1("u_twist", num(env.twist, 40, 0, 100) / 100);
-      f1("u_glow", num(env.glow, 45, 0, 100) / 100);
+      f1("u_glow", num(env.glow, 25, 0, 100) / 100);
+      f1("u_gaps", Math.min(1, num(env.gaps, 35, 0, 100) / 100 * (env.dark === true || env.dark === "true" ? 1.2 : 1.0)));
       f1("u_blend", 0.25 + num(env.blend, 50, 0, 100) / 100 * 0.75);
 
       const uRes = U("u_res"), uTime = U("u_time");
@@ -311,6 +350,16 @@ template: |
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
       if (S.speed > 0) requestAnimationFrame(frame);   // speed 0 is a still image: no animation loop at all
+
+      // a click or tap starts somewhere new, unless a fixed seed is set
+      window.addEventListener("pointerdown", () => {
+        if (fixedSeed) return;
+        S.seed = Math.random() * 1000;
+        t = Math.random() * 600;
+        gl.uniform1f(U("u_seed"), S.seed);
+        gl.uniform1f(uTime, t);
+        if (S.speed === 0) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      });
     })();
   </script>
   </body>
