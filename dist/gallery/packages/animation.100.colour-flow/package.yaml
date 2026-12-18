@@ -11,120 +11,226 @@ metadata:
   - slow
   - offline
 parameters:
+- name: preset
+  default: Original
+  description: Colour set to use. Choose Custom to pick your own colours with colourCount and colour1 to colour6.
+  type: string
+  enum:
+  - Original
+  - Sunset
+  - Ocean
+  - Aurora
+  - Neon
+  - Forest
+  - Custom
+  behavior: environment
+- name: colourCount
+  default: 4
+  description: How many of your own colours Custom uses, 2 to 6. With 4 they sit in the corners; 5 adds the bottom middle and 6 the top middle.
+  type: number
+  helper: number(2-6)
+  behavior: environment
+- name: colour1
+  default: '#E2F200'
+  description: Custom colour 1, shown top left.
+  type: string
+  helper: color
+  behavior: environment
+- name: colour2
+  default: '#D928F9'
+  description: Custom colour 2, shown top right (bottom right when using 2 colours).
+  type: string
+  helper: color
+  behavior: environment
+- name: colour3
+  default: '#077CEA'
+  description: Custom colour 3, shown bottom right.
+  type: string
+  helper: color
+  behavior: environment
+- name: colour4
+  default: '#CDEFCE'
+  description: Custom colour 4, shown bottom left.
+  type: string
+  helper: color
+  behavior: environment
+- name: colour5
+  default: '#6AB6DC'
+  description: Custom colour 5, shown bottom middle.
+  type: string
+  helper: color
+  behavior: environment
+- name: colour6
+  default: '#DE8D7D'
+  description: Custom colour 6, shown top middle.
+  type: string
+  helper: color
+  behavior: environment
 - name: colours
   default: null
-  description: '2 to 6 colours (#RRGGBB): the corners first (top left, top right, bottom right, bottom left), then the top and bottom middles. Default: yellow, magenta, blue and pale green.'
+  description: 'Advanced: a list of 2 to 6 colours (#RRGGBB) that replaces preset and colour1 to colour6, in the order top left, top right, bottom right, bottom left, bottom middle, top middle.'
   type: array
   behavior: environment
 - name: direction
-  default: null
-  description: 0 left to right, 1 right to left, 2 bottom to top, 3 top to bottom, 4 towards top right, 5 towards bottom left, 6 towards bottom right, 7 towards top left, 8 circular clockwise, 9 circular counter-clockwise, 10 radial inside out, 11 radial outside in. Default 0.
-  type: number
+  default: Left to right
+  description: 'How the colours move: straight across, diagonally, round in a circle or out in rings. The numbers 0 to 11 (in this order) also work.'
+  type: string
+  enum:
+  - Left to right
+  - Right to left
+  - Bottom to top
+  - Top to bottom
+  - Towards top right
+  - Towards bottom left
+  - Towards bottom right
+  - Towards top left
+  - Circular clockwise
+  - Circular anticlockwise
+  - Radial inside out
+  - Radial outside in
   behavior: environment
 - name: speed
-  default: null
-  description: 0 (still) to 100. Default 20.
+  default: 20
+  description: How fast the colours flow, 0 (still) to 100.
   type: number
+  helper: number(0-100)
   behavior: environment
 - name: detail
-  default: null
-  description: '0 to 100: how many repeats of the blend fit on screen (20 = exactly once). Default 20.'
+  default: 20
+  description: How many times the blend repeats across the screen, 0 to 100 (20 shows it once).
   type: number
+  helper: number(0-100)
   behavior: environment
 - name: waviness
-  default: null
-  description: '0 to 100: how much the blend bends and swirls. Default 40.'
+  default: 40
+  description: How much the blend bends and swirls, 0 to 100.
   type: number
+  helper: number(0-100)
   behavior: environment
 - name: frameRate
-  default: null
-  description: 5 to 60 frames a second. Default 30.
+  default: 30
+  description: Frames per second, 5 to 60. Lower uses less power on tablets.
   type: number
+  helper: number(5-60)
+  behavior: environment
+- name: resolution
+  default: 100
+  description: Render resolution in percent, 25 to 100. Lower is much lighter on slower computers, tablets and phones; the colours look almost the same at 50, the smoke a little softer.
+  type: number
+  helper: number(25-100)
   behavior: environment
 - name: overlay
-  default: null
-  description: 0 none, 12 smoke. Default 0.
-  type: number
-  behavior: environment
-- name: overlayOpacity
-  default: null
-  description: 0 to 100. Default 45.
-  type: number
-  behavior: environment
-- name: overlayZoom
-  default: null
-  description: 0 (36 pieces down the screen) to 100 (about 3). Default 40.
-  type: number
-  behavior: environment
-- name: overlayRotation
-  default: null
-  description: 0 to 360 degrees. Default 0.
-  type: number
-  behavior: environment
-- name: overlayBlur
-  default: null
-  description: 0 to 100. Default 0.
-  type: number
+  default: None
+  description: Smoke drifting over the colours. The numbers 0 (none) and 12 (smoke) also work.
+  type: string
+  enum:
+  - None
+  - Smoke
   behavior: environment
 - name: overlayAmount
-  default: null
-  description: Smoke thickness, 0 to 100. Default 50.
+  default: 50
+  description: Smoke thickness, 0 to 100.
   type: number
+  helper: number(0-100)
   behavior: environment
-- name: waterLight
-  default: null
-  description: Water light (caustics) over the overlay, 0 to 100. Default 0.
+- name: overlayOpacity
+  default: 45
+  description: How strongly the smoke shows, 0 to 100.
   type: number
-  behavior: environment
-- name: ripple
-  default: null
-  description: How much the pattern ripples as if seen through water, 0 to 100. Default 0.
-  type: number
-  behavior: environment
-- name: blendCentreX
-  default: null
-  description: Where the middle of the blend sits across the screen, 0.1 to 0.9. Default 0.5.
-  type: number
-  behavior: environment
-- name: blendCentreY
-  default: null
-  description: Where the middle of the blend sits down the screen, 0.1 to 0.9. Default 0.5.
-  type: number
-  behavior: environment
-- name: vignetteColour
-  default: null
-  description: 'Colour the edges fade to. Default #000000.'
-  type: string
-  behavior: environment
-- name: vignetteOpacity
-  default: null
-  description: 0 (off) to 100. Default 0.
-  type: number
-  behavior: environment
-- name: vignetteSize
-  default: null
-  description: How far in the edge fade reaches, 0 to 100. Default 50.
-  type: number
+  helper: number(0-100)
   behavior: environment
 - name: smokeFade
-  default: null
-  description: 'Where the smoke shows: Everywhere, Along the bottom, Along the top, Down the left, Down the right, Bottom left corner, Bottom right corner, Top left corner, Top right corner, or Drawn line (uses smokeLine).'
+  default: Everywhere
+  description: 'Where the smoke shows: over the whole screen, along one side, from one corner, or on one side of a line you set with smokeLine.'
   type: string
+  enum:
+  - Everywhere
+  - Along the bottom
+  - Along the top
+  - Down the left
+  - Down the right
+  - Bottom left corner
+  - Bottom right corner
+  - Top left corner
+  - Top right corner
+  - Drawn line
   behavior: environment
 - name: smokeReach
-  default: null
-  description: How far in from that side the smoke comes, 0 to 100. Default 50.
+  default: 50
+  description: How far in from that side or corner the smoke comes, 0 to 100.
   type: number
+  helper: number(0-100)
   behavior: environment
 - name: smokeSoftness
-  default: null
-  description: How gently the smoke fades out, 0 to 100. Default 60.
+  default: 60
+  description: How gently the smoke fades out, 0 (sharp edge) to 100.
   type: number
+  helper: number(0-100)
   behavior: environment
 - name: smokeLine
-  default: null
-  description: 'A drawn line: ax,ay,bx,by,px,py,bend,swap (screen positions 0 to 1 with y down, the pull point that bends it, bend 0 to 100, swap 0 or 1).'
+  default: 0.15,0.6,0.85,0.6,0.5,0.6,60,0
+  description: 'For Drawn line: start x,y, end x,y, a pull point x,y that bends the line, bend 0 to 100, and 1 to swap the smoke to the other side. Positions run 0 to 1 from the top left of the screen.'
   type: string
+  behavior: environment
+- name: overlayZoom
+  default: 40
+  description: Size of the smoke, 0 (fine) to 100 (large swirls). Only with overlay set to Smoke.
+  type: number
+  helper: number(0-100)
+  behavior: environment
+- name: overlayRotation
+  default: 0
+  description: Turns the smoke, 0 to 360 degrees. Only with overlay set to Smoke.
+  type: number
+  helper: number(0-360)
+  behavior: environment
+- name: overlayBlur
+  default: 0
+  description: Softens the smoke, 0 to 100. Only with overlay set to Smoke.
+  type: number
+  helper: number(0-100)
+  behavior: environment
+- name: waterLight
+  default: 0
+  description: Rippling light, like the bottom of a swimming pool, over the colours and smoke, 0 (off) to 100.
+  type: number
+  helper: number(0-100)
+  behavior: environment
+- name: ripple
+  default: 0
+  description: Makes the smoke ripple as if seen through water, 0 (off) to 100. Only with overlay set to Smoke.
+  type: number
+  helper: number(0-100)
+  behavior: environment
+- name: blendCentreX
+  default: 0.5
+  description: Where the middle of the blend sits across the screen, 0.1 (left) to 0.9 (right).
+  type: number
+  helper: number(0.1-0.9)
+  behavior: environment
+- name: blendCentreY
+  default: 0.5
+  description: Where the middle of the blend sits down the screen, 0.1 (top) to 0.9 (bottom).
+  type: number
+  helper: number(0.1-0.9)
+  behavior: environment
+- name: vignetteColour
+  default: '#000000'
+  description: Colour the edges of the screen fade to.
+  type: string
+  helper: color
+  behavior: environment
+- name: vignetteOpacity
+  default: 0
+  description: How strong the edge fade is, 0 (off) to 100.
+  type: number
+  helper: number(0-100)
+  behavior: environment
+- name: vignetteSize
+  default: 50
+  description: How far in the edge fade reaches, 0 to 100.
+  type: number
+  helper: number(0-100)
   behavior: environment
 template: |
   <!DOCTYPE html>
@@ -682,7 +788,18 @@ template: |
 
     const has = v => v !== undefined && v !== null && v !== "";
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v)));
-    const hex = h => { const n = parseInt(String(h).trim().replace("#", ""), 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    // a colour as [r, g, b]: #RRGGBB, #RGB, rgb(...) or rgba(...)
+    const hex = h => {
+      const t = String(h || "").trim();
+      const m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(t);
+      if (m) return [1, 2, 3].map(i => Math.max(0, Math.min(255, Math.round(+m[i]))));
+      let x = t.replace("#", "");
+      if (/^[0-9a-f]{3}$/i.test(x)) x = x.split("").map(c => c + c).join("");
+      const n = parseInt(x, 16) || 0;
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    const PRESETS = {"Original": ["#E2F200", "#D928F9", "#077CEA", "#CDEFCE"], "Sunset": ["#FF5F6D", "#FFC371", "#7B2FF7", "#F72585"], "Ocean": ["#0B3D91", "#00C2A8", "#48CAE4", "#023E8A"], "Aurora": ["#00F5A0", "#00D9F5", "#7B2FF7", "#0B132B"], "Neon": ["#FF0066", "#00CCFF", "#7A00FF", "#FFB300"], "Forest": ["#1B4332", "#95D5B2", "#D8F3DC", "#40916C"]};
+    const DIRECTION_NAMES = ["left to right", "right to left", "bottom to top", "top to bottom", "towards top right", "towards bottom left", "towards bottom right", "towards top left", "circular clockwise", "circular anticlockwise", "radial inside out", "radial outside in"];
     const mixc = (a, b) => [0, 1, 2].map(i => (a[i] + b[i] + 1) >> 1);
     // the six slots: 0 top left, 1 top middle, 2 top right, 3 bottom right, 4 bottom middle, 5 bottom left.
     // A list of colours is given corners first (top left, top right, bottom right, bottom left), then bottom middle, top middle.
@@ -708,13 +825,26 @@ template: |
       const s = {};
       if (Array.isArray(h.colours)) s.six = slotsFromList(h.colours);
       else if (Array.isArray(env.colours) && env.colours.length >= 2) s.six = slotsFromList(env.colours);
+      else if (String(env.preset || "").toLowerCase() === "custom") {
+        const count = clamp(has(env.colourCount) ? env.colourCount : 4, 2, 6) | 0;
+        const list = [];
+        for (let i = 1; i <= count; i++) list.push(has(env["colour" + i]) ? env["colour" + i] : null);
+        const fallback = PRESETS.Original.concat(["#6AB6DC", "#DE8D7D"]);
+        const readable = c => /^\s*(#[0-9a-f]{3}|#[0-9a-f]{6}|rgba?\()/i.test(String(c || ""));
+      s.six = slotsFromList(list.map((c, i) => readable(c) ? c : fallback[i]));
+      }
+      else if (has(env.preset) && PRESETS[Object.keys(PRESETS).find(k => k.toLowerCase() === String(env.preset).toLowerCase())]) {
+        s.six = slotsFromList(PRESETS[Object.keys(PRESETS).find(k => k.toLowerCase() === String(env.preset).toLowerCase())]);
+      }
       else {
         const six = (Array.isArray(look.colours) ? look.colours : DEFAULTS).map(hex);
         while (six.length < 6) six.push(hex(DEFAULTS[six.length]));
         s.six = fill(six, clamp(look.colourCount ?? 4, 2, 6) | 0);
       }
       const MODE = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], SIGN = [1, -1, 1, -1, 1, -1, 1, -1, -1, 1, 1, -1];
-      const d = clamp(pick("direction", "direction", 0), 0, 11) | 0;
+      const dirValue = pick("direction", "direction", 0);
+      const dirIndex = DIRECTION_NAMES.indexOf(String(dirValue).trim().toLowerCase());
+      const d = dirIndex >= 0 ? dirIndex : clamp(isFinite(Number(dirValue)) ? dirValue : 0, 0, 11) | 0;
       s.sign = SIGN[d]; s.kind = 0; s.dir = [0, 0];
       switch (MODE[d]) {
         case 0: s.dir = [s.sign, 0]; break;
@@ -728,7 +858,9 @@ template: |
       s.scale = 0.5 + clamp(pick("detail", "detail", 20), 0, 100) * 0.025;
       s.warp = clamp(pick("waviness", "waviness", 40), 0, 100) / 100;
       s.fps = clamp(pick("frameRate", "frameRate", 30), 5, 60);
-      s.overlay = (clamp(pick("overlay", "overlay", 0), 0, 13) | 0) === 12 ? 12 : 0;   // only smoke is offered here
+      s.res = clamp(has(env.resolution) ? env.resolution : 100, 25, 100) / 100;   // render resolution, for slower devices
+      const overlayValue = pick("overlay", "overlay", 0);   // only smoke is offered here: "Smoke", or 12 as in earlier versions
+      s.overlay = (/^\s*smoke\s*$/i.test(String(overlayValue)) || Number(overlayValue) === 12) ? 12 : 0;
       s.oAlpha = clamp(pick("overlayOpacity", "overlayOpacity", 45), 0, 100) / 100;
       s.oDens = 36 * Math.pow(0.08, clamp(pick("overlayZoom", "overlayZoom", 40), 0, 100) / 100);
       s.oRot = clamp(pick("overlayRotation", "overlayRotation", 0), 0, 360) * Math.PI / 180;
@@ -841,9 +973,10 @@ template: |
       f1("u_fTP", px * tx + py * ty); f1("u_fSig", 0.2 + 0.6 * Math.abs(hh));
     }
 
-    let w = 1, h = 1;
+    let w = 1, h = 1, drawn = false;
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // a soft blend needs no more pixels than this
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (S.res || 1);   // a soft blend needs no more pixels than this
+      drawn = false;
       w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       canvas.width = w; canvas.height = h;
@@ -859,6 +992,9 @@ template: |
     let phase = 0, wtime = 0, otime = 0, last = 0;
     function frame(now) {
       requestAnimationFrame(frame);
+      // nothing moves (speed 0, no smoke, no water light): draw once, then stay idle
+      const still = !(S.cps > 0) && S.overlay === 0 && !(S.caustic > 0);
+      if (still && drawn) return;
       if (last && now - last < 1000 / S.fps - 1) return;
       const dt = last ? Math.min(0.5, (now - last) / 1000) : 0;
       last = now;
@@ -867,6 +1003,7 @@ template: |
       otime = (otime + dt * 0.45) % TAU;
       f1("u_phase", phase); f1("u_wtime", wtime); f1("u_otime", otime);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      drawn = true;
     }
     requestAnimationFrame(frame);
   })();
