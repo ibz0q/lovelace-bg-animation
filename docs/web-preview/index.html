@@ -3798,10 +3798,10 @@
                 <div class="range-input-container">
                     <input type="range" id="${inputId}" class="parameter-range" 
                            min="${range.min}" max="${range.max}" step="${range.step}" 
-                           value="${value || param.default}">
+                           value="${value ?? param.default}">
                     <input type="number" id="${inputId}-number" class="parameter-number-display" 
                            min="${range.min}" max="${range.max}" step="${range.step}" 
-                           value="${value || param.default}">
+                           value="${value ?? param.default}">
                 </div>
             `;
                 }
@@ -4989,7 +4989,9 @@
                     if (actualType === 'boolean') {
                         value = inputElement.checked;
                     } else if (actualType === 'number') {
-                        value = parseFloat(inputElement.value) || param.default;
+                        // keep 0: it is a real value (speed 0 means a still background), only fall back when the field is not a number
+                        const parsed = parseFloat(inputElement.value);
+                        value = Number.isNaN(parsed) ? param.default : parsed;
                     } else if (actualType === 'array' || (typeof param.default === 'object' && Array.isArray(param.default))) {
                         // Check if input has YAML format data attribute
                         if (inputElement.dataset.format === 'yaml') {
