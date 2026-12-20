@@ -1,0 +1,591 @@
+version: v1
+metadata:
+  name: Glass Ribbons
+  description: >-
+    Glossy, see-through ribbons of candy-coloured glass that twist and drift in layers of depth, catching
+    softbox reflections and sharp glints with optional bloom and lens flare. Choose a colour set or your own
+    colours and background, and optionally let the ribbons get livelier as Home Assistant's processor gets busier.
+  author: DJSubterrain
+  source: https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.111.glass-ribbons
+  tags:
+    - ribbons
+    - glass
+    - webgl
+    - 3d
+    - colourful
+    - ambient
+    - offline
+parameters:
+  - name: preset
+    default: Candy
+    description: Colour set. Choose Custom to pick your own colours with colourCount and colour1 to colour6.
+    type: string
+    enum:
+      - Candy
+      - Pastel
+      - Neon
+      - Ocean
+      - Sunset
+      - Red and blue
+      - Silver
+      - Custom
+    behavior: environment
+  - name: ribbonCount
+    default: 7
+    description: How many ribbons, 2 to 14. Each one keeps to its own layer of depth, so they pass in front of each other but never through.
+    type: number
+    helper: number(2-14)
+    behavior: environment
+  - name: colourCount
+    default: 4
+    description: How many of your own colours Custom uses, 2 to 6. With more ribbons than colours, the colours repeat.
+    type: number
+    helper: number(2-6)
+    behavior: environment
+  - name: colour1
+    default: '#FF3E8A'
+    description: Custom ribbon colour 1.
+    type: string
+    helper: color
+    behavior: environment
+  - name: colour2
+    default: '#19C6C9'
+    description: Custom ribbon colour 2.
+    type: string
+    helper: color
+    behavior: environment
+  - name: colour3
+    default: '#FFC23C'
+    description: Custom ribbon colour 3.
+    type: string
+    helper: color
+    behavior: environment
+  - name: colour4
+    default: '#9B5CFF'
+    description: Custom ribbon colour 4.
+    type: string
+    helper: color
+    behavior: environment
+  - name: colour5
+    default: '#FF7A3D'
+    description: Custom ribbon colour 5.
+    type: string
+    helper: color
+    behavior: environment
+  - name: colour6
+    default: '#3D8BFF'
+    description: Custom ribbon colour 6.
+    type: string
+    helper: color
+    behavior: environment
+  - name: colours
+    default: null
+    description: 'Advanced: a list of 2 or more colours (#RRGGBB) for Custom, used instead of colour1 to colour6.'
+    type: array
+    behavior: environment
+  - name: background
+    default: Dark
+    description: Background behind the ribbons. Choose Custom to pick your own with backgroundTop and backgroundBottom.
+    type: string
+    enum:
+      - Dark
+      - Night blue
+      - Light
+      - Black
+      - Custom
+    behavior: environment
+  - name: backgroundTop
+    default: '#0B0F1F'
+    description: Custom background colour at the top. Set backgroundBottom to a different colour for a gradient, or the same for a solid colour.
+    type: string
+    helper: color
+    behavior: environment
+  - name: backgroundBottom
+    default: '#05060C'
+    description: Custom background colour at the bottom.
+    type: string
+    helper: color
+    behavior: environment
+  - name: lensFlare
+    default: 50
+    description: Bloom, star streaks and lens ghosts around the brightest glints, 0 to 100. 0 turns them off, which is lightest on older devices. Switched off automatically on light backgrounds.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: gloss
+    default: 70
+    description: 'How strongly the glass reflects light: softbox reflections, glints and bright edges, 0 to 100.'
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: width
+    default: 45
+    description: How wide the ribbons are, 10 to 100.
+    type: number
+    helper: number(10-100)
+    behavior: environment
+  - name: twist
+    default: 50
+    description: How much the ribbons twist along their length, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: speed
+    default: 30
+    description: How fast the ribbons drift and turn, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: react
+    default: 'Off'
+    description: 'CPU makes the ribbons livelier the busier Home Assistant''s processor is: faster, curlier and more twisted. Off keeps them steady.'
+    type: string
+    enum:
+      - 'Off'
+      - CPU
+    behavior: environment
+  - name: activityEntity
+    default: null
+    description: 'Optional: the sensor react follows, for example sensor.system_monitor_processor_use. Leave empty to find a processor-use sensor (in %) automatically. Any sensor in % works, such as GPU or network load.'
+    type: string
+    behavior: environment
+  - name: reactStrength
+    default: 60
+    description: How much react changes the motion, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: frameRate
+    default: 30
+    description: Frames per second, 1 to 60. Lower it to save power on wall tablets and slower devices.
+    type: number
+    helper: number(1-60)
+    behavior: environment
+  - name: resolution
+    default: 100
+    description: Render size as a percentage of the screen, 25 to 100. Lower values are lighter on slower devices.
+    type: number
+    helper: number(25-100)
+    behavior: environment
+template: |
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <meta charset="UTF-8" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #070a16; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+  </head>
+  <body>
+  <canvas id="c"></canvas>
+  <script id="vs" type="x-shader/x-vertex">
+  attribute float a_s;
+  attribute float a_side;
+  uniform float u_t;
+  uniform vec4 u_ph;
+  uniform float u_y0;
+  uniform float u_amp;
+  uniform float u_width;
+  uniform float u_twist;
+  uniform float u_aspect;
+  uniform vec3 u_depth;   // layer depth, depth wobble, how far the width may tilt into depth
+  uniform float u_reach;
+  varying vec3 v_n;
+  varying float v_side;
+  varying float v_s;
+  varying float v_z;
+
+  vec3 center(float s) {
+    float a = u_ph.w;
+    float x = mix(-1.9, 1.9, s) * u_reach;
+    float y = u_y0 + u_amp * (0.55 * sin(s * 5.2 + u_t * 0.55 + u_ph.x) + 0.35 * sin(s * 9.1 - u_t * 0.8 + u_ph.y) + 0.18 * sin(s * 15.0 + u_t * 1.1 + u_ph.z));
+    // Each ribbon keeps to its own slab of depth, so two ribbons can pass in front of each other but never through.
+    float z = u_depth.x + u_depth.y * (0.75 * sin(s * 4.3 + u_t * 0.37 + u_ph.z) + 0.25 * cos(s * 7.7 - u_t * 0.5 + u_ph.x));
+    return vec3(x * cos(a) - y * sin(a), x * sin(a) + y * cos(a), z);
+  }
+
+  void main() {
+    float e = 0.004;
+    vec3 c = center(a_s);
+    vec3 T = normalize(center(a_s + e) - center(a_s - e));
+    vec3 N0 = normalize(cross(T, vec3(0.0, 0.0, 1.0)));
+    vec3 B0 = cross(T, N0);
+    float th = a_s * u_twist + u_t * 0.45 + u_ph.y * 2.0;
+    vec3 W = cos(th) * N0 + sin(th) * B0;
+    W = normalize(vec3(W.xy, W.z * u_depth.z));
+    float taper = smoothstep(0.0, 0.12, a_s) * smoothstep(1.0, 0.88, a_s);
+    vec3 p = c + W * u_width * a_side * (0.35 + 0.65 * taper);
+    v_n = cross(T, W);
+    v_side = a_side;
+    v_s = a_s;
+    v_z = p.z;
+    float persp = 2.6 / (3.0 - p.z);
+    gl_Position = vec4(p.x * persp / u_aspect, p.y * persp, 0.0, 1.0);
+  }
+  </script>
+  <script id="fs" type="x-shader/x-fragment">
+  precision mediump float;
+  uniform vec3 u_col;
+  uniform float u_gloss;
+  uniform float u_light;
+  uniform float u_body;
+  varying vec3 v_n;
+  varying float v_side;
+  varying float v_s;
+  varying float v_z;
+  void main() {
+    vec3 n = normalize(v_n);
+    if (n.z < 0.0) n = -n;
+    vec3 V = vec3(0.0, 0.0, 1.0);
+    vec3 L = normalize(vec3(-0.45, 0.7, 0.6));
+    vec3 H = normalize(L + V);
+    float nh = max(dot(n, H), 0.0);
+    float diff = max(dot(n, L), 0.0);
+    float fres = pow(1.0 - abs(n.z), 3.0);
+    vec3 R = reflect(-V, n);
+
+    // Glass picks up a studio: a sharp softbox strip overhead, a faint one low down, and a dark floor.
+    float box = smoothstep(0.5, 0.54, R.y) * smoothstep(0.64, 0.59, R.y) * smoothstep(0.7, 0.1, abs(R.x + 0.15));
+    float low = smoothstep(-0.55, -0.5, R.y) * smoothstep(-0.3, -0.38, R.y) * 0.35;
+    float sun = pow(nh, 700.0) * 3.0;                   // pin-sharp glint: this is what blooms and flares
+    float sheen = pow(nh, 36.0) * 0.35;
+
+    // Candy-coloured glass: richer colour in the thick middle, clearer near the faces, a darker inner rim and a bright outer edge.
+    float side = abs(v_side);
+    vec3 deep = clamp(mix(vec3(dot(u_col, vec3(0.3, 0.59, 0.11))), u_col, 1.3), 0.0, 1.0);
+    vec3 body = deep * (u_light > 1.01 ? 0.75 + 0.35 * diff : 0.5 + 0.6 * diff);
+    body *= 1.0 - 0.35 * smoothstep(0.7, 0.9, side) * smoothstep(1.0, 0.92, side);
+    float rim = smoothstep(0.93, 1.0, side);
+    vec3 refl = vec3(1.0) * (box * 0.6 + low) + mix(deep, vec3(1.0), 0.6) * fres * 0.6;
+    vec3 col = body + (refl + vec3(1.0) * (sun + sheen) + mix(deep, vec3(1.0), 0.5) * rim * 0.7) * u_gloss;
+    col *= mix(0.78, 1.05, smoothstep(-4.5, 0.9, v_z));
+
+    float fade = smoothstep(0.0, 0.06, v_s) * smoothstep(1.0, 0.94, v_s);
+    float a = clamp(u_body + 0.45 * fres + 0.35 * rim + (box + sun) * 0.5 * u_gloss, 0.0, 1.0) * fade;
+    gl_FragColor = vec4(col * a, a);
+  }
+  </script>
+  <script id="qvs" type="x-shader/x-vertex">
+  attribute vec2 a_q;
+  varying vec2 v_uv;
+  void main() { v_uv = a_q * 0.5 + 0.5; gl_Position = vec4(a_q, 0.0, 1.0); }
+  </script>
+  <script id="bright" type="x-shader/x-fragment">
+  precision mediump float;
+  uniform sampler2D u_src;
+  varying vec2 v_uv;
+  void main() {
+    vec3 c = texture2D(u_src, v_uv).rgb;
+    float l = max(c.r, max(c.g, c.b));
+    gl_FragColor = vec4(c * smoothstep(0.93, 1.0, l), 1.0);
+  }
+  </script>
+  <script id="blur" type="x-shader/x-fragment">
+  precision mediump float;
+  uniform sampler2D u_src;
+  uniform vec2 u_dir;     // step in uv
+  uniform float u_decay;  // 0 = even blur, else streak falloff
+  varying vec2 v_uv;
+  void main() {
+    vec3 sum = texture2D(u_src, v_uv).rgb;
+    float w = 1.0, tot = 1.0;
+    for (int i = 1; i <= 10; i++) {
+      float fi = float(i);
+      w = u_decay > 0.0 ? pow(u_decay, fi) : exp(-fi * fi / 30.0);
+      sum += (texture2D(u_src, v_uv + u_dir * fi).rgb + texture2D(u_src, v_uv - u_dir * fi).rgb) * w;
+      tot += 2.0 * w;
+    }
+    gl_FragColor = vec4(u_decay > 0.0 ? sum / (tot * 0.35) : sum / tot, 1.0);
+  }
+  </script>
+  <script id="comp" type="x-shader/x-fragment">
+  precision mediump float;
+  uniform sampler2D u_scene;
+  uniform sampler2D u_bloom;
+  uniform sampler2D u_starA;
+  uniform sampler2D u_starB;
+  uniform sampler2D u_bright;
+  uniform float u_flare;
+  varying vec2 v_uv;
+  void main() {
+    vec3 col = texture2D(u_scene, v_uv).rgb;
+    col += texture2D(u_bloom, v_uv).rgb * 0.55 * u_flare;
+    col += (texture2D(u_starA, v_uv).rgb + texture2D(u_starB, v_uv).rgb) * 0.45 * u_flare;
+    // Lens ghosts: bright spots mirrored through the centre, each a little tinted, plus a faint halo ring.
+    vec2 g = vec2(0.5) - v_uv;
+    vec3 ghosts = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+      vec2 o = v_uv + g * (0.55 + 0.4 * float(i));
+      float fall = 1.0 - smoothstep(0.0, 0.75, length(o - 0.5));
+      ghosts.r += texture2D(u_bloom, o + g * 0.012).r * fall;
+      ghosts.g += texture2D(u_bloom, o).g * fall;
+      ghosts.b += texture2D(u_bloom, o - g * 0.012).b * fall;
+    }
+    vec2 hv = normalize(g + 1e-4) * 0.32;
+    float hfall = pow(1.0 - length(vec2(0.5) - fract(v_uv + hv)) / 0.71, 5.0);
+    ghosts += texture2D(u_bloom, v_uv + hv).rgb * hfall * 0.8;
+    col += ghosts * vec3(0.75, 0.85, 1.0) * 0.22 * u_flare;
+    gl_FragColor = vec4(col, 1.0);
+  }
+  </script>
+  <script>
+  (function () {
+    var env = window.env || {};
+    var has = function (k) { return env[k] !== undefined && env[k] !== null && env[k] !== ""; };
+    var num = function (k, d, lo, hi) { var v = has(k) ? Number(env[k]) : d; if (!isFinite(v)) v = d; return Math.min(hi, Math.max(lo, v)); };
+    var word = function (k, d) { return (has(k) ? String(env[k]) : d).toLowerCase().replace(/[^a-z]/g, ""); };
+    var hex = function (c) {
+      var s = String(c || "").trim(), m;
+      if ((m = /^#?([0-9a-f]{6})$/i.exec(s))) { var n = parseInt(m[1], 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+      if ((m = /^#?([0-9a-f]{3})$/i.exec(s))) return m[1].split("").map(function (h) { return parseInt(h + h, 16) / 255; });
+      if ((m = /^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/i.exec(s))) return [m[1] / 255, m[2] / 255, m[3] / 255];
+      return null;
+    };
+
+    var PRESETS = {
+      candy:   ["#FF3E8A", "#19C6C9", "#FFC23C", "#9B5CFF", "#FF7A3D", "#3D8BFF", "#4BE0A0"],
+      pastel:  ["#FF9EC7", "#8FE3E6", "#FFE08A", "#C3A6FF", "#FFB894", "#9CC4FF"],
+      neon:    ["#FF2BD6", "#00F0FF", "#B6FF00", "#7A2BFF", "#FF5A1F"],
+      ocean:   ["#1FB6FF", "#0E6BD8", "#38E0C8", "#7AA9FF", "#BFEAFF"],
+      sunset:  ["#FF4E50", "#FC913A", "#F9D423", "#E84A8A", "#9B4DCA"],
+      redandblue: ["#D7263D", "#1B4F9C", "#F2F4F8", "#3C7DD9", "#A31621"],
+      silver:  ["#C9CED6", "#9AA3B0", "#E6E9EE", "#7C8594"]
+    };
+    var BACKS = {
+      dark:      ["#0b0f1f", "#05060c"],
+      nightblue: ["#0e1a3d", "#050914"],
+      light:     ["#bcd3f5", "#eef3fb"],
+      black:     ["#000000", "#000000"]
+    };
+
+    var preset = word("preset", "Candy"), cols = null;
+    if (preset === "custom" && Array.isArray(env.colours)) cols = env.colours.map(hex).filter(Boolean);
+    if (preset === "custom" && (!cols || cols.length < 2)) {
+      var howMany = Math.round(num("colourCount", 4, 2, 6));
+      cols = [1, 2, 3, 4, 5, 6].slice(0, howMany).map(function (i) { return hex(env["colour" + i]); }).filter(Boolean);
+    }
+    if (!cols || cols.length < 2) cols = (PRESETS[preset] || PRESETS.candy).map(hex);   // unreadable custom colours fall back to Candy
+    var bgWord = word("background", "Dark"), back = null;
+    if (bgWord === "custom") {
+      var top = hex(env.backgroundTop), bottom = hex(env.backgroundBottom);
+      if (top || bottom) back = [top || bottom, bottom || top];
+    }
+    if (!back) back = (BACKS[bgWord] || BACKS.dark).map(hex);
+
+    var S = {
+      count: Math.round(has("ribbonCount") ? num("ribbonCount", 7, 2, 14) : num("count", 7, 2, 14)),
+      width: num("width", 45, 10, 100) / 100,
+      speed: num("speed", 30, 0, 100) / 100,
+      twist: num("twist", 50, 0, 100) / 100,
+      gloss: num("gloss", 70, 0, 100) / 100,
+      react: word("react", "Off"),
+      entity: has("activityEntity") ? String(env.activityEntity).trim() : "",
+      strength: num("reactStrength", 60, 0, 100) / 100,
+      fps: num("frameRate", 30, 1, 60),
+      res: num("resolution", 100, 25, 100) / 100,
+      busyTest: has("busyPreview") ? num("busyPreview", 0, 0, 100) / 100 : -1
+    };
+    var light = back[0][0] + back[0][1] + back[0][2] > 1.8;
+
+    // ── How busy Home Assistant's processor is (optional) ────────────────────
+    var hass = function () {
+      try {
+        return (env.lovelaceUI && env.lovelaceUI.haMainElement && env.lovelaceUI.haMainElement.host && env.lovelaceUI.haMainElement.host.hass)
+          || window.parent.document.querySelector("home-assistant").hass || null;
+      } catch (e) { return null; }
+    };
+    var CPU = /(processor_use|processor_usage|cpu_use|cpu_usage|cpu_percent|cpu_load|processor_percent|cpu)$/;
+    var findCpu = function (st) {
+      var best = null;
+      Object.keys(st).forEach(function (id) {
+        if (best || id.indexOf("sensor.") !== 0) return;
+        var s = st[id], u = s && s.attributes && s.attributes.unit_of_measurement;
+        if (u === "%" && CPU.test(id) && isFinite(Number(s.state))) best = id;
+      });
+      return best;
+    };
+    var busyNow = function () {
+      if (S.busyTest >= 0) return S.busyTest;
+      if (S.react === "off") return 0;
+      var h = hass(); if (!h || !h.states) return 0;
+      var id = S.entity && h.states[S.entity] ? S.entity : findCpu(h.states);
+      if (!id) return 0;
+      var s = h.states[id], v = Number(s.state);
+      if (!isFinite(v)) return 0;
+      var u = s.attributes && s.attributes.unit_of_measurement;
+      return Math.min(1, Math.max(0, u === "%" || !u ? v / 100 : v));
+    };
+
+    // ── WebGL ─────────────────────────────────────────────────────────────────
+    var cv = document.getElementById("c");
+    var gl = cv.getContext("webgl", { premultipliedAlpha: true, antialias: true, alpha: false });
+    if (!gl) { document.body.style.background = "linear-gradient(160deg,#1a1f3a,#05060c)"; return; }
+    var sh = function (type, id) {
+      var s = gl.createShader(type); gl.shaderSource(s, document.getElementById(id).textContent); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    var prog = function (v, f) {
+      var p = gl.createProgram();
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      return p;
+    };
+    var pr = prog("vs", "fs");
+    gl.useProgram(pr);
+    var U = {}; ["u_t", "u_ph", "u_y0", "u_amp", "u_width", "u_twist", "u_aspect", "u_col", "u_gloss", "u_light", "u_body", "u_depth", "u_reach"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+
+    var SEG = 240, data = new Float32Array((SEG + 1) * 4);
+    for (var i = 0; i <= SEG; i++) { data[i * 4] = i / SEG; data[i * 4 + 1] = -1; data[i * 4 + 2] = i / SEG; data[i * 4 + 3] = 1; }
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    var aS = gl.getAttribLocation(pr, "a_s"), aSide = gl.getAttribLocation(pr, "a_side");
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+    // ── Highlights, bloom and lens flare: a few small passes at a quarter of the screen size ──
+    var FLARE = num("lensFlare", 50, 0, 100) / 100 * 1.2;   // 0 turns the extra passes off entirely
+    if (light) FLARE = 0;   // flare is added light: on a pale background it only washes everything out
+    var quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var P = {};
+    if (FLARE > 0) {
+      P.bright = prog("qvs", "bright"); P.blur = prog("qvs", "blur"); P.comp = prog("qvs", "comp");
+    }
+    var target = function (w, h) {
+      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); });
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      var fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { fb: fb, tx: tx, w: w, h: h };
+    };
+    var T = null;
+    var makeTargets = function () {
+      if (!(FLARE > 0)) return;
+      if (T) Object.keys(T).forEach(function (k) { gl.deleteTexture(T[k].tx); gl.deleteFramebuffer(T[k].fb); });
+      var qw = Math.max(1, W >> 2), qh = Math.max(1, H >> 2);
+      T = { scene: target(W, H), bright: target(qw, qh), a: target(qw, qh), bloom: target(qw, qh), starA: target(qw, qh), starB: target(qw, qh) };
+    };
+    var pass = function (p, out, inputs, set) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, out ? out.fb : null);
+      gl.viewport(0, 0, out ? out.w : W, out ? out.h : H);
+      gl.useProgram(p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      var a = gl.getAttribLocation(p, "a_q"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      Object.keys(inputs).forEach(function (name, i) {
+        gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, inputs[name].tx);
+        gl.uniform1i(gl.getUniformLocation(p, name), i);
+      });
+      if (set) set(p);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    var blur = function (src, out, dx, dy, decay) {
+      pass(P.blur, out, { u_src: src }, function (p) {
+        gl.uniform2f(gl.getUniformLocation(p, "u_dir"), dx / src.w, dy / src.h);
+        gl.uniform1f(gl.getUniformLocation(p, "u_decay"), decay);
+      });
+    };
+
+    var rnd = (function (s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(77);
+    var ribbons = [];
+    var NEAR = 0.9, FAR = -4.5, step = S.count > 1 ? (NEAR - FAR) / (S.count - 1) : 1;
+    var layers = []; for (var l = 0; l < S.count; l++) layers.push(l);
+    for (var q = layers.length - 1; q > 0; q--) { var sw = Math.floor(rnd() * (q + 1)), tmp = layers[q]; layers[q] = layers[sw]; layers[sw] = tmp; }
+    for (var r = 0; r < S.count; r++) {
+      ribbons.push({
+        ph: [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28, (rnd() - 0.5) * 0.9],
+        y0: (r / Math.max(1, S.count - 1) - 0.5) * 1.5 + (rnd() - 0.5) * 0.2,
+        amp: 0.3 + rnd() * 0.35,
+        w: (0.09 + rnd() * 0.08) * (0.4 + S.width * 1.6),
+        tw: (2 + rnd() * 6) * (0.2 + S.twist * 1.6),
+        col: cols[r % cols.length],
+        sp: 0.7 + rnd() * 0.6,
+        z0: FAR + layers[r] * step
+      });
+    }
+    // Keep every ribbon inside its slab: half its share of the depth, wobble plus tilt across its width.
+    ribbons.forEach(function (rb) {
+      var h = Math.min(0.6, step * 0.45), grow = (3 - rb.z0) / 2.6;
+      rb.w *= Math.min(1.6, grow);   // far ribbons a little wider so they don't look like threads
+      rb.zw = h * 0.4;
+      rb.zs = Math.min(1, (h * 0.6) / rb.w);
+      rb.reach = Math.max(1, grow * 1.05);
+      rb.y0 *= grow;
+    });
+    ribbons.sort(function (a, c) { return a.z0 - c.z0; });   // painted back to front, once
+
+    var W = 0, H = 0;
+    var resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2) * S.res;
+      W = Math.max(1, Math.round(innerWidth * dpr)); H = Math.max(1, Math.round(innerHeight * dpr));
+      cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+      makeTargets();
+    };
+    addEventListener("resize", resize); resize();
+
+    // The background: a vertical blend painted as thin cleared bands, so no extra shader is needed.
+    var clearBack = function () {
+      var bands = 24;
+      gl.enable(gl.SCISSOR_TEST);
+      for (var b = 0; b < bands; b++) {
+        var t = b / (bands - 1), c = [back[0][0] + (back[1][0] - back[0][0]) * t, back[0][1] + (back[1][1] - back[0][1]) * t, back[0][2] + (back[1][2] - back[0][2]) * t];
+        var y0 = Math.floor(H * (1 - (b + 1) / bands)), y1 = Math.ceil(H * (1 - b / bands));
+        gl.scissor(0, y0, W, y1 - y0); gl.clearColor(c[0], c[1], c[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+      gl.disable(gl.SCISSOR_TEST);
+    };
+
+    var t = 0, last = 0, busy = busyNow(), goal = busy, lastPoll = 0, lastDraw = 0;
+    var loop = function (ts) {
+      requestAnimationFrame(loop);
+      if (ts - lastDraw < 1000 / S.fps - 2) return;
+      var dt = last ? Math.min(0.1, (ts - last) / 1000) : 0; last = ts; lastDraw = ts;
+      if (ts - lastPoll > 3000) { goal = busyNow(); lastPoll = ts; }
+      busy += (goal - busy) * Math.min(1, dt / 2.5);                    // eases over a couple of seconds
+      var b = busy * S.strength;
+      t += dt * (0.15 + S.speed * 1.1) * (1 + b * 2.2);                   // busier processor, livelier ribbons
+
+      var post = FLARE > 0 && T;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, post ? T.scene.fb : null);
+      gl.viewport(0, 0, W, H);
+      clearBack();
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(aS); gl.enableVertexAttribArray(aSide);
+      gl.vertexAttribPointer(aS, 1, gl.FLOAT, false, 8, 0); gl.vertexAttribPointer(aSide, 1, gl.FLOAT, false, 8, 4);
+      gl.enable(gl.BLEND);
+      gl.uniform1f(U.u_aspect, W / H);
+      gl.uniform1f(U.u_gloss, (0.25 + S.gloss) * (light ? 0.6 : 1));
+      gl.uniform1f(U.u_light, light ? 1.05 : 1.0);
+      gl.uniform1f(U.u_body, light ? 0.72 : 0.55);
+      var order = ribbons;
+      for (var k = 0; k < order.length; k++) {
+        var rb = order[k];
+        gl.uniform1f(U.u_t, t * rb.sp);
+        gl.uniform4f(U.u_ph, rb.ph[0], rb.ph[1], rb.ph[2], rb.ph[3]);
+        gl.uniform1f(U.u_y0, rb.y0);
+        gl.uniform1f(U.u_amp, rb.amp * (1 + b * 0.6));
+        gl.uniform1f(U.u_width, rb.w);
+        gl.uniform3f(U.u_depth, rb.z0, rb.zw, rb.zs);
+        gl.uniform1f(U.u_reach, rb.reach);
+        gl.uniform1f(U.u_twist, rb.tw * (1 + b * 0.8));
+        gl.uniform3f(U.u_col, rb.col[0], rb.col[1], rb.col[2]);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
+      }
+      gl.disable(gl.BLEND);
+      if (!post) return;
+      pass(P.bright, T.bright, { u_src: T.scene });
+      blur(T.bright, T.a, 1.5, 0, 0); blur(T.a, T.bloom, 0, 1.5, 0);              // soft bloom
+      blur(T.bright, T.starA, 1.3, 0.75, 0.9); blur(T.bright, T.starB, -0.75, 1.3, 0.9);   // four-point star streaks from the glints
+      pass(P.comp, null, { u_scene: T.scene, u_bloom: T.bloom, u_starA: T.starA, u_starB: T.starB, u_bright: T.bright }, function (p) {
+        gl.uniform1f(gl.getUniformLocation(p, "u_flare"), FLARE);
+      });
+    };
+    requestAnimationFrame(loop);
+  })();
+  </script>
+  </body>
+  </html>
