@@ -4,9 +4,67 @@
 
 This file is generated through an Github Action, if any of the image previews do not load. There is an issue with the action.  
 
-## All backgrounds (99 total) - Newest first
+## All backgrounds (101 total) - Newest first
 
 
+
+###  > animation.111.glass-ribbons (Glass Ribbons - Glossy, see-through ribbons of candy-coloured glass that twist and drift in layers of depth, catching softbox reflections and sharp glints with optional bloom and lens flare. Choose a colour set or your own colours and background, and optionally let the ribbons get livelier as Home Assistant's processor gets busier.)
+
+`- id: animation.111.glass-ribbons`
+
+
+Supported params:
+- `preset` - Colour set. Choose Custom to pick your own colours with colourCount and colour1 to colour6. (defaults: `Candy`)
+- `ribbonCount` - How many ribbons, 2 to 14. Each one keeps to its own layer of depth, so they pass in front of each other but never through. (defaults: `7`)
+- `colourCount` - How many of your own colours Custom uses, 2 to 6. With more ribbons than colours, the colours repeat. (defaults: `4`)
+- `colour1` - Custom ribbon colour 1. (defaults: `#FF3E8A`)
+- `colour2` - Custom ribbon colour 2. (defaults: `#19C6C9`)
+- `colour3` - Custom ribbon colour 3. (defaults: `#FFC23C`)
+- `colour4` - Custom ribbon colour 4. (defaults: `#9B5CFF`)
+- `colour5` - Custom ribbon colour 5. (defaults: `#FF7A3D`)
+- `colour6` - Custom ribbon colour 6. (defaults: `#3D8BFF`)
+- `colours` - Advanced: a list of 2 or more colours (#RRGGBB) for Custom, used instead of colour1 to colour6. (defaults: `null`)
+- `background` - Background behind the ribbons. Choose Custom to pick your own with backgroundTop and backgroundBottom. (defaults: `Dark`)
+- `backgroundTop` - Custom background colour at the top. Set backgroundBottom to a different colour for a gradient, or the same for a solid colour. (defaults: `#0B0F1F`)
+- `backgroundBottom` - Custom background colour at the bottom. (defaults: `#05060C`)
+- `lensFlare` - Bloom, star streaks and lens ghosts around the brightest glints, 0 to 100. 0 turns them off, which is lightest on older devices. Switched off automatically on light backgrounds. (defaults: `50`)
+- `gloss` - How strongly the glass reflects light: softbox reflections, glints and bright edges, 0 to 100. (defaults: `70`)
+- `width` - How wide the ribbons are, 10 to 100. (defaults: `45`)
+- `twist` - How much the ribbons twist along their length, 0 to 100. (defaults: `50`)
+- `speed` - How fast the ribbons drift and turn, 0 to 100. (defaults: `30`)
+- `react` - CPU makes the ribbons livelier the busier Home Assistant's processor is: faster, curlier and more twisted. Off keeps them steady. (defaults: `Off`)
+- `activityEntity` - Optional: the sensor react follows, for example sensor.system_monitor_processor_use. Leave empty to find a processor-use sensor (in %) automatically. Any sensor in % works, such as GPU or network load. (defaults: `null`)
+- `reactStrength` - How much react changes the motion, 0 to 100. (defaults: `60`)
+- `frameRate` - Frames per second, 1 to 60. Lower it to save power on wall tablets and slower devices. (defaults: `30`)
+- `resolution` - Render size as a percentage of the screen, 25 to 100. Lower values are lighter on slower devices. (defaults: `100`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.111.glass-ribbons/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.111.glass-ribbons) - *Author: DJSubterrain* - Offline support? **Yes**
+
+###  > animation.110.outside (Outside - A calm sky that matches the real one outside. It follows Home Assistant's sun through night, blue hour, sunrise, golden hour, day and sunset for your location and season, and your weather entity adds cloud, rain, snow, fog and storms. Changes are slow and soft so cards stay easy to read. Works without Home Assistant data too, using set sunrise and sunset times.)
+
+`- id: animation.110.outside`
+
+
+Supported params:
+- `weather` - Live follows the weather entity in Home Assistant. Off always shows a clear sky. Any other choice fixes that weather, for example Snowy all through December. (defaults: `Live`)
+- `weatherEntity` - Which weather entity Live follows, for example weather.forecast_home. Leave empty to use weather.forecast_home, weather.home or the first weather entity found. (defaults: `null`)
+- `lightning` - Thunderstorms softly brighten the sky now and then. Off by default; it is a slow glow, never a sharp flash. (defaults: `Off`)
+- `clouds` - How much cloud there is, 0 to 100. Scales whatever the weather brings, and sets the cloud when weather is Off. (defaults: `35`)
+- `stars` - How bright the stars are at night, 0 to 100. Cloud and fog hide them. (defaults: `60`)
+- `sunGlow` - Strength of the soft glow around the sun and moon, 0 to 100. (defaults: `50`)
+- `dim` - Darkens the whole sky so cards and text stay easy to read, 0 to 90. (defaults: `15`)
+- `time` - Pin the sky to one time of day, as HH:MM (for example 18:30). Leave empty to follow the real sun. (defaults: `null`)
+- `timeLapse` - Minutes of sky per second, for watching a whole day go by. 0 follows the real time. (defaults: `0`)
+- `sunrise` - Sunrise as HH:MM. Only used when Home Assistant's sun entity is not available, such as in the gallery preview. (defaults: `07:00`)
+- `sunset` - Sunset as HH:MM. Only used when Home Assistant's sun entity is not available. (defaults: `19:00`)
+- `frameRate` - Frames per second, 1 to 60. Lower it to save power on wall tablets and slower devices. (defaults: `24`)
+- `resolution` - Render size as a percentage of the screen, 25 to 100. Lower values are lighter on slower devices; the sky is soft, so 50 looks almost the same. (defaults: `100`)
+
+
+![Image Preview](https://live-bg-animations.pages.dev/gallery/metadata/animation.110.outside/screenshot.png)
+[Live Preview](https://live-bg-animations.pages.dev/#animation.110.outside) - *Author: DJSubterrain* - Offline support? **Yes**
 
 ###  > animation.109.light-curtains (Light Curtains - Tall, glowing curtains of light hang in a dark sky and slowly ripple, like the northern lights.)
 
@@ -286,7 +344,11 @@ Supported params:
 - `scale` - Render scale (0.5 roughly halves GPU cost) (defaults: `1`)
 - `fadeBottom` - Where the fade-out at the bottom starts (100% disables the fade) (defaults: `80%`)
 - `opacity` - Overall opacity, lower to keep cards readable (defaults: `1`)
-- `borderIntensity` - Brightness of the green edge border (1 = original, 0 = hidden) (defaults: `1`)
+- `waveColor` - Colour of the waves. Darker and lighter shades are made from it (defaults: `#14E885`)
+- `borderColor` - Colour of the glowing edge border (defaults: `#14E885`)
+- `borderIntensity` - Brightness of the edge border (1 = original, 0 = hidden) (defaults: `1`)
+- `speed` - How fast the waves travel (1 = original, 0.5 = half speed, 2 = double, 0 = still) (defaults: `1`)
+- `variation` - How much each wave differs in shape from the last, 0 to 100. Every wave also gets its own pattern; 0 brings back the original, where every wave is the same (defaults: `60`)
 - `backgroundColor` - Page background behind the scene (defaults: `#000000`)
 - `dpi` - Render resolution multiplier (site uses 1.5, lower for weaker devices) (defaults: `1.5`)
 - `fps` - Frame rate cap (defaults: `60`)

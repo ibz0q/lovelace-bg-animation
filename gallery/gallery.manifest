@@ -2245,7 +2245,7 @@
       "name": "Sleep Waves",
       "description": "A Unicorn Studio ripple scene",
       "author": "Pasithea0",
-      "hash": "49a59c8cba4c4c85d9a15bef7252811f31d3e3d8",
+      "hash": "4b867d90e9ea92ddb3d3af8013f5ee42d5a6bae5",
       "parameters": [
         {
           "name": "scale",
@@ -2266,10 +2266,42 @@
           "type": "number"
         },
         {
+          "name": "waveColor",
+          "default": "#14E885",
+          "description": "Colour of the waves. Darker and lighter shades are made from it",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "borderColor",
+          "default": "#14E885",
+          "description": "Colour of the glowing edge border",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
           "name": "borderIntensity",
           "default": 1,
-          "description": "Brightness of the green edge border (1 = original, 0 = hidden)",
+          "description": "Brightness of the edge border (1 = original, 0 = hidden)",
           "type": "number"
+        },
+        {
+          "name": "speed",
+          "default": 1,
+          "description": "How fast the waves travel (1 = original, 0.5 = half speed, 2 = double, 0 = still)",
+          "type": "number",
+          "helper": "number(0-3.0)",
+          "behavior": "environment"
+        },
+        {
+          "name": "variation",
+          "default": 60,
+          "description": "How much each wave differs in shape from the last, 0 to 100. Every wave also gets its own pattern; 0 brings back the original, where every wave is the same",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
         },
         {
           "name": "backgroundColor",
@@ -3750,6 +3782,362 @@
         "lights",
         "ambient",
         "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.110.outside",
+      "version": "v1",
+      "name": "Outside",
+      "description": "A calm sky that matches the real one outside. It follows Home Assistant's sun through night, blue hour, sunrise, golden hour, day and sunset for your location and season, and your weather entity adds cloud, rain, snow, fog and storms. Changes are slow and soft so cards stay easy to read. Works without Home Assistant data too, using set sunrise and sunset times.",
+      "author": "DJSubterrain",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.110.outside",
+      "hash": "c9d9b645144b70dde0c21ebe00dd10823595a2aa",
+      "parameters": [
+        {
+          "name": "weather",
+          "default": "Live",
+          "description": "Live follows the weather entity in Home Assistant. Off always shows a clear sky. Any other choice fixes that weather, for example Snowy all through December.",
+          "type": "string",
+          "enum": [
+            "Live",
+            "Off",
+            "Clear",
+            "Partly cloudy",
+            "Cloudy",
+            "Rainy",
+            "Pouring",
+            "Snowy",
+            "Fog",
+            "Hail",
+            "Thunderstorm",
+            "Windy"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "weatherEntity",
+          "default": null,
+          "description": "Which weather entity Live follows, for example weather.forecast_home. Leave empty to use weather.forecast_home, weather.home or the first weather entity found.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "lightning",
+          "default": "Off",
+          "description": "Thunderstorms softly brighten the sky now and then. Off by default; it is a slow glow, never a sharp flash.",
+          "type": "string",
+          "enum": [
+            "Off",
+            "On"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "clouds",
+          "default": 35,
+          "description": "How much cloud there is, 0 to 100. Scales whatever the weather brings, and sets the cloud when weather is Off.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "stars",
+          "default": 60,
+          "description": "How bright the stars are at night, 0 to 100. Cloud and fog hide them.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "sunGlow",
+          "default": 50,
+          "description": "Strength of the soft glow around the sun and moon, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "dim",
+          "default": 15,
+          "description": "Darkens the whole sky so cards and text stay easy to read, 0 to 90.",
+          "type": "number",
+          "helper": "number(0-90)",
+          "behavior": "environment"
+        },
+        {
+          "name": "time",
+          "default": null,
+          "description": "Pin the sky to one time of day, as HH:MM (for example 18:30). Leave empty to follow the real sun.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "timeLapse",
+          "default": 0,
+          "description": "Minutes of sky per second, for watching a whole day go by. 0 follows the real time.",
+          "type": "number",
+          "helper": "number(0-120)",
+          "behavior": "environment"
+        },
+        {
+          "name": "sunrise",
+          "default": "07:00",
+          "description": "Sunrise as HH:MM. Only used when Home Assistant's sun entity is not available, such as in the gallery preview.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "sunset",
+          "default": "19:00",
+          "description": "Sunset as HH:MM. Only used when Home Assistant's sun entity is not available.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 24,
+          "description": "Frames per second, 1 to 60. Lower it to save power on wall tablets and slower devices.",
+          "type": "number",
+          "helper": "number(1-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 100,
+          "description": "Render size as a percentage of the screen, 25 to 100. Lower values are lighter on slower devices; the sky is soft, so 50 looks almost the same.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "sky",
+        "weather",
+        "gradient",
+        "canvas",
+        "ambient",
+        "slow",
+        "offline"
+      ]
+    },
+    {
+      "id": "animation.111.glass-ribbons",
+      "version": "v1",
+      "name": "Glass Ribbons",
+      "description": "Glossy, see-through ribbons of candy-coloured glass that twist and drift in layers of depth, catching softbox reflections and sharp glints with optional bloom and lens flare. Choose a colour set or your own colours and background, and optionally let the ribbons get livelier as Home Assistant's processor gets busier.",
+      "author": "DJSubterrain",
+      "source": "https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.111.glass-ribbons",
+      "hash": "eb0ff2ec67f654b1bbe3d1e9aac713b13ba295d5",
+      "parameters": [
+        {
+          "name": "preset",
+          "default": "Candy",
+          "description": "Colour set. Choose Custom to pick your own colours with colourCount and colour1 to colour6.",
+          "type": "string",
+          "enum": [
+            "Candy",
+            "Pastel",
+            "Neon",
+            "Ocean",
+            "Sunset",
+            "Red and blue",
+            "Silver",
+            "Custom"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "ribbonCount",
+          "default": 7,
+          "description": "How many ribbons, 2 to 14. Each one keeps to its own layer of depth, so they pass in front of each other but never through.",
+          "type": "number",
+          "helper": "number(2-14)",
+          "behavior": "environment"
+        },
+        {
+          "name": "colourCount",
+          "default": 4,
+          "description": "How many of your own colours Custom uses, 2 to 6. With more ribbons than colours, the colours repeat.",
+          "type": "number",
+          "helper": "number(2-6)",
+          "behavior": "environment"
+        },
+        {
+          "name": "colour1",
+          "default": "#FF3E8A",
+          "description": "Custom ribbon colour 1.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "colour2",
+          "default": "#19C6C9",
+          "description": "Custom ribbon colour 2.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "colour3",
+          "default": "#FFC23C",
+          "description": "Custom ribbon colour 3.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "colour4",
+          "default": "#9B5CFF",
+          "description": "Custom ribbon colour 4.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "colour5",
+          "default": "#FF7A3D",
+          "description": "Custom ribbon colour 5.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "colour6",
+          "default": "#3D8BFF",
+          "description": "Custom ribbon colour 6.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "colours",
+          "default": null,
+          "description": "Advanced: a list of 2 or more colours (#RRGGBB) for Custom, used instead of colour1 to colour6.",
+          "type": "array",
+          "behavior": "environment"
+        },
+        {
+          "name": "background",
+          "default": "Dark",
+          "description": "Background behind the ribbons. Choose Custom to pick your own with backgroundTop and backgroundBottom.",
+          "type": "string",
+          "enum": [
+            "Dark",
+            "Night blue",
+            "Light",
+            "Black",
+            "Custom"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "backgroundTop",
+          "default": "#0B0F1F",
+          "description": "Custom background colour at the top. Set backgroundBottom to a different colour for a gradient, or the same for a solid colour.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "backgroundBottom",
+          "default": "#05060C",
+          "description": "Custom background colour at the bottom.",
+          "type": "string",
+          "helper": "color",
+          "behavior": "environment"
+        },
+        {
+          "name": "lensFlare",
+          "default": 50,
+          "description": "Bloom, star streaks and lens ghosts around the brightest glints, 0 to 100. 0 turns them off, which is lightest on older devices. Switched off automatically on light backgrounds.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "gloss",
+          "default": 70,
+          "description": "How strongly the glass reflects light: softbox reflections, glints and bright edges, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "width",
+          "default": 45,
+          "description": "How wide the ribbons are, 10 to 100.",
+          "type": "number",
+          "helper": "number(10-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "twist",
+          "default": 50,
+          "description": "How much the ribbons twist along their length, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "speed",
+          "default": 30,
+          "description": "How fast the ribbons drift and turn, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "react",
+          "default": "Off",
+          "description": "CPU makes the ribbons livelier the busier Home Assistant's processor is: faster, curlier and more twisted. Off keeps them steady.",
+          "type": "string",
+          "enum": [
+            "Off",
+            "CPU"
+          ],
+          "behavior": "environment"
+        },
+        {
+          "name": "activityEntity",
+          "default": null,
+          "description": "Optional: the sensor react follows, for example sensor.system_monitor_processor_use. Leave empty to find a processor-use sensor (in %) automatically. Any sensor in % works, such as GPU or network load.",
+          "type": "string",
+          "behavior": "environment"
+        },
+        {
+          "name": "reactStrength",
+          "default": 60,
+          "description": "How much react changes the motion, 0 to 100.",
+          "type": "number",
+          "helper": "number(0-100)",
+          "behavior": "environment"
+        },
+        {
+          "name": "frameRate",
+          "default": 30,
+          "description": "Frames per second, 1 to 60. Lower it to save power on wall tablets and slower devices.",
+          "type": "number",
+          "helper": "number(1-60)",
+          "behavior": "environment"
+        },
+        {
+          "name": "resolution",
+          "default": 100,
+          "description": "Render size as a percentage of the screen, 25 to 100. Lower values are lighter on slower devices.",
+          "type": "number",
+          "helper": "number(25-100)",
+          "behavior": "environment"
+        }
+      ],
+      "tags": [
+        "ribbons",
+        "glass",
+        "webgl",
+        "3d",
+        "colourful",
+        "ambient",
         "offline"
       ]
     }
