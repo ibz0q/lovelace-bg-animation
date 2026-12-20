@@ -1,0 +1,410 @@
+version: v1
+metadata:
+  name: Outside
+  description: >-
+    A calm sky that matches the real one outside. It follows Home Assistant's sun through night, blue hour,
+    sunrise, golden hour, day and sunset for your location and season, and your weather entity adds cloud,
+    rain, snow, fog and storms. Changes are slow and soft so cards stay easy to read. Works without Home
+    Assistant data too, using set sunrise and sunset times.
+  author: DJSubterrain
+  source: https://github.com/ibz0q/lovelace-bg-animation/tree/main/gallery/packages/animation.110.outside
+  tags:
+    - sky
+    - weather
+    - gradient
+    - canvas
+    - ambient
+    - slow
+    - offline
+parameters:
+  - name: weather
+    default: Live
+    description: Live follows the weather entity in Home Assistant. Off always shows a clear sky. Any other choice fixes that weather, for example Snowy all through December.
+    type: string
+    enum:
+      - Live
+      - 'Off'
+      - Clear
+      - Partly cloudy
+      - Cloudy
+      - Rainy
+      - Pouring
+      - Snowy
+      - Fog
+      - Hail
+      - Thunderstorm
+      - Windy
+    behavior: environment
+  - name: weatherEntity
+    default: null
+    description: Which weather entity Live follows, for example weather.forecast_home. Leave empty to use weather.forecast_home, weather.home or the first weather entity found.
+    type: string
+    behavior: environment
+  - name: lightning
+    default: 'Off'
+    description: Thunderstorms softly brighten the sky now and then. Off by default; it is a slow glow, never a sharp flash.
+    type: string
+    enum:
+      - 'Off'
+      - 'On'
+    behavior: environment
+  - name: clouds
+    default: 35
+    description: How much cloud there is, 0 to 100. Scales whatever the weather brings, and sets the cloud when weather is Off.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: stars
+    default: 60
+    description: How bright the stars are at night, 0 to 100. Cloud and fog hide them.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: sunGlow
+    default: 50
+    description: Strength of the soft glow around the sun and moon, 0 to 100.
+    type: number
+    helper: number(0-100)
+    behavior: environment
+  - name: dim
+    default: 15
+    description: Darkens the whole sky so cards and text stay easy to read, 0 to 90.
+    type: number
+    helper: number(0-90)
+    behavior: environment
+  - name: time
+    default: null
+    description: Pin the sky to one time of day, as HH:MM (for example 18:30). Leave empty to follow the real sun.
+    type: string
+    behavior: environment
+  - name: timeLapse
+    default: 0
+    description: Minutes of sky per second, for watching a whole day go by. 0 follows the real time.
+    type: number
+    helper: number(0-120)
+    behavior: environment
+  - name: sunrise
+    default: 07:00
+    description: Sunrise as HH:MM. Only used when Home Assistant's sun entity is not available, such as in the gallery preview.
+    type: string
+    behavior: environment
+  - name: sunset
+    default: '19:00'
+    description: Sunset as HH:MM. Only used when Home Assistant's sun entity is not available.
+    type: string
+    behavior: environment
+  - name: frameRate
+    default: 24
+    description: Frames per second, 1 to 60. Lower it to save power on wall tablets and slower devices.
+    type: number
+    helper: number(1-60)
+    behavior: environment
+  - name: resolution
+    default: 100
+    description: Render size as a percentage of the screen, 25 to 100. Lower values are lighter on slower devices; the sky is soft, so 50 looks almost the same.
+    type: number
+    helper: number(25-100)
+    behavior: environment
+template: |
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <meta charset="UTF-8" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+  </head>
+  <body>
+  <canvas id="c"></canvas>
+  <script>
+  (function () {
+    var env = window.env || {};
+    var has = function (k) { return env[k] !== undefined && env[k] !== null && env[k] !== ""; };
+    var num = function (k, d, lo, hi) { var v = has(k) ? Number(env[k]) : d; if (!isFinite(v)) v = d; return Math.min(hi, Math.max(lo, v)); };
+    var on = function (k, d) { if (!has(k)) return d; var v = String(env[k]).toLowerCase(); return !(v === "off" || v === "false" || v === "0" || v === "no"); };
+    var hhmm = function (s, d) {
+      var m = /^\s*(\d{1,2})[:.](\d{2})\s*$/.exec(String(s || ""));
+      if (!m) return d;
+      var v = Number(m[1]) * 60 + Number(m[2]);
+      return v >= 0 && v < 1440 ? v : d;
+    };
+
+    var S = {
+      sunrise: hhmm(env.sunrise, 7 * 60),
+      sunset: hhmm(env.sunset, 19 * 60),
+      fixed: hhmm(env.time, -1),
+      lapse: num("timeLapse", 0, 0, 1440),
+      weather: has("weather") ? String(env.weather).toLowerCase().replace(/[^a-z]/g, "") : "live",
+      entity: has("weatherEntity") ? String(env.weatherEntity).trim() : "",
+      flashes: on("lightning", false),
+      clouds: num("clouds", 35, 0, 100) / 100,
+      stars: num("stars", 60, 0, 100) / 100,
+      glow: num("sunGlow", 50, 0, 100) / 100,
+      dim: num("dim", 15, 0, 90) / 100,
+      fps: num("frameRate", 24, 1, 60),
+      res: num("resolution", 100, 25, 100) / 100
+    };
+    if (S.sunset <= S.sunrise) S.sunset = S.sunrise + 1;
+
+    // ── Home Assistant, when the background runs on a dashboard ──────────────
+    var hass = function () {
+      try {
+        return (env.lovelaceUI && env.lovelaceUI.haMainElement && env.lovelaceUI.haMainElement.host && env.lovelaceUI.haMainElement.host.hass)
+          || window.parent.document.querySelector("home-assistant").hass || null;
+      } catch (e) { return null; }
+    };
+    var weatherEntity = function (h) {
+      if (!h || !h.states) return null;
+      if (S.entity && h.states[S.entity]) return h.states[S.entity];
+      var ids = Object.keys(h.states).filter(function (k) { return k.indexOf("weather.") === 0; }).sort();
+      var pick = ids.filter(function (k) { return k === "weather.forecast_home" || k === "weather.home"; })[0] || ids[0];
+      return pick ? h.states[pick] : null;
+    };
+
+    // What each condition does: cloud cover, greyness, rain, snow, fog, storm, extra wind.
+    var LOOKS = {
+      clear:        [0.12, 0.00, 0, 0, 0, 0, 0],
+      sunny:        [0.12, 0.00, 0, 0, 0, 0, 0],
+      clearnight:   [0.10, 0.00, 0, 0, 0, 0, 0],
+      partlycloudy: [0.45, 0.15, 0, 0, 0, 0, 0],
+      cloudy:       [0.85, 0.55, 0, 0, 0, 0, 0],
+      fog:          [0.50, 0.45, 0, 0, 1, 0, 0],
+      rainy:        [0.90, 0.65, 0.45, 0, 0.15, 0, 0],
+      rain:         [0.90, 0.65, 0.45, 0, 0.15, 0, 0],
+      pouring:      [1.00, 0.80, 1, 0, 0.25, 0, 0.3],
+      snowy:        [0.85, 0.35, 0, 0.7, 0.2, 0, 0],
+      snow:         [0.85, 0.35, 0, 0.7, 0.2, 0, 0],
+      snowyrainy:   [0.90, 0.55, 0.35, 0.4, 0.2, 0, 0],
+      hail:         [0.95, 0.70, 0.7, 0.15, 0.1, 0, 0.2],
+      lightning:    [1.00, 0.85, 0, 0, 0.1, 1, 0.3],
+      lightningrainy: [1.00, 0.85, 0.8, 0, 0.2, 1, 0.4],
+      thunderstorm: [1.00, 0.85, 0.8, 0, 0.2, 1, 0.4],
+      windy:        [0.35, 0.10, 0, 0, 0, 0, 0.8],
+      windyvariant: [0.65, 0.35, 0, 0, 0, 0, 0.8],
+      exceptional:  [0.70, 0.50, 0, 0, 0.3, 0, 0.3]
+    };
+    var target = function () {
+      var w = null;
+      if (S.weather === "live") w = weatherEntity(hass());
+      var cond = S.weather === "live" ? (w ? String(w.state).replace(/[^a-z]/g, "") : "") : S.weather;
+      if (cond === "off" || cond === "none") cond = "";
+      var look = LOOKS[cond] || [S.clouds * 0.5, 0, 0, 0, 0, 0, 0];
+      var t = { cover: look[0], grey: look[1], rain: look[2], snow: look[3], fog: look[4], storm: look[5], wind: 0.25 + look[6] };
+      if (w && w.attributes) {
+        var a = w.attributes, cc = Number(a.cloud_coverage);
+        if (a.cloud_coverage != null && isFinite(cc) && LOOKS[cond] && cond !== "fog") t.cover = Math.max(t.cover * 0.5, Math.min(1, cc / 100));
+        var ws = Number(a.wind_speed), u = String(a.wind_speed_unit || "km/h").toLowerCase();
+        if (a.wind_speed != null && isFinite(ws)) {
+          var kmh = u.indexOf("mph") >= 0 ? ws * 1.609 : u.indexOf("m/s") >= 0 ? ws * 3.6 : u.indexOf("kn") >= 0 ? ws * 1.852 : ws;
+          t.wind = Math.max(t.wind, Math.min(1.2, 0.15 + kmh / 40));
+        }
+      }
+      t.cover = Math.min(1, t.cover * (0.3 + 1.4 * S.clouds));   // the clouds slider scales whatever the weather brings
+      return t;
+    };
+    var goal = target(), WX = {};
+    for (var key in goal) WX[key] = goal[key];
+
+    // ── Sky colours by sun height: [height, top, middle, horizon] ────────────
+    var KEYS = [
+      [-1.00, "#060a18", "#0b1330", "#16204a"],
+      [-0.25, "#0a1128", "#152050", "#2a3470"],
+      [-0.08, "#151c44", "#2f3a7a", "#6b5590"],
+      [ 0.00, "#232c66", "#6d5a92", "#f09466"],
+      [ 0.10, "#33549a", "#8a8fc0", "#f6b98a"],
+      [ 0.30, "#3a70bd", "#79a7dc", "#e6d9c8"],
+      [ 1.00, "#3473c4", "#6ea8e4", "#d3e9f7"]
+    ];
+    var rgb = function (h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    KEYS = KEYS.map(function (k) { return [k[0], rgb(k[1]), rgb(k[2]), rgb(k[3])]; });
+    var mix = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    var css = function (c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + (a === undefined ? 1 : +a.toFixed(3)) + ")"; };
+    var grey = function (c, g, light) { var l = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) * light; return mix(c, [l, l * 1.01, l * 1.05], g); };
+    var sky = function (e) {
+      for (var i = 1; i < KEYS.length; i++) {
+        if (e <= KEYS[i][0]) {
+          var a = KEYS[i - 1], b = KEYS[i], t = (e - a[0]) / (b[0] - a[0]);
+          t = t * t * (3 - 2 * t);
+          return [mix(a[1], b[1], t), mix(a[2], b[2], t), mix(a[3], b[3], t)];
+        }
+      }
+      var k = KEYS[KEYS.length - 1]; return [k[1], k[2], k[3]];
+    };
+
+    // ── Where the sun is: across the sky (0-1) and height (-1 to 1) ──────────
+    var byClock = function (m) {
+      var R = S.sunrise, D = S.sunset, day = D - R;
+      if (m >= R && m <= D) { var p = (m - R) / day; return { p: p, e: Math.sin(Math.PI * p), day: true }; }
+      var night = 1440 - day, q = ((m - D) % 1440 + 1440) % 1440 / night;
+      return { p: q, e: -Math.sin(Math.PI * q), day: false };
+    };
+    // Real sun height in degrees onto the colour scale: golden hour is always 0-6 degrees and
+    // anything above 15 degrees is full day, so a low winter sun still gives a daytime sky.
+    var EL = [[-90, -1], [-18, -1], [-12, -0.25], [-4, -0.08], [0, 0], [6, 0.1], [15, 0.3], [40, 1], [90, 1]];
+    var sunHeight = function (el) {
+      for (var i = 1; i < EL.length; i++) if (el <= EL[i][0]) return EL[i - 1][1] + (EL[i][1] - EL[i - 1][1]) * (el - EL[i - 1][0]) / (EL[i][0] - EL[i - 1][0]);
+      return 1;
+    };
+    var bySun = function () {
+      var h = hass(), s = h && h.states && h.states["sun.sun"];
+      if (!s || !s.attributes || s.attributes.elevation == null || !isFinite(Number(s.attributes.elevation))) return null;
+      var el = Number(s.attributes.elevation), az = Number(s.attributes.azimuth);
+      if (!isFinite(az)) az = 180;
+      var e = sunHeight(el);
+      var p = el >= 0 ? (az - 90) / 180 : (((az + 180) % 360) - 90) / 180;   // the moon's side at night
+      if (h.config && h.config.latitude < 0) p = 1 - p;                       // southern hemisphere
+      return { p: Math.min(1, Math.max(0, p)), e: e, day: el >= 0 };
+    };
+
+    var cv = document.getElementById("c"), cx = cv.getContext("2d");
+    var W = 0, H = 0, stars = [], clouds = [], drops = [], flakes = [];
+    var rnd = (function (s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(20251219);
+    for (var i = 0; i < 220; i++) stars.push({ x: rnd(), y: Math.pow(rnd(), 1.4) * 0.8, r: 0.4 + rnd() * rnd() * 1.4, tw: rnd() * 6.28, sp: 0.4 + rnd() * 1.2 });
+    for (var j = 0; j < 14; j++) clouds.push({ x: rnd() * 1.6, y: 0.06 + rnd() * 0.6, w: 0.25 + rnd() * 0.4, h: 0.03 + rnd() * 0.06, sp: 0.5 + rnd(), a: 0.5 + rnd() * 0.5, at: rnd() });
+    for (var d = 0; d < 260; d++) drops.push({ x: rnd(), y: rnd(), l: 0.5 + rnd() * 0.5, s: 0.8 + rnd() * 0.4, at: rnd() });
+    for (var f = 0; f < 180; f++) flakes.push({ x: rnd(), y: rnd(), r: 0.6 + rnd() * 1.6, s: 0.5 + rnd() * 0.7, ph: rnd() * 6.28, at: rnd() });
+
+    var resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2) * S.res;
+      W = Math.max(1, Math.round(innerWidth * dpr)); H = Math.max(1, Math.round(innerHeight * dpr));
+      cv.width = W; cv.height = H;
+    };
+    addEventListener("resize", resize);
+    resize();
+
+    var start = Date.now();
+    var minutes = function (ms) {
+      if (S.fixed >= 0 && !S.lapse) return S.fixed;
+      var base;
+      if (S.fixed >= 0) base = S.fixed;
+      else { var dt = new Date(start); base = dt.getHours() * 60 + dt.getMinutes() + dt.getSeconds() / 60; }
+      return ((base + (ms - start) / 1000 * (S.lapse || 1 / 60)) % 1440 + 1440) % 1440;
+    };
+
+    var lastT = 0, lastWx = Date.now(), bolt = 0, nextBolt = 6;
+    var frame = function (now) {
+      var t = (now - start) / 1000, dt = Math.min(0.25, t - lastT); lastT = t;
+      if (now - lastWx > 10000) { goal = target(); lastWx = now; }
+      for (var k0 in WX) WX[k0] += (goal[k0] - WX[k0]) * Math.min(1, dt / 8);   // weather changes ease in
+
+      var pos = (S.fixed < 0 && !S.lapse && bySun()) || byClock(minutes(now));
+      var e = pos.e, wx = WX;
+      var g = wx.grey * (0.55 + 0.45 * wx.cover), lightK = (e > 0 ? 0.95 : 0.85) - 0.15 * wx.storm;
+      var c = sky(e).map(function (col) { return grey(col, g * 0.85, lightK); });
+
+      // Sky
+      var gr = cx.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0, css(c[0])); gr.addColorStop(0.55, css(c[1])); gr.addColorStop(1, css(c[2]));
+      cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
+
+      // Stars, fading in as it gets dark and hidden by cloud
+      var night = Math.max(0, Math.min(1, -e * 3.5)) * S.stars * (1 - wx.cover * 0.9) * (1 - wx.fog);
+      if (night > 0.01) {
+        var R = Math.max(1, Math.min(W, H) / 700);
+        for (var k = 0; k < stars.length; k++) {
+          var s = stars[k], a = night * (0.55 + 0.45 * Math.sin(t * s.sp + s.tw)) * (1 - s.y * 0.7);
+          cx.fillStyle = "rgba(235,240,255," + a.toFixed(3) + ")";
+          cx.beginPath(); cx.arc(s.x * W, s.y * H, s.r * R, 0, 6.283); cx.fill();
+        }
+      }
+
+      // Sun or moon glow, dimmed by cloud
+      var big = Math.max(W, H), x = (0.08 + 0.84 * pos.p) * W, y = H * (0.92 - 0.75 * Math.abs(e));
+      if (S.glow > 0) {
+        var warm = pos.day ? Math.max(0, 1 - e * 2.5) : 0;
+        var col = pos.day ? mix([255, 250, 235], [255, 170, 110], warm) : [200, 215, 255];
+        var str = S.glow * (pos.day ? 0.5 + 0.35 * warm : 0.12 * Math.min(1, -e * 3)) * (1 - 0.75 * wx.cover) * (1 - 0.6 * wx.fog);
+        if (str > 0.005) {
+          var rg = cx.createRadialGradient(x, y, 0, x, y, big * (pos.day ? 0.55 : 0.4));
+          rg.addColorStop(0, css(col, str)); rg.addColorStop(0.25, css(col, str * 0.35)); rg.addColorStop(1, css(col, 0));
+          cx.fillStyle = rg; cx.fillRect(0, 0, W, H);
+        }
+      }
+
+      // Cloud: a grey veil for overcast, then soft drifting wisps
+      var lit = mix(c[2], [255, 255, 255], pos.day ? Math.min(1, e * 1.6) * (1 - g) : 0.12);
+      var shade = grey(mix(c[1], c[2], 0.4), 0.8, 0.9 - 0.25 * wx.storm);
+      if (e < 0) shade = mix(shade, [58, 62, 82], Math.min(1, -e * 3) * 0.7);   // cloud at night catches a little light
+      var veil = Math.pow(wx.cover, 2) * (0.25 + 0.4 * g) + (e < 0 ? 0.35 * wx.cover * g : 0);
+      if (veil > 0.01) {
+        var vg = cx.createLinearGradient(0, 0, 0, H);
+        vg.addColorStop(0, css(shade, veil)); vg.addColorStop(0.7, css(shade, veil * 0.7)); vg.addColorStop(1, css(shade, veil * 0.3));
+        cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
+      }
+      if (wx.cover > 0.02) {
+        cx.save(); cx.filter = "blur(" + Math.round(H * 0.025) + "px)";
+        var tone = mix(lit, shade, Math.min(1, g * 1.2));
+        for (var n = 0; n < clouds.length; n++) {
+          var cl = clouds[n];
+          if (cl.at > wx.cover * 1.1 + 0.1) continue;
+          var cxp = ((cl.x + t * cl.sp * 0.0012 * (0.3 + wx.wind)) % 1.6 - 0.3) * W;
+          var al = cl.a * (pos.day ? 0.38 : 0.2) * Math.min(1, wx.cover * 1.6);
+          var eg = cx.createRadialGradient(cxp, cl.y * H, 0, cxp, cl.y * H, cl.w * W * 0.5);
+          eg.addColorStop(0, css(tone, al)); eg.addColorStop(1, css(tone, 0));
+          cx.fillStyle = eg;
+          cx.beginPath(); cx.ellipse(cxp, cl.y * H, cl.w * W * 0.5, cl.h * H * (1 + wx.cover), 0, 0, 6.283); cx.fill();
+        }
+        cx.restore();
+      }
+
+      // Lightning, only when turned on: a soft, slow brightening behind the cloud
+      if (wx.storm > 0.5 && S.flashes) {
+        nextBolt -= dt;
+        if (nextBolt <= 0) { bolt = 1; nextBolt = 8 + rnd() * 16; }
+        if (bolt > 0) {
+          cx.fillStyle = "rgba(210,215,255," + (0.12 * Math.sin(bolt * 3.1416)).toFixed(3) + ")";
+          cx.fillRect(0, 0, W, H);
+          bolt = Math.max(0, bolt - dt * 1.4);
+        }
+      }
+
+      // Rain: thin faint streaks, slanted by the wind
+      var unit = Math.min(W, H);
+      if (wx.rain > 0.02) {
+        var slant = 0.08 + wx.wind * 0.25, len = unit * 0.05;
+        cx.strokeStyle = css(mix(c[2], [255, 255, 255], 0.55), 0.16 + 0.14 * wx.rain);
+        cx.lineWidth = Math.max(1, unit / 700); cx.beginPath();
+        for (var r = 0; r < drops.length; r++) {
+          var dp = drops[r]; if (dp.at > wx.rain) continue;
+          var yy = ((dp.y + t * 1.1 * dp.s) % 1.1 - 0.05) * H, xx = ((dp.x + yy / H * slant) % 1) * W;
+          cx.moveTo(xx, yy); cx.lineTo(xx - slant * len * dp.l, yy - len * dp.l);
+        }
+        cx.stroke();
+      }
+
+      // Snow: slow soft flakes that sway
+      if (wx.snow > 0.02) {
+        cx.fillStyle = "rgba(245,248,255," + (0.55 + 0.25 * wx.snow).toFixed(3) + ")";
+        for (var q = 0; q < flakes.length; q++) {
+          var fl = flakes[q]; if (fl.at > wx.snow) continue;
+          var fy = ((fl.y + t * 0.035 * fl.s) % 1.05 - 0.02) * H;
+          var fx = ((fl.x + Math.sin(t * 0.6 * fl.s + fl.ph) * 0.012 + t * 0.006 * wx.wind) % 1 + 1) % 1 * W;
+          cx.globalAlpha = 0.3; cx.beginPath(); cx.arc(fx, fy, fl.r * unit / 160, 0, 6.283); cx.fill();
+          cx.globalAlpha = 1; cx.beginPath(); cx.arc(fx, fy, fl.r * unit / 330, 0, 6.283); cx.fill();
+        }
+      }
+
+      // Fog and horizon haze
+      var mist = mix(mix(c[1], c[2], 0.6), [205, 208, 214], 0.55 * wx.fog);
+      var hz = cx.createLinearGradient(0, H * (0.7 - 0.6 * wx.fog), 0, H);
+      hz.addColorStop(0, css(mist, 0)); hz.addColorStop(1, css(mist, 0.35 + 0.4 * wx.fog));
+      cx.fillStyle = hz; cx.fillRect(0, 0, W, H);
+      if (wx.fog > 0.05) { cx.fillStyle = css(mist, 0.5 * wx.fog); cx.fillRect(0, 0, W, H); }
+
+      if (S.dim > 0) { cx.fillStyle = "rgba(0,0,0," + S.dim + ")"; cx.fillRect(0, 0, W, H); }
+    };
+
+    var lastDraw = 0;
+    var loop = function (ts) {
+      requestAnimationFrame(loop);
+      if (ts - lastDraw < 1000 / S.fps - 2) return;
+      lastDraw = ts;
+      frame(Date.now());
+    };
+    requestAnimationFrame(loop);
+  })();
+  </script>
+  </body>
+  </html>
