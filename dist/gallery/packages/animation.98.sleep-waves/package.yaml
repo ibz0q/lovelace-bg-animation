@@ -22,10 +22,34 @@ parameters:
     default: 1
     description: Overall opacity, lower to keep cards readable
     type: number
+  - name: waveColor
+    default: "#14E885"
+    description: Colour of the waves. Darker and lighter shades are made from it
+    type: string
+    helper: color
+    behavior: environment
+  - name: borderColor
+    default: "#14E885"
+    description: Colour of the glowing edge border
+    type: string
+    helper: color
+    behavior: environment
   - name: borderIntensity
     default: 1
-    description: Brightness of the green edge border (1 = original, 0 = hidden)
+    description: Brightness of the edge border (1 = original, 0 = hidden)
     type: number
+  - name: speed
+    default: 1
+    description: How fast the waves travel (1 = original, 0.5 = half speed, 2 = double, 0 = still)
+    type: number
+    helper: number(0-3.0)
+    behavior: environment
+  - name: variation
+    default: 60
+    description: How much each wave differs in shape from the last, 0 to 100. Every wave also gets its own pattern; 0 brings back the original, where every wave is the same
+    type: number
+    helper: number(0-100)
+    behavior: environment
   - name: backgroundColor
     default: "#000000"
     description: Page background behind the scene
@@ -69,15 +93,68 @@ template: |
     <div id="scene" data-alpha-mask="80"></div>
     <script src="unicornStudio.umd.js"></script>
     <script>
-      UnicornStudio.addScene({
-        elementId: "scene",
-        filePath: "background_ripples.json",
-        scale: {{parameter: scale}},
-        dpi: {{parameter: dpi}},
-        fps: {{parameter: fps}},
-        lazyLoad: false,
-        production: true
-      }).catch(function (e) { console.error("sleep-waves: failed to load scene", e); });
+      (function () {
+        const env = window.env || {};
+        const num = (name, fallback, lo, hi) => {
+          const v = env[name] === undefined || env[name] === null || env[name] === "" ? fallback : Number(env[name]);
+          return Math.min(hi, Math.max(lo, isFinite(v) ? v : fallback));
+        };
+        const ORIGINAL = "#14e885";
+        // any CSS colour as [r, g, b] from 0 to 1, or null for the original green
+        const readColor = value => {
+          const ctx = document.createElement("canvas").getContext("2d");
+          ctx.fillStyle = ORIGINAL;
+          ctx.fillStyle = String(value || ORIGINAL).trim();
+          if (ctx.fillStyle === ORIGINAL) return null;
+          ctx.fillRect(0, 0, 1, 1);
+          return Array.from(ctx.getImageData(0, 0, 1, 1).data.slice(0, 3), v => v / 255);
+        };
+        const vec3 = c => "vec3(" + c.map(v => v.toFixed(4)).join(", ") + ")";
+        // swaps the value of a constant in one of the scene's shaders
+        const set = (layer, pass, name, value) => {
+          const shaders = layer.compiledFragmentShaders;
+          shaders[pass] = shaders[pass].replace(new RegExp("(const \\w+ " + name + "=)[^;]+;"), (m, start) => start + value + ";");
+        };
+
+        const speed = num("speed", 1, 0, 10);
+        const variation = num("variation", 60, 0, 100) / 100;
+
+        const prepare = scene => {
+          const [gradient, flat, , bloom] = scene.history;
+          gradient.speed *= speed;
+          gradient.breakpoints.forEach(b => { b.props.speed *= speed; });
+          if (speed === 0) set(gradient, 0, "START", "0.45");   // stand still with a wave on screen
+
+          if (variation > 0) {
+            set(gradient, 0, "SEED", (Math.random() * 1000).toFixed(3));
+            set(gradient, 0, "VARIATION", variation.toFixed(3));
+            set(flat, 0, "NOISE_SPREAD", "8.0");
+          }
+
+          [["WAVE", readColor(env.waveColor)], ["BORDER", readColor(env.borderColor)]].forEach(([name, c]) => {
+            if (!c) return;
+            [0.375, 0.573, 0.785, 1].forEach((k, i) => set(flat, 0, name + (i + 1), vec3(c.map(v => v * k))));
+            set(flat, 0, name + 5, vec3(c.map(v => v + (1 - v) * 0.8)));
+            set(bloom, 2, name + "_GLOW", vec3([0.7, 0.7, 0.7]));   // the glow keeps the colour it comes from
+          });
+
+          const data = document.createElement("script");
+          data.type = "application/json";
+          data.id = "scene-data";
+          data.textContent = JSON.stringify(scene);
+          document.body.appendChild(data);
+        };
+
+        fetch("background_ripples.json").then(r => r.json()).then(prepare).then(() => UnicornStudio.addScene({
+          elementId: "scene",
+          filePath: "scene-data",
+          scale: {{parameter: scale}},
+          dpi: {{parameter: dpi}},
+          fps: {{parameter: fps}},
+          lazyLoad: false,
+          production: true
+        })).catch(function (e) { console.error("sleep-waves: failed to load scene", e); });
+      })();
     </script>
   </body>
   </html>
