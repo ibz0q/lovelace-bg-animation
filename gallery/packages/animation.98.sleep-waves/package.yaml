@@ -45,10 +45,15 @@ parameters:
     helper: number(0-3.0)
     behavior: environment
   - name: variation
-    default: 60
-    description: How much each wave differs in shape from the last, 0 to 100. Every wave also gets its own pattern; 0 brings back the original, where every wave is the same
+    default: 100
+    description: How much each wave can differ in shape from the last, 0 to 100. Every wave also gets its own pattern; 0 brings back the original, where every wave is the same
     type: number
     helper: number(0-100)
+    behavior: environment
+  - name: randomVariation
+    default: true
+    description: Each wave picks a random amount of variation, up to the number set in variation. Turn off to give every wave the full amount
+    type: boolean
     behavior: environment
   - name: backgroundColor
     default: "#000000"
@@ -117,7 +122,7 @@ template: |
         };
 
         const speed = num("speed", 1, 0, 10);
-        const variation = num("variation", 60, 0, 100) / 100;
+        const variation = num("variation", 100, 0, 100) / 100;
 
         const prepare = scene => {
           const [gradient, flat, , bloom] = scene.history;
@@ -128,6 +133,7 @@ template: |
           if (variation > 0) {
             set(gradient, 0, "SEED", (Math.random() * 1000).toFixed(3));
             set(gradient, 0, "VARIATION", variation.toFixed(3));
+            if (String(env.randomVariation) !== "false") set(gradient, 0, "RANDOM_VARIATION", "1.0");
             set(flat, 0, "NOISE_SPREAD", "8.0");
           }
 
